@@ -258,10 +258,6 @@ msgstr "Aggiungi opzione"
 msgid "Add tag"
 msgstr "Aggiungi tag"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Aggiungi alla directory"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Aggiungi alle notifiche esistenti"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "App"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Azioni dell'app"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Informazioni sull'app"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "App installata"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "App installata correttamente"
 
@@ -349,6 +342,10 @@ msgstr "App installata correttamente"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "App non trovata"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "App rimossa"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Scorciatoie da tastiera disponibili"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Versione disponibile:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Versioni disponibili:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Fotocamera non disponibile"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Copiato negli appunti"
 msgid "Copy"
 msgstr "Copia"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Spostamento non riuscito"
 msgid "Failed to post comment"
 msgstr "Impossibile pubblicare il commento"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Impossibile rimuovere l'app"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Impossibile reimpostare il prompt"
@@ -1319,7 +1314,7 @@ msgstr "Impossibile aggiornare l'osservazione"
 msgid "Failed to upload attachment"
 msgstr "Impossibile caricare l'allegato"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "File:"
 
@@ -1333,8 +1328,6 @@ msgstr "File"
 msgid "Fingerprint"
 msgstr "Impronta"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Impronta:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Concedi"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Concedi autorizzazione"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Concedere l'autorizzazione?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar con iniziali"
 msgid "Initials avatar for {name}"
 msgstr "Avatar con iniziali di {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Installa"
 msgid "Install {0}?"
 msgstr "Installare {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Installa da file"
@@ -1480,11 +1477,16 @@ msgstr "Installa da file"
 msgid "Install from publisher"
 msgstr "Installa dal publisher"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Installa una nuova versione da file"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "App installate"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Solo lettere, numeri, spazi, trattini e barre"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Chiaro"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Promemoria"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Rimuovi"
 
@@ -2209,6 +2209,10 @@ msgstr "Rimuovi il filtro {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Rimuovi {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Rimuovere {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Rimuovi elemento"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Rimuovi collegamento"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Rimozione in corso..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Il server ha restituito una pagina web anziché i dati."
 msgid "This app does not have version management"
 msgstr "Questa app non dispone della gestione delle versioni"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Questa app è installata direttamente dal suo editore e non è stata verificata. Potrebbe essere malware."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Questa app non è autorizzata a usare la tua passkey. Autorizzala in Impostazioni, sotto Permessi."
@@ -2706,6 +2710,15 @@ msgstr "Questa app non è autorizzata a usare la tua passkey. Autorizzala in Imp
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Questa azione eliminerà definitivamente la partita e la relativa chat. Questa azione non può essere annullata."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Questo concederà l'autorizzazione \"{0}\" a {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Questo rimuoverà {name} dal server per tutti gli utenti."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Impossibile connettersi al server remoto"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Impossibile connettersi al servizio di raccomandazioni"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Impossibile caricare le informazioni sull'app. L'app potrebbe non esistere o l'editore potrebbe essere offline."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Verifica indirizzo email"
 msgid "Version"
 msgstr "Versione"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versione {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Versione {0} installata"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

@@ -258,10 +258,6 @@ msgstr "צולייגן אָפּציע"
 msgid "Add tag"
 msgstr "צולייגן טאַג"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "צולייגן צו פֿירערשאַפֿט"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "צולייגן צו עקזיסטירנדיקע נאָטיפֿיקאַציעס"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "אַפּ"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "אַפּ אַקציעס"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "אַפּ אינפֿאָרמאַציע"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "אַפּ אינסטאַלירט"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "אַפּ אינסטאַלירט מיט הצלחה"
 
@@ -349,6 +342,10 @@ msgstr "אַפּ אינסטאַלירט מיט הצלחה"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "אַפּ נישט געפֿונען"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "אַפּ אַראָפּגענומען"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "פֿאַראַנענע קלאַוויאַטור קורצוועגן"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "פֿאַראַנענע ווערסיע:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "פֿאַראַנענע ווערסיעס:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "די קאַמערע איז נישט פֿאַראַן"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "קאָפּירט צו קליפּברעט"
 msgid "Copy"
 msgstr "קאָפּירן"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "דורכפֿאַל צו באַוועגן"
 msgid "Failed to post comment"
 msgstr "ניט געלונגען צו פּאָסטן קאָמענטאַר"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "ניט געלונגען אַראָפּצונעמען די אַפּ"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "ניט געלונגען צו אָפּשטעלן פּראָמפּט"
@@ -1319,7 +1314,7 @@ msgstr "דורכפֿאַל צו דערהײַנטיקן אָבסערוואַצי�
 msgid "Failed to upload attachment"
 msgstr "ניט געלונגען אַרויפֿצולאָדן בײַלאַגע"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "פֿײַל:"
 
@@ -1333,8 +1328,6 @@ msgstr "פֿײַלן"
 msgid "Fingerprint"
 msgstr "פֿינגער־אָפּדרוק"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "פֿינגער־אָפּדרוק:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "געבן"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "געבן דערלויבעניש"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "געבן דערלויבעניש?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "ראשי־תיבות אַװאַטאַר"
 msgid "Initials avatar for {name}"
 msgstr "ראשי־תיבות אַװאַטאַר פֿאַר {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "אינסטאַלירן"
 msgid "Install {0}?"
 msgstr "אינסטאַלירן {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "אינסטאַלירן פֿון פֿײַל"
@@ -1480,11 +1477,16 @@ msgstr "אינסטאַלירן פֿון פֿײַל"
 msgid "Install from publisher"
 msgstr "אינסטאַלירן פֿון פֿאַרעפֿנטלעכער"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "אינסטאַלירן נײַע ווערסיע פֿון פֿײַל"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "אינסטאַלירטע אַפּן"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "בלויז אותיות, ציפֿערן, ליידיקע ערטער, בי
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ליכטיק"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "לינק"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "דערמאָנונג"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "אַראָפּנעמען"
 
@@ -2209,6 +2209,10 @@ msgstr "אַראָפּנעמען {0} פֿילטער"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "אַראָפּנעמען {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "אַראָפּנעמען {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "אַראָפּנעמען עלעמענט"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "אַראָפּנעמען לינק"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "אַראָפּנעמען..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "דער סערװער האָט צוריקגעגעבן אַ וועב-בלא
 msgid "This app does not have version management"
 msgstr "די אַפּ האָט נישט קיין ווערסיע־פֿאַרוואַלטונג"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "די אַפּ איז דירעקט אינסטאַלירט פֿון איר אַרויסגעבער און איז נישט געפּרוּווט. עס קאָן זײַן מאַלוויר."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "די אַפּ איז נישט דערלויבט צו נוצן דײַן פּאַסקיי. דערלויבט עס אין אײַנשטעלונגען, אונטער דערלויבענישן."
@@ -2706,6 +2710,15 @@ msgstr "די אַפּ איז נישט דערלויבט צו נוצן דײַן פ
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "דאָס וועט אויף שטענדיק אויסמעקן דעם שפּיל און זײַן טשאַט. מע קען דעם ניט מבֿטל מאַכן."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "דאָס וועט געבן די „{0}“ דערלויבעניש צו {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "דאָס וועט אַראָפּנעמען {name} פֿונעם סערווער פֿאַר אַלע באַניצער."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "ניט געקענט פֿאַרבינדן צום ווײַטן סערוו�
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "קאָן זיך נישט פֿאַרבינדן צום רעקאָמענדאַציעס־סערוויס"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "קאָן נישט לאָדן אַפּ־אינפֿאָרמאַציע. די אַפּ קאָן זײַן נישט פֿאַראַן אָדער דער אַרויסגעבער קאָן זײַן אָפֿלײַן."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "פֿאַריפֿיצירן אי־מייל אַדרעס"
 msgid "Version"
 msgstr "ווערסיע"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "ווערסיע {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "ווערסיע {0} אינסטאַלירט"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

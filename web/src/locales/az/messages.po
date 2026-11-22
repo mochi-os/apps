@@ -258,10 +258,6 @@ msgstr "Variant əlavə et"
 msgid "Add tag"
 msgstr "Etiket əlavə et"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Kataloqa əlavə et"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Mövcud bildirişlərə əlavə et"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Tətbiq"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Tətbiq əməliyyatları"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Tətbiq haqqında məlumat"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Tətbiq quraşdırıldı"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Tətbiq uğurla quraşdırıldı"
 
@@ -349,6 +342,10 @@ msgstr "Tətbiq uğurla quraşdırıldı"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Tətbiq tapılmadı"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Tətbiq silindi"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Mövcud klaviatura qısayolları"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Mövcud versiya:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Mövcud versiyalar:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Kamera əlçatan deyil"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Mübadilə yaddaşına kopyalandı"
 msgid "Copy"
 msgstr "Kopyala"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Köçürmə alınmadı"
 msgid "Failed to post comment"
 msgstr "Şərh göndərmək alınmadı"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Tətbiqi silmək alınmadı"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Promptu sıfırlamaq alınmadı"
@@ -1319,7 +1314,7 @@ msgstr "İzləmə yenilənmədi"
 msgid "Failed to upload attachment"
 msgstr "Əlavəni yükləmək alınmadı"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Fayl:"
 
@@ -1333,8 +1328,6 @@ msgstr "Fayllar"
 msgid "Fingerprint"
 msgstr "Barmaq izi"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Barmaq izi:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Ver"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "İcazə ver"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "İcazə verilsin?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "İnisial avatarı"
 msgid "Initials avatar for {name}"
 msgstr "{name} üçün inisial avatarı"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Quraşdır"
 msgid "Install {0}?"
 msgstr "{0} quraşdırılsın?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Fayldan quraşdır"
@@ -1480,11 +1477,16 @@ msgstr "Fayldan quraşdır"
 msgid "Install from publisher"
 msgstr "Naşirdən quraşdır"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Fayldan yeni versiya quraşdır"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Quraşdırılmış tətbiqlər"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Yalnız hərflər, rəqəmlər, boşluqlar, defislər və kəsik xətlə
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "İşıqlı"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Keçid"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Xatırlatma"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Sil"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} filtrini sil"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} sil"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} silinsin?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Elementi sil"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Keçidi sil"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Silinir..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Server məlumat əvəzinə veb səhifə qaytardı."
 msgid "This app does not have version management"
 msgstr "Bu tətbiqdə versiya idarəetməsi yoxdur"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Bu tətbiq birbaşa naşirindən quraşdırılıb və yoxlanılmayıb. Zərərli proqram ola bilər."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Bu tətbiqin giriş açarınızdan istifadə etməsinə icazə verilmir. Ayarlarda, İcazələr bölməsində icazə verin."
@@ -2706,6 +2710,15 @@ msgstr "Bu tətbiqin giriş açarınızdan istifadə etməsinə icazə verilmir.
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Bu, oyunu və onun söhbətini həmişəlik siləcək. Bu geri qaytarıla bilməz."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Bu, {appName} tətbiqinə \"{0}\" icazəsini verəcək."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Bu, {name} tətbiqini bütün istifadəçilər üçün serverdən siləcək."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Uzaq serverə qoşulmaq mümkün olmadı"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Tövsiyələr xidmətinə qoşulmaq mümkün deyil"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Tətbiq məlumatlarını yükləmək mümkün deyil. Tətbiq mövcud olmaya bilər və ya naşir oflayn ola bilər."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "E-poçt ünvanını doğrulayın"
 msgid "Version"
 msgstr "Versiya"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versiya {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "{0} versiyası quraşdırıldı"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

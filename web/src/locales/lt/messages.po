@@ -258,10 +258,6 @@ msgstr "Pridėti parinktį"
 msgid "Add tag"
 msgstr "Pridėti žymą"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Pridėti į katalogą"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Pridėti prie esamų pranešimų"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Programėlė"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Programėlės veiksmai"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Programėlės informacija"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Programėlė įdiegta"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Programa sėkmingai įdiegta"
 
@@ -349,6 +342,10 @@ msgstr "Programa sėkmingai įdiegta"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Programėlė nerasta"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Programa pašalinta"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Prieinami klaviatūros sparčiosios klavišai"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Prieinama versija:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Prieinamos versijos:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Kamera nepasiekiama"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Nukopijuota į iškarpinę"
 msgid "Copy"
 msgstr "Kopijuoti"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Nepavyko perkelti"
 msgid "Failed to post comment"
 msgstr "Nepavyko paskelbti komentaro"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Nepavyko pašalinti programos"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Nepavyko atstatyti raginimo"
@@ -1319,7 +1314,7 @@ msgstr "Nepavyko atnaujinti stebėjimo"
 msgid "Failed to upload attachment"
 msgstr "Nepavyko įkelti priedo"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Failas:"
 
@@ -1333,8 +1328,6 @@ msgstr "Failai"
 msgid "Fingerprint"
 msgstr "Pirštų atspaudas"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Pirštų atspaudas:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Suteikti"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Suteikti leidimą"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Suteikti leidimą?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Inicialų avataras"
 msgid "Initials avatar for {name}"
 msgstr "{name} inicialų avataras"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Įdiegti"
 msgid "Install {0}?"
 msgstr "Įdiegti {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Įdiegti iš failo"
@@ -1480,11 +1477,16 @@ msgstr "Įdiegti iš failo"
 msgid "Install from publisher"
 msgstr "Įdiegti iš leidėjo"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Įdiegti naują versiją iš failo"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Įdiegtos programėlės"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Tik raidės, skaičiai, tarpai, brūkšneliai ir pasvirieji brūkšniai"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Šviesi"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Nuoroda"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Priminimas"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Šalinti"
 
@@ -2209,6 +2209,10 @@ msgstr "Šalinti filtrą {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Šalinti {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Pašalinti {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Šalinti elementą"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Pašalinti nuorodą"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Šalinama..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Serveris grąžino tinklalapį vietoj duomenų."
 msgid "This app does not have version management"
 msgstr "Ši programėlė neturi versijų valdymo"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Ši programėlė įdiegta tiesiogiai iš jos leidėjo ir nebuvo patikrinta. Ji gali būti kenkėjiška."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Šiai programai neleidžiama naudoti jūsų slaptarakčio. Leiskite tai Nustatymuose, skiltyje Leidimai."
@@ -2706,6 +2710,15 @@ msgstr "Šiai programai neleidžiama naudoti jūsų slaptarakčio. Leiskite tai 
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Tai visam laikui ištrins žaidimą ir jo pokalbį. Šio veiksmo negalima anuliuoti."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Tai suteiks „{0}“ leidimą {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Tai pašalins {name} iš serverio visiems naudotojams."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Nepavyko prisijungti prie nuotolinio serverio"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Nepavyko prisijungti prie rekomendacijų paslaugos"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Nepavyko įkelti programėlės informacijos. Programėlė gali neegzistuoti arba leidėjas gali būti neprisijungęs."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Patvirtinti el. pašto adresą"
 msgid "Version"
 msgstr "Versija"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versija {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Įdiegta versija {0}"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

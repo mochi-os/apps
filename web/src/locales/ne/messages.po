@@ -258,10 +258,6 @@ msgstr "विकल्प थप्नुहोस्"
 msgid "Add tag"
 msgstr "ट्याग थप्नुहोस्"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "डाइरेक्टरीमा थप्नुहोस्"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "अवस्थित सूचनाहरूमा थप्नुहोस्"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "एप"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "एप कार्यहरू"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "एप जानकारी"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "एप स्थापना गरियो"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "एप सफलतापूर्वक स्थापना भयो"
 
@@ -349,6 +342,10 @@ msgstr "एप सफलतापूर्वक स्थापना भयो
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "एप फेला परेन"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "एप हटाइयो"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "उपलब्ध किबोर्ड सर्टकटहरू"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "उपलब्ध संस्करण:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "उपलब्ध संस्करणहरू:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "क्यामेरा उपलब्ध छैन"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "क्लिपबोर्डमा प्रतिलिपि गर�
 msgid "Copy"
 msgstr "प्रतिलिपि"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "सार्न असफल"
 msgid "Failed to post comment"
 msgstr "टिप्पणी पोस्ट गर्न असफल"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "एप हटाउन असफल"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "प्रम्प्ट रिसेट गर्न असफल"
@@ -1319,7 +1314,7 @@ msgstr "निगरानी अद्यावधिक गर्न असफ
 msgid "Failed to upload attachment"
 msgstr "एट्याचमेन्ट अपलोड गर्न असफल"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "फाइल:"
 
@@ -1333,8 +1328,6 @@ msgstr "फाइलहरू"
 msgid "Fingerprint"
 msgstr "औंलाछाप"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "फिङ्गरप्रिन्ट:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "दिनुहोस्"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "अनुमति दिनुहोस्"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "अनुमति दिने हो?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "आद्यक्षर अवतार"
 msgid "Initials avatar for {name}"
 msgstr "{name} को आद्यक्षर अवतार"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "स्थापना गर्नुहोस्"
 msgid "Install {0}?"
 msgstr "{0} स्थापना गर्ने?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "फाइलबाट स्थापना गर्नुहोस्"
@@ -1480,11 +1477,16 @@ msgstr "फाइलबाट स्थापना गर्नुहोस्"
 msgid "Install from publisher"
 msgstr "प्रकाशकबाट स्थापना गर्नुहोस्"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "फाइलबाट नयाँ संस्करण स्थापना गर्नुहोस्"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "स्थापित एपहरू"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "अक्षर, अङ्क, खाली ठाउँ, योजक �
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "उज्यालो"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "लिङ्क"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "सम्झना"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "हटाउनुहोस्"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} फिल्टर हटाउनुहोस्"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} हटाउनुहोस्"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} हटाउने?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "आइटम हटाउनुहोस्"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "लिङ्क हटाउनुहोस्"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "हटाउँदै..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "सर्भरले डेटाको सट्टा वेब प�
 msgid "This app does not have version management"
 msgstr "यो एपमा संस्करण व्यवस्थापन छैन"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "यो एप यसको प्रकाशकबाट प्रत्यक्ष रूपमा स्थापना गरिएको हो र जाँच गरिएको छैन। यो मालवेयर हुन सक्छ।"
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "यो एपलाई तपाईंको पासकी प्रयोग गर्ने अनुमति छैन। सेटिङहरूमा, अनुमतिहरू अन्तर्गत यसलाई अनुमति दिनुहोस्।"
@@ -2706,6 +2710,15 @@ msgstr "यो एपलाई तपाईंको पासकी प्र�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "यसले खेल र यसको च्याटलाई स्थायी रूपमा मेटाउनेछ। यो कार्य फिर्ता गर्न सकिँदैन।"
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "यसले {appName} लाई \"{0}\" अनुमति दिनेछ।"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "यसले सबै प्रयोगकर्ताका लागि सर्भरबाट {name} हटाउनेछ।"
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "रिमोट सर्भरमा जडान गर्न सक�
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "सिफारिस सेवामा जडान गर्न असमर्थ"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "एप जानकारी लोड गर्न असमर्थ। एप अवस्थित नहुन सक्छ वा प्रकाशक अफलाइन हुन सक्छ।"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "इमेल ठेगाना प्रमाणित गर्नु
 msgid "Version"
 msgstr "संस्करण"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "संस्करण {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "संस्करण {0} स्थापना भयो"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

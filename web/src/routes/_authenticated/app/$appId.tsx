@@ -9,6 +9,10 @@ import {
   Button,
   cn,
   ConfirmDialog,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   EmptyState,
   GeneralError,
   PageHeader,
@@ -40,9 +44,20 @@ import {
   TooltipTrigger,
   getAppPath,
 } from '@mochi/web'
-import { Loader2, Plus, Shield, ShieldAlert, X, Package } from 'lucide-react'
+import {
+  Check,
+  Download,
+  Loader2,
+  MoreHorizontal,
+  Plus,
+  Shield,
+  ShieldAlert,
+  Trash2,
+  X,
+  Package,
+} from 'lucide-react'
 import type { Permission, InstalledApp } from '@/api/types/apps'
-import { useInstalledAppsQuery } from '@/hooks/useApps'
+import { useInstalledAppsQuery, useRemoveMutation } from '@/hooks/useApps'
 import {
   useAppPermissions,
   usePermissionCatalog,
@@ -53,6 +68,7 @@ import {
   useSetUserVersion,
   useSetSystemVersion,
 } from '@/hooks/useVersions'
+import { useFileInstall } from '@/features/apps/components/file-install'
 
 type TabType = 'details' | 'versions' | 'permissions'
 
@@ -74,6 +90,9 @@ function AppPage() {
   const navigate = useNavigate()
   const activeTab = tab ?? 'details'
   const { data: appsData, isLoading: isLoadingApps } = useInstalledAppsQuery()
+  const fileInstall = useFileInstall(appId)
+  const removeMutation = useRemoveMutation()
+  const [confirmRemove, setConfirmRemove] = useState(false)
 
   // Prefetch versions and permissions data so tabs load instantly
   useAppVersions(appId)
@@ -96,6 +115,20 @@ function AppPage() {
     appsData?.development?.find((a) => a.id === appId)
 
   usePageTitle(app?.name ?? t`App`)
+
+  const handleRemove = async () => {
+    try {
+      await toastAction(removeMutation.mutateAsync({ id: appId }), {
+        loading: t`Removing...`,
+        success: t`App removed`,
+        error: (err) => getErrorMessage(err, t`Failed to remove app`),
+      })
+      setConfirmRemove(false)
+      void navigate({ to: '/' })
+    } catch {
+      // toastAction already showed error
+    }
+  }
 
   if (isLoadingApps) {
     return (
@@ -139,13 +172,55 @@ function AppPage() {
     )
   }
 
+  const name = app.name
+  // The list answers these flags to an administrator alone.
+  const actionMenu =
+    app.uploaded || app.removable ? (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant='ghost' size='icon' aria-label={t`App actions`}>
+            <MoreHorizontal className='h-4 w-4' />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align='end'>
+          {app.uploaded && (
+            <DropdownMenuItem onClick={fileInstall.choose}>
+              <Download className='me-2 h-4 w-4' />
+              <Trans>Install new version from file</Trans>
+            </DropdownMenuItem>
+          )}
+          {app.removable && (
+            <DropdownMenuItem onClick={() => setConfirmRemove(true)}>
+              <Trash2 className='me-2 h-4 w-4' />
+              <Trans>Remove</Trans>
+            </DropdownMenuItem>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ) : undefined
+
   return (
     <>
+      {app.uploaded && fileInstall.element}
       <PageHeader
         title={app.name}
         icon={<Package className='size-4 md:size-5' />}
         back={{ label: t`Back to apps`, onFallback: goBackToApps }}
+        menuAction={actionMenu}
       />
+      {app.removable && (
+        <ConfirmDialog
+          open={confirmRemove}
+          onOpenChange={setConfirmRemove}
+          title={t`Remove ${name}?`}
+          desc={t`This will remove ${name} from the server for every user.`}
+          confirmText={t`Remove`}
+          icon={<Trash2 className='size-4' />}
+          destructive
+          handleConfirm={handleRemove}
+          isLoading={removeMutation.isPending}
+        />
+      )}
       <Main className='space-y-6 pt-2'>
         <div className='flex items-center border-b'>
           <div className='flex gap-1'>
@@ -484,6 +559,11 @@ function PermissionsTab({
   const [grantingPermission, setGrantingPermission] = useState<string | null>(
     null
   )
+  // A restricted permission is granted only once the user confirms it.
+  const [confirmGrant, setConfirmGrant] = useState<{
+    permission: string
+    name: string
+  } | null>(null)
 
   const handleRevoke = async (permission: string) => {
     setRevokingPermission(permission)
@@ -515,11 +595,25 @@ function PermissionsTab({
         }
       )
       setGrantDialogOpen(false)
+      setConfirmGrant(null)
     } catch {
       // toastAction already showed error
     } finally {
       setGrantingPermission(null)
     }
+  }
+
+  const handleChoose = (p: {
+    permission: string
+    name: string
+    restricted: boolean
+  }) => {
+    if (!p.restricted) {
+      void handleGrant(p.permission)
+      return
+    }
+    setGrantDialogOpen(false)
+    setConfirmGrant({ permission: p.permission, name: p.name })
   }
 
   if (error) {
@@ -573,7 +667,7 @@ function PermissionsTab({
                 {availablePermissions.map((p) => (
                   <button
                     key={p.permission}
-                    onClick={() => handleGrant(p.permission)}
+                    onClick={() => handleChoose(p)}
                     disabled={grantingPermission !== null}
                     className='hover:bg-hover flex w-full items-center justify-between rounded-lg border p-3.5 text-start text-sm transition-colors disabled:opacity-50'
                   >
@@ -607,6 +701,24 @@ function PermissionsTab({
         )
       }
     >
+      <ConfirmDialog
+        open={confirmGrant !== null}
+        onOpenChange={(open) => {
+          if (!open) setConfirmGrant(null)
+        }}
+        title={t`Grant permission?`}
+        desc={t`This will grant the "${confirmGrant?.name ?? ''}" permission to ${appName}.`}
+        confirmText={t`Grant permission`}
+        icon={<Check className='size-4' />}
+        destructive
+        handleConfirm={() => {
+          if (confirmGrant) void handleGrant(confirmGrant.permission)
+        }}
+        isLoading={
+          confirmGrant !== null &&
+          grantingPermission === confirmGrant.permission
+        }
+      />
       <div className='space-y-2 divide-y-0'>
         {grantedPermissions.length > 0 ? (
           grantedPermissions.map((permission) => (

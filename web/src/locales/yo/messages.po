@@ -258,10 +258,6 @@ msgstr "Fi àṣàyàn kún"
 msgid "Add tag"
 msgstr "Fi tag kún"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Fi sí ìwé-àṣẹ"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Fi sí àwọn ìfitónilétí tó wà"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "App"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Àwọn ìṣe app"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Alaye app"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "A ti fi app sí ẹ̀rọ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "A fi áàpù sori ẹrọ ní àṣeyọrí"
 
@@ -349,6 +342,10 @@ msgstr "A fi áàpù sori ẹrọ ní àṣeyọrí"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "A kò rí app"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "A ti yọ áàpù kúrò"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Àwọn ọ̀nà kúkúrú keyboard tó wà"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Ẹya tó wà:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Awọn ẹya tó wà:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Kamẹra kò sí"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "A ti ṣe àdàkọ sí clipboard"
 msgid "Copy"
 msgstr "Ṣe àdàkọ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Ìkùnà láti gbé"
 msgid "Failed to post comment"
 msgstr "Kò lè fi ọ̀rọ̀-ìṣàlàyé ránṣẹ́"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Kò lè yọ áàpù kúrò"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Kò lè tún prompt ṣe"
@@ -1319,7 +1314,7 @@ msgstr "Ìkùnà láti ṣàtúnṣe ìṣọ́"
 msgid "Failed to upload attachment"
 msgstr "Kò lè gbé àfikún sókè"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Faili:"
 
@@ -1333,8 +1328,6 @@ msgstr "Àwọn fáìlì"
 msgid "Fingerprint"
 msgstr "Àmì-ìka"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Àmì-ìka:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Fún ní àyè"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Fún ní àyè"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Fún ní àyè?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Àwòrán lẹ́tà àkọ́kọ́"
 msgid "Initials avatar for {name}"
 msgstr "Àwòrán lẹ́tà àkọ́kọ́ fún {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Fi sórí"
 msgid "Install {0}?"
 msgstr "Fi {0} sori ẹrọ?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Fi sórí láti fáìlì"
@@ -1480,11 +1477,16 @@ msgstr "Fi sórí láti fáìlì"
 msgid "Install from publisher"
 msgstr "Fi sórí láti publisher"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Fi ẹ̀dà tuntun sórí láti fáìlì"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Àwọn app tí a ti fi sórí"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Àwọn lẹ́tà, nọ́mbà, àyè, ìlà-àsopọ̀, àti ìlà-ìt�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Ìmọ́lẹ̀"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Ọna asopọ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Ìránnilétí"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Yọ kúrò"
 
@@ -2209,6 +2209,10 @@ msgstr "Yọ àyẹ̀wò {0} kúrò"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Yọ {name} kúrò"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Yọ {name} kúrò?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Yọ item kúrò"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Yọ ọ̀nà ìjápọ̀ kúrò"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Ń yọ kúrò..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Olupin naa da oju-ìwé wẹ́ẹ̀bù padà dípò data."
 msgid "This app does not have version management"
 msgstr "App yìí kò ní ìṣàkóso ẹ̀dà"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "App yii ti fi sori ẹrọ taara lati ọdọ olutẹjade rẹ ati pe ko ti ṣe ayẹwo. O le jẹ malware."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Ìṣàmúlò yìí kò ní àṣẹ láti lo kọ́kọ́rọ́-ìwọlé rẹ. Fàyè gbà á ní Ètò, lábẹ́ Àwọn Àṣẹ."
@@ -2706,6 +2710,15 @@ msgstr "Ìṣàmúlò yìí kò ní àṣẹ láti lo kọ́kọ́rọ́-ìwọl
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Èyí yóò pa eré náà àti ìjíròrò rẹ̀ rẹ́ pátápátá. A kò lè yí ìṣe yìí padà."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Eyi yoo fún {appName} ní àyè \"{0}\"."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Eyi yoo yọ {name} kúrò lórí olupin fún gbogbo àwọn olùmúlò."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Kò lè sopọ̀ mọ́ sáfà jíjìnnà"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "A kò lè darapọ̀ mọ́ recommendations service"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Ko le ṣe ikojọpọ alaye app. App le ma wa tabi olutẹjade le wa ni aisinipo."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Jẹ́rìí sí àdírẹ́sì email"
 msgid "Version"
 msgstr "Ẹ̀dà"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Ẹya {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "A ti fi ẹ̀dà {0} sori ẹrọ"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

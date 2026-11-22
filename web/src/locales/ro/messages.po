@@ -258,10 +258,6 @@ msgstr "Adaugă opțiune"
 msgid "Add tag"
 msgstr "Adaugă etichetă"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Adaugă în director"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Adaugă la notificările existente"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Aplicație"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Acțiunile aplicației"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Informații despre aplicație"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Aplicație instalată"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Aplicația a fost instalată cu succes"
 
@@ -349,6 +342,10 @@ msgstr "Aplicația a fost instalată cu succes"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Aplicația nu a fost găsită"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Aplicația a fost eliminată"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Scurtături de tastatură disponibile"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Versiune disponibilă:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Versiuni disponibile:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Camera nu este disponibilă"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Copiat în clipboard"
 msgid "Copy"
 msgstr "Copiază"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Mutarea a eșuat"
 msgid "Failed to post comment"
 msgstr "Postarea comentariului a eșuat"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Eliminarea aplicației a eșuat"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Resetarea promptului a eșuat"
@@ -1319,7 +1314,7 @@ msgstr "Actualizarea urmăririi a eșuat"
 msgid "Failed to upload attachment"
 msgstr "Încărcarea atașamentului a eșuat"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Fișier:"
 
@@ -1333,8 +1328,6 @@ msgstr "Fișiere"
 msgid "Fingerprint"
 msgstr "Amprentă"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Amprentă:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Acordă"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Acordă permisiunea"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Acorzi permisiunea?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar cu inițiale"
 msgid "Initials avatar for {name}"
 msgstr "Avatar cu inițiale pentru {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Instalează"
 msgid "Install {0}?"
 msgstr "Instalezi {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Instalează din fișier"
@@ -1480,11 +1477,16 @@ msgstr "Instalează din fișier"
 msgid "Install from publisher"
 msgstr "Instalează de la publisher"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Instalează o versiune nouă din fișier"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Aplicații instalate"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Doar litere, cifre, spații, cratime și bare oblice"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Luminos"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Memento"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Elimină"
 
@@ -2209,6 +2209,10 @@ msgstr "Elimină filtrul {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Elimină {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Elimini {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Elimină articolul"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Elimină linkul"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Se elimină..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Serverul a returnat o pagină web în loc de date."
 msgid "This app does not have version management"
 msgstr "Această aplicație nu are gestionarea versiunilor"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Această aplicație este instalată direct de la publisher-ul său și nu a fost verificată. Poate fi malware."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Această aplicație nu are permisiunea de a folosi cheia dvs. de acces. Permiteți-o în Setări, la Permisiuni."
@@ -2706,6 +2710,15 @@ msgstr "Această aplicație nu are permisiunea de a folosi cheia dvs. de acces. 
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Aceasta va șterge definitiv jocul și discuția asociată. Această acțiune nu poate fi anulată."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Aceasta va acorda permisiunea „{0}” aplicației {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Aceasta va elimina {name} de pe server pentru toți utilizatorii."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Nu se poate conecta la serverul la distanță"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Nu se poate conecta la serviciul de recomandări"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Nu se pot încărca informațiile aplicației. Aplicația poate să nu existe sau publisher-ul poate fi offline."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Verifică adresa de email"
 msgid "Version"
 msgstr "Versiune"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versiunea {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Versiunea {0} a fost instalată"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

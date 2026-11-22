@@ -258,10 +258,6 @@ msgstr "Magdagdag ng option"
 msgid "Add tag"
 msgstr "Magdagdag ng tag"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Idagdag sa directory"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Idagdag sa mga umiiral na notification"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "App"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Mga app action"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Impormasyon ng app"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Na-install ang app"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Matagumpay na na-install ang app"
 
@@ -349,6 +342,10 @@ msgstr "Matagumpay na na-install ang app"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Hindi nahanap ang app"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Inalis ang app"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Mga available na keyboard shortcut"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Available na bersyon:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Mga available na bersyon:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Hindi available ang camera"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Nakopya sa clipboard"
 msgid "Copy"
 msgstr "Kopyahin"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Nabigong ilipat"
 msgid "Failed to post comment"
 msgstr "Nabigong mag-post ng comment"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Nabigong alisin ang app"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Nabigong i-reset ang prompt"
@@ -1319,7 +1314,7 @@ msgstr "Nabigong i-update ang pagsubaybay"
 msgid "Failed to upload attachment"
 msgstr "Nabigong mag-upload ng attachment"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "File:"
 
@@ -1333,8 +1328,6 @@ msgstr "Mga file"
 msgid "Fingerprint"
 msgstr "Fingerprint"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Fingerprint:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Ibigay"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Magbigay ng permission"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Magbigay ng permission?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar na inisyal"
 msgid "Initials avatar for {name}"
 msgstr "Initials avatar para kay {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "I-install"
 msgid "Install {0}?"
 msgstr "I-install ang {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "I-install mula sa file"
@@ -1480,11 +1477,16 @@ msgstr "I-install mula sa file"
 msgid "Install from publisher"
 msgstr "I-install mula sa publisher"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "I-install ang bagong bersyon mula sa file"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Mga naka-install na app"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Mga titik, numero, espasyo, gitling, at slash lamang"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Maliwanag"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Paalala"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Alisin"
 
@@ -2209,6 +2209,10 @@ msgstr "Alisin ang filter na {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Alisin ang {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Alisin ang {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Alisin ang item"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Alisin ang link"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Inaalis..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Nagbalik ang server ng web page sa halip na data."
 msgid "This app does not have version management"
 msgstr "Walang pamamahala ng bersyon ang app na ito"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Ang app na ito ay direktang naka-install mula sa publisher nito at hindi pa nasusuri. Maaaring ito ay malware."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Hindi pinapayagan ang app na ito na gamitin ang iyong passkey. Payagan ito sa Mga Setting, sa ilalim ng Mga Pahintulot."
@@ -2706,6 +2710,15 @@ msgstr "Hindi pinapayagan ang app na ito na gamitin ang iyong passkey. Payagan i
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Permanenteng buburahin nito ang laro at ang chat nito. Hindi na maaaring bawiin ang aksyong ito."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Ibibigay nito ang \"{0}\" na pahintulot sa {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Aalisin nito ang {name} sa server para sa lahat ng user."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Hindi makakonekta sa malayong server"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Hindi makakonekta sa recommendations service"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Hindi ma-load ang impormasyon ng app. Maaaring wala ang app o offline ang publisher."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Beripikahin ang email address"
 msgid "Version"
 msgstr "Bersyon"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Bersyon {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Na-install ang bersyon {0}"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

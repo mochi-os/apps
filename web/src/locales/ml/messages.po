@@ -258,10 +258,6 @@ msgstr "ഓപ്ഷൻ ചേർക്കുക"
 msgid "Add tag"
 msgstr "ടാഗ് ചേർക്കുക"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "ഡയറക്ടറിയിലേക്ക് ചേർക്കുക"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "നിലവിലുള്ള അറിയിപ്പുകളിലേക്ക് ചേർക്കുക"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "ആപ്പ്"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "ആപ്പ് പ്രവർത്തനങ്ങൾ"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "ആപ്പ് വിവരങ്ങൾ"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തു"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "ആപ്പ് വിജയകരമായി ഇൻസ്റ്റാൾ ചെയ്തു"
 
@@ -349,6 +342,10 @@ msgstr "ആപ്പ് വിജയകരമായി ഇൻസ്റ്റാ�
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "ആപ്പ് കണ്ടെത്തിയില്ല"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "ആപ്പ് നീക്കം ചെയ്തു"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "ലഭ്യമായ കീബോർഡ് കുറുക്കുവ�
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "ലഭ്യമായ പതിപ്പ്:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "ലഭ്യമായ പതിപ്പുകൾ:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "ക്യാമറ ലഭ്യമല്ല"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത�
 msgid "Copy"
 msgstr "പകർത്തുക"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "നീക്കാനായില്ല"
 msgid "Failed to post comment"
 msgstr "അഭിപ്രായം പോസ്റ്റുചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "ആപ്പ് നീക്കം ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "പ്രോംപ്റ്റ് റീസെറ്റ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
@@ -1319,7 +1314,7 @@ msgstr "നിരീക്ഷണം അപ്‌ഡേറ്റ് ചെയ്�
 msgid "Failed to upload attachment"
 msgstr "അറ്റാച്ച്മെന്റ് അപ്‌ലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ഫയൽ:"
 
@@ -1333,8 +1328,6 @@ msgstr "ഫയലുകൾ"
 msgid "Fingerprint"
 msgstr "വിരലടയാളം"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "ഫിംഗർപ്രിന്റ്:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "അനുവദിക്കുക"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "അനുമതി നൽകുക"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "അനുമതി നൽകണോ?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "ഇനിഷ്യൽ അവതാർ"
 msgid "Initials avatar for {name}"
 msgstr "{name}-ന്റെ ഇനിഷ്യൽ അവതാർ"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "ഇൻസ്റ്റാൾ ചെയ്യുക"
 msgid "Install {0}?"
 msgstr "{0} ഇൻസ്റ്റാൾ ചെയ്യണോ?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ഫയലിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക"
@@ -1480,11 +1477,16 @@ msgstr "ഫയലിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ
 msgid "Install from publisher"
 msgstr "പബ്ലിഷറിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "ഫയലിൽ നിന്ന് പുതിയ പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "അക്ഷരങ്ങൾ, അക്കങ്ങൾ, സ്പേസ�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ലൈറ്റ്"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "ലിങ്ക്"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "ഓർമ്മപ്പെടുത്തൽ"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} ഫിൽട്ടർ നീക്കംചെയ്യുക"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} നീക്കം ചെയ്യുക"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} നീക്കം ചെയ്യണോ?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "ഇനം നീക്കം ചെയ്യുക"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "ലിങ്ക് നീക്കം ചെയ്യുക"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "നീക്കം ചെയ്യുന്നു..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "സെർവർ ഡാറ്റയ്ക്ക് പകരം ഒരു
 msgid "This app does not have version management"
 msgstr "ഈ ആപ്പിന് വേർഷൻ മാനേജ്മെന്റ് ഇല്ല"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "ഈ ആപ്പ് അതിന്റെ പ്രസാധകനിൽ നിന്ന് നേരിട്ട് ഇൻസ്റ്റാൾ ചെയ്തതാണ്, പരിശോധിച്ചിട്ടില്ല. ഇത് മാൽവെയർ ആകാം."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "ഈ ആപ്പിന് നിങ്ങളുടെ പാസ്കീ ഉപയോഗിക്കാൻ അനുവാദമില്ല. ക്രമീകരണങ്ങളിൽ, അനുമതികൾക്ക് കീഴിൽ അത് അനുവദിക്കുക."
@@ -2706,6 +2710,15 @@ msgstr "ഈ ആപ്പിന് നിങ്ങളുടെ പാസ്കീ
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "ഇത് ഗെയിമും അതിന്റെ ചാറ്റും ശാശ്വതമായി ഇല്ലാതാക്കും. ഈ പ്രവർത്തി പഴയപടിയാക്കാൻ കഴിയില്ല."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "ഇത് {appName} ന് \"{0}\" അനുമതി നൽകും."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "ഇത് എല്ലാ ഉപയോക്താക്കൾക്കുമായി സെർവറിൽ നിന്ന് {name} നീക്കം ചെയ്യും."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "റിമോട്ട് സെർവറുമായി കണക്റ�
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "ശുപാർശ സർവീസിലേക്ക് കണക്റ്റ് ചെയ്യാൻ കഴിയുന്നില്ല"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "ആപ്പ് വിവരങ്ങൾ ലോഡ് ചെയ്യാൻ കഴിയില്ല. ആപ്പ് നിലവിലുണ്ടാകാനിടയില്ല അല്ലെങ്കിൽ പ്രസാധകൻ ഓഫ്‌ലൈനായിരിക്കാം."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "ഇമെയിൽ വിലാസം സ്ഥിരീകരിക്�
 msgid "Version"
 msgstr "പതിപ്പ്"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "പതിപ്പ് {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "പതിപ്പ് {0} ഇൻസ്റ്റാൾ ചെയ്തു"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

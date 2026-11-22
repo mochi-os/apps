@@ -258,10 +258,6 @@ msgstr "オプションを追加"
 msgid "Add tag"
 msgstr "タグを追加"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "ディレクトリに追加"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "既存の通知に追加"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "アプリ"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "アプリ操作"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "アプリ情報"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "アプリをインストールしました"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "アプリをインストールしました"
 
@@ -349,6 +342,10 @@ msgstr "アプリをインストールしました"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "アプリが見つかりません"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "アプリを削除しました"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -421,11 +418,6 @@ msgstr "利用可能なキーボードショートカット"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
-msgstr "利用可能なバージョン:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
 msgstr "利用可能なバージョン:"
 
 #: src/features/apps/index.tsx
@@ -535,9 +527,8 @@ msgstr "カメラを利用できません"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "クリップボードにコピーしました"
 msgid "Copy"
 msgstr "コピー"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "移動に失敗しました"
 msgid "Failed to post comment"
 msgstr "コメントの投稿に失敗しました"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "アプリの削除に失敗しました"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "プロンプトのリセットに失敗しました"
@@ -1319,7 +1314,7 @@ msgstr "追跡の更新に失敗しました"
 msgid "Failed to upload attachment"
 msgstr "添付ファイルのアップロードに失敗しました"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ファイル:"
 
@@ -1333,8 +1328,6 @@ msgstr "ファイル"
 msgid "Fingerprint"
 msgstr "フィンガープリント"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "フィンガープリント："
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "付与"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "権限を付与"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "権限を付与しますか？"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "イニシャルのアバター"
 msgid "Initials avatar for {name}"
 msgstr "{name} のイニシャルのアバター"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "インストール"
 msgid "Install {0}?"
 msgstr "{0}をインストールしますか?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ファイルからインストール"
@@ -1480,11 +1477,16 @@ msgstr "ファイルからインストール"
 msgid "Install from publisher"
 msgstr "パブリッシャーからインストール"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "ファイルから新しいバージョンをインストール"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "インストール済みアプリ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "使用できるのは文字、数字、スペース、ハイフン、ス
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ライト"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "リンク"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "リマインダー"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "削除"
 
@@ -2209,6 +2209,10 @@ msgstr "{0}フィルターを削除"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name}を削除"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name}を削除しますか？"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "項目を削除"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "リンクを削除"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "削除中..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "サーバーがデータではなくウェブページを返しました
 msgid "This app does not have version management"
 msgstr "このアプリにはバージョン管理がありません"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "このアプリは発行元から直接インストールされており、検証されていません。マルウェアの可能性があります。"
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "このアプリはパスキーの使用を許可されていません。設定の「権限」で許可してください。"
@@ -2706,6 +2710,15 @@ msgstr "このアプリはパスキーの使用を許可されていません。
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "この操作でゲームとそのチャットが完全に削除されます。この操作は元に戻せません。"
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "これにより、{appName}に\"{0}\"権限が付与されます。"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "これにより、すべてのユーザーに対して{name}がサーバーから削除されます。"
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "リモートサーバーに接続できません"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "おすすめサービスに接続できません"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "アプリ情報を読み込めません。アプリが存在しないか、発行元がオフラインの可能性があります。"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "メールアドレスを認証"
 msgid "Version"
 msgstr "バージョン"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "バージョン {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "バージョン{0}をインストールしました"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

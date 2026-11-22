@@ -258,10 +258,6 @@ msgstr "ເພີ່ມຕົວເລືອກ"
 msgid "Add tag"
 msgstr "ເພີ່ມແທັກ"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "ເພີ່ມໃສ່ສາລະບານ"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "ເພີ່ມໃສ່ການແຈ້ງເຕືອນທີ່ມີຢູ່"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "ແອັບ"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "ການກະທຳຂອງແອັບ"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "ຂໍ້ມູນແອັບ"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "ຕິດຕັ້ງແອັບແລ້ວ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "ຕິດຕັ້ງແອັບສຳເລັດແລ້ວ"
 
@@ -349,6 +342,10 @@ msgstr "ຕິດຕັ້ງແອັບສຳເລັດແລ້ວ"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "ບໍ່ພົບແອັບ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "ລຶບແອັບອອກແລ້ວ"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -421,11 +418,6 @@ msgstr "ປຸ່ມລັດແປ້ນພິມທີ່ມີຢູ່"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
-msgstr "ເວີຊັນທີ່ມີຢູ່:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
 msgstr "ເວີຊັນທີ່ມີຢູ່:"
 
 #: src/features/apps/index.tsx
@@ -535,9 +527,8 @@ msgstr "ບໍ່ມີກ້ອງຖ່າຍຮູບ"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "ສຳເນົາໄປຄລິບບອດແລ້ວ"
 msgid "Copy"
 msgstr "ສຳເນົາ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "ຍ້າຍບໍ່ສຳເລັດ"
 msgid "Failed to post comment"
 msgstr "ໂພສຄຳເຫັນລົ້ມເຫຼວ"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "ລຶບແອັບອອກລົ້ມເຫຼວ"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "ຣີເຊັດພຣອມທ໌ລົ້ມເຫຼວ"
@@ -1319,7 +1314,7 @@ msgstr "ອັບເດດການຕິດຕາມບໍ່ສຳເລັດ
 msgid "Failed to upload attachment"
 msgstr "ອັບໂຫຼດໄຟລ໌ແນບລົ້ມເຫຼວ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ໄຟລ໌:"
 
@@ -1333,8 +1328,6 @@ msgstr "ໄຟລ໌"
 msgid "Fingerprint"
 msgstr "ລາຍນິ້ວມື"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "ລາຍນິ້ວມື:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "ໃຫ້ສິດ"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "ໃຫ້ສິດ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "ໃຫ້ສິດ?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "ອະວາຕາຕົວອັກສອນຫຍໍ້"
 msgid "Initials avatar for {name}"
 msgstr "ອະວາຕາຕົວອັກສອນຫຍໍ້ສຳລັບ {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "ຕິດຕັ້ງ"
 msgid "Install {0}?"
 msgstr "ຕິດຕັ້ງ {0} ບໍ?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ຕິດຕັ້ງຈາກໄຟລ໌"
@@ -1480,11 +1477,16 @@ msgstr "ຕິດຕັ້ງຈາກໄຟລ໌"
 msgid "Install from publisher"
 msgstr "ຕິດຕັ້ງຈາກຜູ້ເຜີຍແຜ່"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "ຕິດຕັ້ງເວີຊັນໃໝ່ຈາກໄຟລ໌"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "ແອັບທີ່ຕິດຕັ້ງແລ້ວ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "ໃຊ້ໄດ້ສະເພາະຕົວອັກສອນ ຕົ�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ສະຫວ່າງ"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "ລິ້ງ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "ການແຈ້ງເຕືອນ"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "ລຶບອອກ"
 
@@ -2209,6 +2209,10 @@ msgstr "ລຶບຕົວກອງ {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "ລຶບ {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "ລຶບ {name} ບໍ?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "ລຶບລາຍການ"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "ລຶບລິ້ງ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "ກຳລັງລຶບ..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "ເຊີບເວີສົ່ງຄືນໜ້າເວັບແທນ
 msgid "This app does not have version management"
 msgstr "ແອັບນີ້ບໍ່ມີການຈັດການເວີຊັນ"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "ແອັບນີ້ຖືກຕິດຕັ້ງໂດຍກົງຈາກຜູ້ເຜີຍແຜ່ແລະຍັງບໍ່ໄດ້ຮັບການກວດສອບ. ມັນອາດເປັນ ຊອບແວອັນຕະລາຍ."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "ແອັບນີ້ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ໃຊ້ກະແຈຜ່ານຂອງທ່ານ. ອະນຸຍາດໃນການຕັ້ງຄ່າ, ພາຍໃຕ້ການອະນຸຍາດ."
@@ -2706,6 +2710,15 @@ msgstr "ແອັບນີ້ບໍ່ໄດ້ຮັບອະນຸຍາດໃ
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "ການດຳເນີນການນີ້ຈະລົບເກມ ແລະ ການສົນທະນາຂອງມັນຖາວອນ. ບໍ່ສາມາດຍົກເລີກການດຳເນີນການນີ້ໄດ້."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "ນີ້ຈະໃຫ້ສິດ \"{0}\" ແກ່ {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "ນີ້ຈະລຶບ {name} ອອກຈາກເຊີບເວີສຳລັບຜູ້ໃຊ້ທຸກຄົນ."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບເຊີບ
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບບໍລິການແນະນຳ"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "ບໍ່ສາມາດໂຫຼດຂໍ້ມູນແອັບ. ແອັບອາດບໍ່ມີຢູ່ຫຼືຜູ້ເຜີຍແຜ່ອາດຈະອອບລາຍ."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "ຢືນຢັນທີ່ຢູ່ອີເມວ"
 msgid "Version"
 msgstr "ເວີຊັນ"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "ເວີຊັນ {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "ຕິດຕັ້ງເວີຊັນ {0} ແລ້ວ"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

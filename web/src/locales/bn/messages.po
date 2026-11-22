@@ -258,10 +258,6 @@ msgstr "অপশন যোগ করুন"
 msgid "Add tag"
 msgstr "ট্যাগ যোগ করুন"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "ডিরেক্টরিতে যোগ করুন"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "বিদ্যমান নোটিফিকেশনে যোগ করুন"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "অ্যাপ"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "অ্যাপ অ্যাকশন"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "অ্যাপ তথ্য"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "অ্যাপ ইনস্টল হয়েছে"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "অ্যাপ সফলভাবে ইনস্টল হয়েছে"
 
@@ -349,6 +342,10 @@ msgstr "অ্যাপ সফলভাবে ইনস্টল হয়েছ
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "অ্যাপ পাওয়া যায়নি"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "অ্যাপ সরানো হয়েছে"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "উপলব্ধ কীবোর্ড শর্টকাট"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "উপলব্ধ সংস্করণ:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "উপলব্ধ সংস্করণসমূহ:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "ক্যামেরা অনুপলব্ধ"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "ক্লিপবোর্ডে কপি করা হয়েছে
 msgid "Copy"
 msgstr "কপি করুন"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "সরানো ব্যর্থ"
 msgid "Failed to post comment"
 msgstr "মন্তব্য পোস্ট করতে ব্যর্থ"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "অ্যাপ সরাতে ব্যর্থ"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "প্রম্পট রিসেট করতে ব্যর্থ"
@@ -1319,7 +1314,7 @@ msgstr "পর্যবেক্ষণ আপডেট ব্যর্থ"
 msgid "Failed to upload attachment"
 msgstr "সংযুক্তি আপলোড করতে ব্যর্থ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ফাইল:"
 
@@ -1333,8 +1328,6 @@ msgstr "ফাইলসমূহ"
 msgid "Fingerprint"
 msgstr "ফিঙ্গারপ্রিন্ট"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "ফিঙ্গারপ্রিন্ট:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "প্রদান করুন"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "অনুমতি প্রদান করুন"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "অনুমতি প্রদান করবেন?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "আদ্যক্ষর অবতার"
 msgid "Initials avatar for {name}"
 msgstr "{name}-এর আদ্যক্ষর অবতার"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "ইনস্টল করুন"
 msgid "Install {0}?"
 msgstr "{0} ইনস্টল করবেন?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ফাইল থেকে ইনস্টল করুন"
@@ -1480,11 +1477,16 @@ msgstr "ফাইল থেকে ইনস্টল করুন"
 msgid "Install from publisher"
 msgstr "পাবলিশার থেকে ইনস্টল করুন"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "ফাইল থেকে নতুন সংস্করণ ইনস্টল করুন"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "ইনস্টল করা অ্যাপ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "শুধু অক্ষর, সংখ্যা, ফাঁকা জা
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "হালকা"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "লিঙ্ক"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "অনুস্মারক"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "সরান"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} ফিল্টার সরান"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} সরান"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} সরাবেন?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "আইটেম সরান"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "লিঙ্ক সরান"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "সরানো হচ্ছে..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "সার্ভার ডেটার পরিবর্তে একট
 msgid "This app does not have version management"
 msgstr "এই অ্যাপের সংস্করণ ব্যবস্থাপনা নেই"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "এই অ্যাপটি সরাসরি এর প্রকাশক থেকে ইনস্টল করা হয়েছে এবং যাচাই করা হয়নি। এটি ম্যালওয়্যার হতে পারে।"
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "এই অ্যাপটিকে আপনার পাসকি ব্যবহারের অনুমতি নেই। সেটিংসে, অনুমতির অধীনে এটির অনুমতি দিন।"
@@ -2706,6 +2710,15 @@ msgstr "এই অ্যাপটিকে আপনার পাসকি ব�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "এটি গেম এবং এর চ্যাট স্থায়ীভাবে মুছে ফেলবে। এটি ফিরিয়ে আনা যাবে না।"
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "এটি {appName}-কে \"{0}\" অনুমতি প্রদান করবে।"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "এটি সকল ব্যবহারকারীর জন্য সার্ভার থেকে {name} সরিয়ে দেবে।"
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "দূরবর্তী সার্ভারে সংযোগ কর
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "সুপারিশ সার্ভিসে সংযোগ করা যাচ্ছে না"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "অ্যাপ তথ্য লোড করতে অক্ষম। অ্যাপটি বিদ্যমান নাও থাকতে পারে বা প্রকাশক অফলাইনে থাকতে পারে।"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "ইমেল ঠিকানা যাচাই করুন"
 msgid "Version"
 msgstr "সংস্করণ"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "সংস্করণ {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "সংস্করণ {0} ইনস্টল হয়েছে"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

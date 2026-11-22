@@ -258,10 +258,6 @@ msgstr "Optie toevoegen"
 msgid "Add tag"
 msgstr "Tag toevoegen"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Toevoegen aan directory"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Toevoegen aan bestaande meldingen"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "App"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "App-acties"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "App-informatie"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "App geïnstalleerd"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "App succesvol geïnstalleerd"
 
@@ -349,6 +342,10 @@ msgstr "App succesvol geïnstalleerd"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "App niet gevonden"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "App verwijderd"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Beschikbare sneltoetsen"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Beschikbare versie:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Beschikbare versies:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Camera niet beschikbaar"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Gekopieerd naar klembord"
 msgid "Copy"
 msgstr "Kopiëren"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Verplaatsen mislukt"
 msgid "Failed to post comment"
 msgstr "Reactie plaatsen mislukt"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "App verwijderen mislukt"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Prompt herstellen mislukt"
@@ -1319,7 +1314,7 @@ msgstr "Kan volgen niet bijwerken"
 msgid "Failed to upload attachment"
 msgstr "Bijlage uploaden mislukt"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Bestand:"
 
@@ -1333,8 +1328,6 @@ msgstr "Bestanden"
 msgid "Fingerprint"
 msgstr "Vingerafdruk"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Vingerafdruk:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Verlenen"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Toestemming verlenen"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Toestemming verlenen?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Initialen-avatar"
 msgid "Initials avatar for {name}"
 msgstr "Initialen-avatar voor {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Installeren"
 msgid "Install {0}?"
 msgstr "{0} installeren?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Installeren vanuit bestand"
@@ -1480,11 +1477,16 @@ msgstr "Installeren vanuit bestand"
 msgid "Install from publisher"
 msgstr "Installeren vanuit publisher"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Nieuwe versie installeren vanuit bestand"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Geïnstalleerde apps"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Enkel letters, cijfers, spaties, koppeltekens en schuine strepen"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Licht"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Herinnering"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -2209,6 +2209,10 @@ msgstr "Filter {0} verwijderen"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} verwijderen"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} verwijderen?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Item verwijderen"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Link verwijderen"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Bezig met verwijderen..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "De server heeft een webpagina teruggestuurd in plaats van gegevens."
 msgid "This app does not have version management"
 msgstr "Deze app heeft geen versiebeheer"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Deze app wordt rechtstreeks vanaf de uitgever geïnstalleerd en is niet gecontroleerd. Het kan malware zijn."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Deze app mag uw toegangssleutel niet gebruiken. Sta dit toe in Instellingen, onder Machtigingen."
@@ -2706,6 +2710,15 @@ msgstr "Deze app mag uw toegangssleutel niet gebruiken. Sta dit toe in Instellin
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Hierdoor worden het spel en de bijbehorende chat permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Hiermee wordt de \"{0}\"-toestemming aan {appName} verleend."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Hiermee wordt {name} voor alle gebruikers van de server verwijderd."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Kan geen verbinding maken met de externe server"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Kan geen verbinding maken met de aanbevelingenservice"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Kan app-informatie niet laden. De app bestaat mogelijk niet of de uitgever is mogelijk offline."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "E-mailadres verifiëren"
 msgid "Version"
 msgstr "Versie"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versie {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Versie {0} geïnstalleerd"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

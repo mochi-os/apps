@@ -258,10 +258,6 @@ msgstr "Ƙara zaɓi"
 msgid "Add tag"
 msgstr "Ƙara tag"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Ƙara cikin directory"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Ƙara cikin sanarwar da ake da ita"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Manhaja"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Ayyukan app"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Bayanin app"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "An shigar da app"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "An yi nasarar shigar da manhaja"
 
@@ -349,6 +342,10 @@ msgstr "An yi nasarar shigar da manhaja"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Ba a sami app ba"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "An cire manhaja"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Gajerun hanyoyi na keyboard da ake samu"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Sigar da ake da ita:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Sigogi da ake da su:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Babu kyamara"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "An kwafi zuwa clipboard"
 msgid "Copy"
 msgstr "Kwafi"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "An kasa matsawa"
 msgid "Failed to post comment"
 msgstr "An gaza post comment"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "An gaza cire manhaja"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "An gaza sake saita prompt"
@@ -1319,7 +1314,7 @@ msgstr "An kasa sabunta sa ido"
 msgid "Failed to upload attachment"
 msgstr "An gaza upload attachment"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Fayil:"
 
@@ -1333,8 +1328,6 @@ msgstr "Fayiloli"
 msgid "Fingerprint"
 msgstr "Sawun yatsa"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Sawun yatsa:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Ba da"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Ba da izini"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Ba da izini?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar na baƙaƙen farko"
 msgid "Initials avatar for {name}"
 msgstr "Avatar na baƙaƙen farko na {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Shigar da"
 msgid "Install {0}?"
 msgstr "Shigar da {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Shigar daga fayil"
@@ -1480,11 +1477,16 @@ msgstr "Shigar daga fayil"
 msgid "Install from publisher"
 msgstr "Shigar daga publisher"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Shigar da sabuwar sigar daga fayil"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Apps ɗin da aka shigar"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Haruffa, lambobi, gurare, gajerun layuka da layukan karkata kawai"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Haske"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Hanyar haɗi"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Tunatarwa"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Cire"
 
@@ -2209,6 +2209,10 @@ msgstr "Cire matatar {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Cire {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Cire {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Cire abu"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Cire mahaɗi"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Ana cirewa..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Sabar ya mayar da shafin yanar gizo maimakon bayanai."
 msgid "This app does not have version management"
 msgstr "Wannan app ba shi da gudanar da sigar"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Wannan app yana shigar da kai tsaye daga mawallafin sa kuma ba a duba shi ba. Yana iya zama malware."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Ba a ba wannan manhaja izinin amfani da maɓallin shiga naka ba. Ba ta izini a Saituna, ƙarƙashin Izini."
@@ -2706,6 +2710,15 @@ msgstr "Ba a ba wannan manhaja izinin amfani da maɓallin shiga naka ba. Ba ta i
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Wannan zai goge wasan da hirarsa har abada. Ba za a iya sokewa ba."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Wannan zai ba {appName} izinin \"{0}\"."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Wannan zai cire {name} daga sabar ga duk masu amfani."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "An kasa haɗawa da saba mai nesa"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Ba a iya haɗa zuwa service na shawarwari"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Ba a iya loda bayanin app ba. App ɗin bazai wanzu ba ko mawallafin na iya kasancewa kashe."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Tabbatar da adireshin imel"
 msgid "Version"
 msgstr "Sigar"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Sigar {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "An shigar da sigar {0}"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

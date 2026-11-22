@@ -258,10 +258,6 @@ msgstr "زیادکردنی هەڵبژاردە"
 msgid "Add tag"
 msgstr "زیادکردنی تاگ"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "زیادکردن بۆ ڕێبەر"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "زیادکردن بۆ ئاگادارکردنەوە هەبووەکان"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "ئەپ"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "کرداری ئەپ"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "زانیاری ئەپ"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "ئەپ دامەزرا"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "ئەپ بە سەرکەوتوویی دامەزرا"
 
@@ -349,6 +342,10 @@ msgstr "ئەپ بە سەرکەوتوویی دامەزرا"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "ئەپ نەدۆزرایەوە"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "ئەپ لابرا"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "کورتکراوەی تەختەکلیلی بەردەست"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "وەشانی بەردەست:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "وەشانە بەردەستەکان:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "کامێرا بەردەست نییە"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "کۆپی کرا بۆ کلیپبۆرد"
 msgid "Copy"
 msgstr "کۆپیکردن"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "گواستنەوە سەرکەوتوو نەبوو"
 msgid "Failed to post comment"
 msgstr "ناردنی بۆچوون سەرکەوتوو نەبوو"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "لابردنی ئەپ سەرکەوتوو نەبوو"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "ڕێکخستنەوەی پرۆمپت سەرکەوتوو نەبوو"
@@ -1319,7 +1314,7 @@ msgstr "نوێکردنەوەی چاودێری سەرکەوتوو نەبوو"
 msgid "Failed to upload attachment"
 msgstr "بارکردنی هاوپێچ سەرکەوتوو نەبوو"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "فایل:"
 
@@ -1333,8 +1328,6 @@ msgstr "فایلەکان"
 msgid "Fingerprint"
 msgstr "پەنجەمۆر"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "پەنجەمۆر:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "پێدان"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "پێدانی ڕێگەپێدان"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "ڕێگەپێدان بدرێت؟"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "ئەڤاتاری پیتە سەرەتاییەکان"
 msgid "Initials avatar for {name}"
 msgstr "ئەڤاتاری پیتە سەرەتاییەکان بۆ {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "دامەزراندن"
 msgid "Install {0}?"
 msgstr "دامەزراندنی {0}؟"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "دامەزراندن لە فایل"
@@ -1480,11 +1477,16 @@ msgstr "دامەزراندن لە فایل"
 msgid "Install from publisher"
 msgstr "دامەزراندن لە بڵاوکەرەوە"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "دامەزراندنی وەشانی نوێ لە فایل"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "ئەپە دامەزرێنراوەکان"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "تەنها پیت، ژمارە، بۆشایی، هێڵی بچووک و �
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ڕووناک"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "بەستەر"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "بیرخەرەوە"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "لابردن"
 
@@ -2209,6 +2209,10 @@ msgstr "لابردنی فیلتەری {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "لابردنی {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "لابردنی {name}؟"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "لابردنی بڕگە"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "بەستەر بسڕەوە"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "لابردن..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "ڕاژەکار لە جیاتی داتا پەڕەیەکی وێبی گەڕ
 msgid "This app does not have version management"
 msgstr "ئەم ئەپە بەڕێوەبردنی وەشانی نییە"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "ئەم ئەپە ڕاستەوخۆ لە بڵاوکەرەوەکەیەوە دامەزراوە و پێداچوونەوەی نەکراوە. لەوانەیە مالوەیر بێت."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "ئەم بەرنامەیە ڕێگەپێدراو نییە پاسکییەکەت بەکاربهێنێت. لە ڕێکخستنەکان، لەژێر ڕێگەپێدانەکان ڕێگەی پێبدە."
@@ -2706,6 +2710,15 @@ msgstr "ئەم بەرنامەیە ڕێگەپێدراو نییە پاسکییەک
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "ئەمە یارییەکە و چاتەکەی بە یەکجاری دەسڕێتەوە. ئەم کردارە ناتوانرێت پووچ بکرێتەوە."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "ئەمە ڕێگەپێدانی \"{0}\" بە {appName} دەدات."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "ئەمە {name} لە ڕاژەکار بۆ هەموو بەکارهێنەران لادەبات."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "نەتوانرا پەیوەندی بە ڕاژەکاری دوور بکر�
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "ناتوانرێت پەیوەندی بکرێت بە خزمەتگوزاری پێشنیارەکان"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "ناتوانرێت زانیاری ئەپ بارببرێت. لەوانەیە ئەپ بوونی نەبێت یان بڵاوکەرەوە دەرهێنرابێت."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "ناونیشانی ئیمەیڵ پشتڕاستبکە"
 msgid "Version"
 msgstr "وەشان"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "وەشانی {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "وەشانی {0} دامەزرا"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

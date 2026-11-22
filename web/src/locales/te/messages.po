@@ -258,10 +258,6 @@ msgstr "ఎంపికను జోడించండి"
 msgid "Add tag"
 msgstr "ట్యాగ్‌ను జోడించండి"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "డైరెక్టరీకి జోడించండి"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "ప్రస్తుత నోటిఫికేషన్‌లకు జోడించండి"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "యాప్"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "యాప్ చర్యలు"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "యాప్ సమాచారం"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "యాప్ ఇన్‌స్టాల్ చేయబడింది"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "యాప్ విజయవంతంగా ఇన్‌స్టాల్ చేయబడింది"
 
@@ -349,6 +342,10 @@ msgstr "యాప్ విజయవంతంగా ఇన్‌స్టాల�
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "యాప్ కనుగొనబడలేదు"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "యాప్ తొలగించబడింది"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "అందుబాటులో ఉన్న కీబోర్డ్ ష
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "అందుబాటులో ఉన్న వెర్షన్:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "అందుబాటులో ఉన్న వెర్షన్‌లు:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "కెమెరా అందుబాటులో లేదు"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "క్లిప్‌బోర్డ్‌కి కాపీ చేయ�
 msgid "Copy"
 msgstr "కాపీ చేయండి"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "తరలించడంలో విఫలమైంది"
 msgid "Failed to post comment"
 msgstr "వ్యాఖ్యను పోస్ట్ చేయడంలో విఫలమైంది"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "యాప్‌ను తొలగించడంలో విఫలమైంది"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "ప్రాంప్ట్‌ను రీసెట్ చేయడంలో విఫలమైంది"
@@ -1319,7 +1314,7 @@ msgstr "పర్యవేక్షణ నవీకరించడంలో వ�
 msgid "Failed to upload attachment"
 msgstr "జోడింపును అప్‌లోడ్ చేయడంలో విఫలమైంది"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ఫైల్:"
 
@@ -1333,8 +1328,6 @@ msgstr "ఫైళ్లు"
 msgid "Fingerprint"
 msgstr "వేలిముద్ర"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "ఫింగర్‌ప్రింట్:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "మంజూరు"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "అనుమతిని మంజూరు చేయండి"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "అనుమతిని మంజూరు చేయాలా?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "మొదటి అక్షరాల అవతార్"
 msgid "Initials avatar for {name}"
 msgstr "{name} కోసం మొదటి అక్షరాల అవతార్"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "ఇన్‌స్టాల్"
 msgid "Install {0}?"
 msgstr "{0} ను ఇన్‌స్టాల్ చేయాలా?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ఫైల్ నుండి ఇన్‌స్టాల్ చేయండి"
@@ -1480,11 +1477,16 @@ msgstr "ఫైల్ నుండి ఇన్‌స్టాల్ చేయం
 msgid "Install from publisher"
 msgstr "పబ్లిషర్ నుండి ఇన్‌స్టాల్ చేయండి"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "ఫైల్ నుండి కొత్త వెర్షన్‌ను ఇన్‌స్టాల్ చేయండి"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "ఇన్‌స్టాల్ చేయబడిన యాప్‌లు"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "అక్షరాలు, సంఖ్యలు, ఖాళీలు, హ
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "లైట్"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "లింక్"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "రిమైండర్"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "తొలగించండి"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} ఫిల్టర్‌ను తొలగించండి"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name}ని తొలగించండి"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name}ని తొలగించాలా?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "ఐటెంను తొలగించండి"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "లింక్‌ను తీసివేయి"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "తొలగిస్తోంది..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "సర్వర్ డేటాకు బదులుగా వెబ్
 msgid "This app does not have version management"
 msgstr "ఈ యాప్‌కు వెర్షన్ మేనేజ్‌మెంట్ లేదు"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "ఈ యాప్ నేరుగా దాని ప్రచురణకర్త నుండి ఇన్‌స్టాల్ చేయబడింది మరియు పరిశీలించబడలేదు. ఇది మాల్‌వేర్ కావచ్చు."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "ఈ యాప్‌కు మీ పాస్‌కీని ఉపయోగించే అనుమతి లేదు. సెట్టింగ్‌లలో, అనుమతుల కింద దానికి అనుమతించండి."
@@ -2706,6 +2710,15 @@ msgstr "ఈ యాప్‌కు మీ పాస్‌కీని ఉపయ�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "ఇది గేమ్‌ను మరియు దాని చాట్‌ను శాశ్వతంగా తొలగిస్తుంది. ఈ చర్యను తిరిగి మార్చలేరు."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "ఇది {appName}కి \"{0}\" అనుమతిని మంజూరు చేస్తుంది."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "ఇది అందరు వినియోగదారుల కోసం సర్వర్ నుండి {name}ని తొలగిస్తుంది."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "రిమోట్ సర్వర్‌కు కనెక్ట్ చ
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "రికమెండేషన్‌ల సర్వీసుకు కనెక్ట్ చేయలేకపోయింది"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "యాప్ సమాచారాన్ని లోడ్ చేయలేకపోయింది. యాప్ ఉనికిలో లేకపోవచ్చు లేదా ప్రచురణకర్త ఆఫ్‌లైన్‌లో ఉండవచ్చు."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "ఇమెయిల్ చిరునామాను ధృవీకర�
 msgid "Version"
 msgstr "వెర్షన్"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "వెర్షన్ {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "వెర్షన్ {0} ఇన్‌స్టాల్ చేయబడింది"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

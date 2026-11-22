@@ -258,10 +258,6 @@ msgstr "Thêm tùy chọn"
 msgid "Add tag"
 msgstr "Thêm thẻ"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Thêm vào danh bạ"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Thêm vào thông báo hiện có"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Ứng dụng"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Hành động ứng dụng"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Thông tin ứng dụng"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Đã cài đặt ứng dụng"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Đã cài đặt ứng dụng thành công"
 
@@ -349,6 +342,10 @@ msgstr "Đã cài đặt ứng dụng thành công"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Không tìm thấy ứng dụng"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Đã xoá ứng dụng"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Phím tắt khả dụng"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Phiên bản có sẵn:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Các phiên bản có sẵn:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Camera không khả dụng"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Đã sao chép vào bộ nhớ tạm"
 msgid "Copy"
 msgstr "Sao chép"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Không thể di chuyển"
 msgid "Failed to post comment"
 msgstr "Không đăng bình luận được"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Không xoá được ứng dụng"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Không đặt lại lời nhắc được"
@@ -1319,7 +1314,7 @@ msgstr "Không thể cập nhật theo dõi"
 msgid "Failed to upload attachment"
 msgstr "Không tải tệp đính kèm lên được"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Tệp:"
 
@@ -1333,8 +1328,6 @@ msgstr "Tệp"
 msgid "Fingerprint"
 msgstr "Dấu vân tay"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Dấu vân tay:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Cấp"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Cấp quyền"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Cấp quyền?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Ảnh đại diện chữ cái đầu"
 msgid "Initials avatar for {name}"
 msgstr "Ảnh đại diện chữ cái đầu của {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Cài đặt"
 msgid "Install {0}?"
 msgstr "Cài đặt {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Cài đặt từ tệp"
@@ -1480,11 +1477,16 @@ msgstr "Cài đặt từ tệp"
 msgid "Install from publisher"
 msgstr "Cài đặt từ nhà phát hành"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Cài đặt phiên bản mới từ tệp"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Ứng dụng đã cài đặt"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Chỉ chữ cái, chữ số, dấu cách, dấu gạch nối và dấu 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Sáng"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Liên kết"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Lời nhắc"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Xoá"
 
@@ -2209,6 +2209,10 @@ msgstr "Xóa bộ lọc {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Xoá {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Xoá {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Xoá mục"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Xóa liên kết"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Đang xoá..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Máy chủ đã trả về một trang web thay vì dữ liệu."
 msgid "This app does not have version management"
 msgstr "Ứng dụng này không có quản lý phiên bản"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Ứng dụng này được cài đặt trực tiếp từ nhà phát hành và chưa được kiểm tra. Nó có thể là phần mềm độc hại."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Ứng dụng này không được phép sử dụng mã khóa của bạn. Hãy cho phép trong Cài đặt, mục Quyền."
@@ -2706,6 +2710,15 @@ msgstr "Ứng dụng này không được phép sử dụng mã khóa của bạ
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Thao tác này sẽ xóa vĩnh viễn trận đấu và cuộc trò chuyện của nó. Không thể hoàn tác thao tác này."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Điều này sẽ cấp quyền \"{0}\" cho {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Điều này sẽ xoá {name} khỏi máy chủ cho mọi người dùng."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Không thể kết nối đến máy chủ từ xa"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Không thể kết nối với dịch vụ đề xuất"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Không thể tải thông tin ứng dụng. Ứng dụng có thể không tồn tại hoặc nhà phát hành có thể đang ngoại tuyến."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Xác minh địa chỉ email"
 msgid "Version"
 msgstr "Phiên bản"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Phiên bản {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Đã cài đặt phiên bản {0}"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

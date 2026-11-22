@@ -258,10 +258,6 @@ msgstr "Додај опцију"
 msgid "Add tag"
 msgstr "Додај ознаку"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Додај у директоријум"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Додај постојећим обавештењима"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Апликација"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Акције апликације"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Информације о апликацији"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Апликација инсталирана"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Апликација је успешно инсталирана"
 
@@ -349,6 +342,10 @@ msgstr "Апликација је успешно инсталирана"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Апликација није пронађена"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Апликација је уклоњена"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Доступне пречице на тастатури"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Доступна верзија:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Доступне верзије:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Камера није доступна"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Копирано у привремену меморију"
 msgid "Copy"
 msgstr "Копирај"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Премештање није успело"
 msgid "Failed to post comment"
 msgstr "Објављивање коментара није успело"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Уклањање апликације није успело"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Ресетовање упита није успело"
@@ -1319,7 +1314,7 @@ msgstr "Ажурирање праћења није успело"
 msgid "Failed to upload attachment"
 msgstr "Отпремање прилога није успело"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Датотека:"
 
@@ -1333,8 +1328,6 @@ msgstr "Датотеке"
 msgid "Fingerprint"
 msgstr "Отисак прста"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Отисак прста:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Додели"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Додели дозволу"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Доделити дозволу?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Аватар са иницијалима"
 msgid "Initials avatar for {name}"
 msgstr "Аватар са иницијалима за {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Инсталирај"
 msgid "Install {0}?"
 msgstr "Инсталирати {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Инсталирај из датотеке"
@@ -1480,11 +1477,16 @@ msgstr "Инсталирај из датотеке"
 msgid "Install from publisher"
 msgstr "Инсталирај од издавача"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Инсталирај нову верзију из датотеке"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Инсталиране апликације"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Само слова, бројеви, размаци, цртице и к�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Светло"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Веза"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Подсетник"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Уклони"
 
@@ -2209,6 +2209,10 @@ msgstr "Уклони филтер {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Уклони {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Уклонити {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Уклони ставку"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Уклони везу"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Уклањање..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Сервер је вратио веб страницу уместо по
 msgid "This app does not have version management"
 msgstr "Ова апликација нема управљање верзијама"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Ова апликација је инсталирана директно од издавача и није проверена. Може бити малвер."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Овој апликацији није дозвољено да користи ваш приступни кључ. Дозволите јој то у Подешавањима, под Дозволе."
@@ -2706,6 +2710,15 @@ msgstr "Овој апликацији није дозвољено да кори�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Ово ће трајно обрисати игру и њено ћаскање. Ова радња се не може опозвати."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Ово ће доделити „{0}“ дозволу апликацији {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Ово ће уклонити {name} са сервера за све кориснике."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Није могуће повезати се са удаљеним сер
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Не могу да се повежем са услугом препорука"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Не могу да учитам информације о апликацији. Апликација можда не постоји или је издавач ван мреже."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Верификуј адресу е-поште"
 msgid "Version"
 msgstr "Верзија"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Верзија {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Верзија {0} је инсталирана"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

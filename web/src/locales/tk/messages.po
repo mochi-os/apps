@@ -258,10 +258,6 @@ msgstr "Wariant goşmak"
 msgid "Add tag"
 msgstr "Bellik goşuň"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Katalog goşmak"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Bar bolan bildirişlere goşmak"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Programma"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Programma hereketleri"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Programma maglumaty"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Programma gurnaldy"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Programma üstünlikli gurnaldy"
 
@@ -349,6 +342,10 @@ msgstr "Programma üstünlikli gurnaldy"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Programma tapylmady"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Programma aýryldy"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Elýeterli klawiatura gysga ýollary"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Elýeterli wersiýa:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Elýeterli wersiýalar:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Kamera elýeterli däl"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Aralyk buferine nusgalandy"
 msgid "Copy"
 msgstr "Nusgalamak"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Göçürmek başartmady"
 msgid "Failed to post comment"
 msgstr "Teswir ýerleşdirilmedi"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Programmany aýryp bolmady"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Görkezme täzeden düzülmedi"
@@ -1319,7 +1314,7 @@ msgstr "Yzarlamany täzelemek başartmady"
 msgid "Failed to upload attachment"
 msgstr "Goşundy ýüklenmedi"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Faýl:"
 
@@ -1333,8 +1328,6 @@ msgstr "Faýllar"
 msgid "Fingerprint"
 msgstr "Barmak yzy"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Barmak yzy:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Ber"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Rugsat ber"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Rugsat berilsinmi?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Baş harplar awatary"
 msgid "Initials avatar for {name}"
 msgstr "{name} üçin baş harplar awatary"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Gurnaýyş"
 msgid "Install {0}?"
 msgstr "{0} gurnaýyşmy?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Faýldan gurnaýyş"
@@ -1480,11 +1477,16 @@ msgstr "Faýldan gurnaýyş"
 msgid "Install from publisher"
 msgstr "Çap edijiden gurnaýyş"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Faýldan täze wersiýany gurnaýyş"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Gurnaňan programmalar"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Diňe harplar, sanlar, boşluklar, defisler we kese çyzyklar"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Açyk"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Salgy"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Ýatladyş"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Aýyr"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} süzgüjini aýyr"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} aýyr"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} aýyrylsynmy?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Elementi aýyr"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Baglanyşygy aýyr"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Aýrylýar..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Serwer maglumatyň ýerine web sahypasyny gaýtardy."
 msgid "This app does not have version management"
 msgstr "Bu programmada wersiýa dolandyryşy ýok"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Bu programma çap edijisinden göni gurnaldy we barlanan däl. Ol zyýanly programma bolup biler."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Bu programma siziň geçiş açaryňyzy ulanmaga rugsat berilmedi. Sazlamalarda, Rugsatlar bölüminde rugsat beriň."
@@ -2706,6 +2710,15 @@ msgstr "Bu programma siziň geçiş açaryňyzy ulanmaga rugsat berilmedi. Sazla
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Bu oýny we onuň söhbetdeşligini hemişelik pozar. Bu hereketi yzyna gaýtaryp bolmaz."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Bu {appName} programmasyna \"{0}\" rugsadyny berer."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Bu {name} programmasyny ähli ulanyjylar üçin serwerden aýrar."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Uzakdaky servere birikmek başartmady"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Maslahat hyzmatyna birikip bolmady"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Programma maglumatlary ýüklenip bilinmedi. Programma ýok bolup biler ýa-da çap ediji oflaýn bolup biler."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "E-poçta salgysyny tassykla"
 msgid "Version"
 msgstr "Wersiýa"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Wersiýa {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "{0} wersiýasy gurnaldy"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

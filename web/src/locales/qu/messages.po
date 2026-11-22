@@ -258,10 +258,6 @@ msgstr "Akllana yapay"
 msgid "Add tag"
 msgstr "Unancha yapay"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Directorio-man yapay"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Kachkaq willaykunaman yapay"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "App"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "App ruwaykuna"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "App willariy"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "App instalasqa"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "App allinta instalakurqan"
 
@@ -349,6 +342,10 @@ msgstr "App allinta instalakurqan"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "App mana tarisqachu"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "App qichusqa"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Teclado atajokuna kachkaq"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Kachkaq versión:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Kachkaq versionkuna:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Cámara mana kanchu"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Clipboard-man copiasqa"
 msgid "Copy"
 msgstr "Copiay"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Mana kuyuchiyta atinchu"
 msgid "Failed to post comment"
 msgstr "Comentariota mana churayta atikurqanchu"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Appta mana qichuyta atikurqanchu"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Mana promptta kaqmanta churayta atinchu"
@@ -1319,7 +1314,7 @@ msgstr "Qatipayta mana musuqchayta atikurqanchu"
 msgid "Failed to upload attachment"
 msgstr "Mana adjuntota wichachiyta atinchu"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Archivo:"
 
@@ -1333,8 +1328,6 @@ msgstr "Archivokuna"
 msgid "Fingerprint"
 msgstr "Ruk'ana unancha"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Ruk'ana unancha:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Qoy"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Permisota qoy"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "¿Permisota qoyta munankichu?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Qallariy letrakuna avatar"
 msgid "Initials avatar for {name}"
 msgstr "{name}-pa qallariy letrakuna avatar"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Instalay"
 msgid "Install {0}?"
 msgstr "¿{0}-ta instalankichu?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Archivomanta instalay"
@@ -1480,11 +1477,16 @@ msgstr "Archivomanta instalay"
 msgid "Install from publisher"
 msgstr "Publicadormanta instalay"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Musuq versionta archivomanta instalay"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Instalasqa appkuna"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Letrakuna, yupaykuna, ch'usaqkuna, guionkuna hinaspa barrakunalla"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Sut'i"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "T'inki"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Yuyarichiq"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Qichuy"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} filtrota qichuy"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name}-ta qichuy"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "¿{name}-ta qichunkichu?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Itemta qichuy"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "T'inkita qichuy"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Qichuchkan..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Servidorqa mana datokunatachu kutichirqan, huk web páginatam."
 msgid "This app does not have version management"
 msgstr "Kay appqa mana versión kamachiyniyuqchu"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Kay appqa publicadorninmanta chiqanmanta instalasqa, mana qhawarisqachu. Malware kanman."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Kay appqa manam yaykuna llaveykita llamk'achiyta atinchu. Wakichiykunapi, Permisokuna ukhupi saqiy."
@@ -2706,6 +2710,15 @@ msgstr "Kay appqa manam yaykuna llaveykita llamk'achiyta atinchu. Wakichiykunapi
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Kayqa pukllayta rimanakuywantin wiñaypaq wischun. Kayqa mana kutichiy atikunchu."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Kayqa \"{0}\" permisota {appName}-man qonqa."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Kayqa {name}-ta servidormanta llapan llamk'aqkunapaq qichunqa."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Karu servidorman mana t'inkiy atikunchu"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Recomendación servicioman mana t'inkiyta atikurqanchu"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "App willariyta mana cargayta atikurqanchu. Appqa mana kanmanchu utaq publicadorqa mana t'inkisqachu kanman."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Email direccionta takyachiy"
 msgid "Version"
 msgstr "Versión"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versión {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "{0} versión instalakurqan"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

@@ -258,10 +258,6 @@ msgstr "Сонголт нэмэх"
 msgid "Add tag"
 msgstr "Шошго нэмэх"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Лавлахад нэмэх"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Одоогийн мэдэгдэлд нэмэх"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Апп"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Апп үйлдлүүд"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Аппын мэдээлэл"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Апп суулгасан"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Апп амжилттай суулгагдлаа"
 
@@ -349,6 +342,10 @@ msgstr "Апп амжилттай суулгагдлаа"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Апп олдсонгүй"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Апп хасагдлаа"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Боломжит товчлуурын хослолууд"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Боломжит хувилбар:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Боломжит хувилбарууд:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Камер ашиглах боломжгүй"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Хуулбарласан"
 msgid "Copy"
 msgstr "Хуулах"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Зөөж чадсангүй"
 msgid "Failed to post comment"
 msgstr "Сэтгэгдэл нийтэлж чадсангүй"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Аппыг хасаж чадсангүй"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Промптыг дахин тохируулж чадсангүй"
@@ -1319,7 +1314,7 @@ msgstr "Хяналтыг шинэчилж чадсангүй"
 msgid "Failed to upload attachment"
 msgstr "Хавсралт байршуулж чадсангүй"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Файл:"
 
@@ -1333,8 +1328,6 @@ msgstr "Файлууд"
 msgid "Fingerprint"
 msgstr "Хурууны хээ"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Хурууны хээ:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Олгох"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Зөвшөөрөл олгох"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Зөвшөөрөл олгох уу?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Товч нэрийн аватар"
 msgid "Initials avatar for {name}"
 msgstr "{name}-ийн товч нэрийн аватар"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Суулгах"
 msgid "Install {0}?"
 msgstr "{0} суулгах уу?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Файлаас суулгах"
@@ -1480,11 +1477,16 @@ msgstr "Файлаас суулгах"
 msgid "Install from publisher"
 msgstr "Хэвлэгчээс суулгах"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Файлаас шинэ хувилбар суулгах"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Суулгасан апп-ууд"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Зөвхөн үсэг, тоо, хоосон зай, зураас, таш
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Цайвар"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Холбоос"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Сануулга"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Хасах"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} шүүлтүүр хасах"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} хасах"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name}-г хасах уу?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Зүйл хасах"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Холбоосыг хасах"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Хасаж байна..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Сервер өгөгдлийн оронд вэб хуудас буца�
 msgid "This app does not have version management"
 msgstr "Энэ программ хувилбарын удирдлагатай биш"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Энэ программ нь хэвлэгчээс шууд суулгасан бөгөөд шалгагдаагүй. Хорт код байж магадгүй."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Энэ аппад таны нэвтрэх түлхүүрийг ашиглахыг зөвшөөрөөгүй. Тохиргооны Зөвшөөрөл хэсэгт зөвшөөрнө үү."
@@ -2706,6 +2710,15 @@ msgstr "Энэ аппад таны нэвтрэх түлхүүрийг ашиг�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Энэ нь тоглоом болон түүний чатыг бүрмөсөн устгана. Энэ үйлдлийг буцаах боломжгүй."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Энэ нь {appName}-д \"{0}\" зөвшөөрлийг олгоно."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Энэ нь {name}-г бүх хэрэглэгчдэд серверээс хасна."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Алсын сервер рүү холбогдож чадсангүй"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Зөвлөмжийн үйлчилгээтэй холбогдох боломжгүй байна"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Программын мэдээллийг ачаалах боломжгүй. Программ байхгүй эсвэл хэвлэгч офлайн байж магадгүй."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Имэйл хаягийг баталгаажуулах"
 msgid "Version"
 msgstr "Хувилбар"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Хувилбар {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "{0} хувилбар суулгагдлаа"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

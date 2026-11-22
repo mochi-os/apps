@@ -258,10 +258,6 @@ msgstr "Tambah pilihan"
 msgid "Add tag"
 msgstr "Tambah tag"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Tambah ka diréktori"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Tambah ka béwara nu aya"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Aplikasi"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Aksi aplikasi"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Inpormasi aplikasi"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Aplikasi dipasang"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Aplikasi hasil dipasang"
 
@@ -349,6 +342,10 @@ msgstr "Aplikasi hasil dipasang"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Aplikasi teu kapanggih"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Aplikasi dipupus"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -421,11 +418,6 @@ msgstr "Pintasan keyboard nu aya"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
-msgstr "Vérsi nu aya:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
 msgstr "Vérsi nu aya:"
 
 #: src/features/apps/index.tsx
@@ -535,9 +527,8 @@ msgstr "Kaméra teu sayogi"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Disalin ka clipboard"
 msgid "Copy"
 msgstr "Salin"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Gagal mindahkeun"
 msgid "Failed to post comment"
 msgstr "Gagal ngirim koméntar"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Gagal mupus aplikasi"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Gagal ngareset prompt"
@@ -1319,7 +1314,7 @@ msgstr "Gagal ngapdet pangawasan"
 msgid "Failed to upload attachment"
 msgstr "Gagal ngunggah lampiran"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Berkas:"
 
@@ -1333,8 +1328,6 @@ msgstr "Berkas"
 msgid "Fingerprint"
 msgstr "Sidik ramo"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Sidik ramo:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Bikeun"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Bikeun idin"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Bikeun idin?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar inisial"
 msgid "Initials avatar for {name}"
 msgstr "Avatar inisial pikeun {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Pasang"
 msgid "Install {0}?"
 msgstr "Pasang {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Pasang ti berkas"
@@ -1480,11 +1477,16 @@ msgstr "Pasang ti berkas"
 msgid "Install from publisher"
 msgstr "Pasang ti publisher"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Pasang versi anyar ti berkas"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Aplikasi nu geus dipasang"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Ngan hurup, angka, spasi, tanda hubung, jeung garis miring"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Caang"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Tumbu"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Panginget"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Pupus"
 
@@ -2209,6 +2209,10 @@ msgstr "Cabut filter {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Cabut {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Cabut {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Cabut item"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Hapus tautan"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Nyabut..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Server malikeun kaca wéb lain data."
 msgid "This app does not have version management"
 msgstr "App ieu teu boga manajemén versi"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "App ieu dipasang langsung ti panerbitna sarta tacan ditaliti. Bisa jadi malware."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Aplikasi ieu teu diidinan ngagunakeun konci akses anjeun. Idinan dina Setélan, dina bagian Idin."
@@ -2706,6 +2710,15 @@ msgstr "Aplikasi ieu teu diidinan ngagunakeun konci akses anjeun. Idinan dina Se
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Ieu bakal ngahapus kaulinan sareng obrolanana sacara permanén. Tindakan ieu teu tiasa dibatalkeun."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Ieu bakal masihan idin \"{0}\" ka {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Ieu bakal mupus {name} ti server pikeun sadaya pangguna."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Teu tiasa nyambung ka server jarak jauh"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Teu tiasa nyambungkeun ka layanan rékoméndasi"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Teu tiasa muat inpormasi app. App bisa jadi teu aya atawa panerbit offline."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Verifikasi alamat email"
 msgid "Version"
 msgstr "Versi"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versi {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Versi {0} dipasang"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

@@ -258,10 +258,6 @@ msgstr "Ongeza chaguo"
 msgid "Add tag"
 msgstr "Ongeza tagi"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Ongeza kwenye saraka"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Ongeza kwenye arifa zilizopo"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Programu"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Vitendo vya programu"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Maelezo ya programu"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Programu imesakinishwa"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Programu imesakinishwa"
 
@@ -349,6 +342,10 @@ msgstr "Programu imesakinishwa"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Programu haijapatikana"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Programu imeondolewa"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Njia za mkato za kibodi zinazopatikana"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Toleo linalopatikana:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Matoleo yanayopatikana:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Kamera haipatikani"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Imenakiliwa kwenye ubao wa kunakili"
 msgid "Copy"
 msgstr "Nakili"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Imeshindwa kuhamisha"
 msgid "Failed to post comment"
 msgstr "Imeshindwa kuchapisha maoni"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Imeshindwa kuondoa programu"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Imeshindwa kuweka upya kichocheo"
@@ -1319,7 +1314,7 @@ msgstr "Imeshindwa kusasisha ufuatiliaji"
 msgid "Failed to upload attachment"
 msgstr "Imeshindwa kupakia kiambatisho"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Faili:"
 
@@ -1333,8 +1328,6 @@ msgstr "Faili"
 msgid "Fingerprint"
 msgstr "Alama ya kidole"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Alama ya kidole:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Toa"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Toa ruhusa"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Toa ruhusa?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar ya herufi za kwanza"
 msgid "Initials avatar for {name}"
 msgstr "Avatar ya herufi za kwanza ya {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Sakinisha"
 msgid "Install {0}?"
 msgstr "Sakinisha {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Sakinisha kutoka faili"
@@ -1480,11 +1477,16 @@ msgstr "Sakinisha kutoka faili"
 msgid "Install from publisher"
 msgstr "Sakinisha kutoka mchapishaji"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Sakinisha toleo jipya kutoka faili"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Programu zilizosakinishwa"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Herufi, nambari, nafasi, vistari na mikwaju pekee"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Mwepesi"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Kiungo"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Kikumbusho"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Ondoa"
 
@@ -2209,6 +2209,10 @@ msgstr "Ondoa kichujio cha {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Ondoa {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Ondoa {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Ondoa kipengele"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Ondoa kiungo"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Inaondoa..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Seva ilirudisha ukurasa wa wavuti badala ya data."
 msgid "This app does not have version management"
 msgstr "Programu hii haina usimamizi wa toleo"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Programu hii inasakinishwa moja kwa moja kutoka kwa mchapishaji wake na haijachunguzwa. Inaweza kuwa programu hasidi."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Programu hii hairuhusiwi kutumia pasiki yako. Iruhusu katika Mipangilio, chini ya Ruhusa."
@@ -2706,6 +2710,15 @@ msgstr "Programu hii hairuhusiwi kutumia pasiki yako. Iruhusu katika Mipangilio,
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Hatua hii itafuta mchezo na mazungumzo yake kabisa. Hatua hii haiwezi kutenduliwa."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Hii itatoa ruhusa ya \"{0}\" kwa {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Hii itaondoa {name} kutoka kwenye seva kwa watumiaji wote."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Imeshindwa kuunganisha kwenye seva ya mbali"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Imeshindwa kuunganisha na huduma ya mapendekezo"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Imeshindwa kupakia maelezo ya programu. Programu inaweza isiwepo au mchapishaji anaweza kuwa nje ya mtandao."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Thibitisha anwani ya barua pepe"
 msgid "Version"
 msgstr "Toleo"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Toleo {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Toleo {0} limesakinishwa"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

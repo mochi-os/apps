@@ -258,10 +258,6 @@ msgstr "افزودن گزینه"
 msgid "Add tag"
 msgstr "افزودن برچسب"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "افزودن به دایرکتوری"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "افزودن به اعلان‌های موجود"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "برنامه"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "عملیات برنامه"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "اطلاعات برنامه"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "برنامه نصب شد"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "برنامه با موفقیت نصب شد"
 
@@ -349,6 +342,10 @@ msgstr "برنامه با موفقیت نصب شد"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "برنامه پیدا نشد"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "برنامه حذف شد"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "میان‌برهای صفحه‌کلید موجود"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "نسخهٔ موجود:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "نسخه‌های موجود:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "دوربین در دسترس نیست"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "در کلیپ‌بورد کپی شد"
 msgid "Copy"
 msgstr "کپی"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "انتقال ناموفق بود"
 msgid "Failed to post comment"
 msgstr "ارسال دیدگاه ناموفق بود"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "حذف برنامه ناموفق بود"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "بازنشانی پرامپت ناموفق بود"
@@ -1319,7 +1314,7 @@ msgstr "به‌روزرسانی دنبال‌کردن ناموفق بود"
 msgid "Failed to upload attachment"
 msgstr "بارگذاری پیوست ناموفق بود"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "فایل:"
 
@@ -1333,8 +1328,6 @@ msgstr "فایل‌ها"
 msgid "Fingerprint"
 msgstr "اثر انگشت"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "اثر انگشت:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "اعطا"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "اعطای مجوز"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "اعطای مجوز؟"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "آواتار حروف اول"
 msgid "Initials avatar for {name}"
 msgstr "آواتار حروف اول {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "نصب"
 msgid "Install {0}?"
 msgstr "{0} نصب شود؟"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "نصب از فایل"
@@ -1480,11 +1477,16 @@ msgstr "نصب از فایل"
 msgid "Install from publisher"
 msgstr "نصب از ناشر برنامه"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "نصب نسخه جدید از فایل"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "اپ‌های نصب‌شده"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "فقط حروف، اعداد، فاصله، خط تیره و اسلش"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "روشن"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "پیوند"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "یادآور"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "حذف"
 
@@ -2209,6 +2209,10 @@ msgstr "حذف فیلتر {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "حذف {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} حذف شود؟"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "حذف آیتم"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "حذف پیوند"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "در حال حذف..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "سرور به‌جای داده، یک صفحهٔ وب برگرداند.
 msgid "This app does not have version management"
 msgstr "این اپ مدیریت نسخه ندارد"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "این اپ مستقیماً از ناشر آن نصب شده و بررسی نشده است. ممکن است بدافزار باشد."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "این برنامه اجازه استفاده از پسکی شما را ندارد. در تنظیمات، بخش مجوزها به آن اجازه دهید."
@@ -2706,6 +2710,15 @@ msgstr "این برنامه اجازه استفاده از پسکی شما را 
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "این کار بازی و گفتگوی آن را برای همیشه حذف می‌کند. این عمل قابل بازگشت نیست."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "این کار مجوز «{0}» را به {appName} اعطا می‌کند."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "این کار {name} را برای همه کاربران از سرور حذف می‌کند."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "اتصال به سرور راه دور ممکن نیست"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "اتصال به سرویس پیشنهادها ممکن نیست"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "بارگذاری اطلاعات اپ ممکن نیست. ممکن است اپ وجود نداشته باشد یا ناشر آفلاین باشد."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "تأیید نشانی ایمیل"
 msgid "Version"
 msgstr "نسخه"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "نسخه {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "نسخه {0} نصب شد"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

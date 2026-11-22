@@ -258,10 +258,6 @@ msgstr "Vebijêrk zêde bike"
 msgid "Add tag"
 msgstr "Etîket zêde bike"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Li pelrêçê zêde bike"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Li agahdariyên heyî zêde bike"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Sepan"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Çalakiyên sepanê"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Agahiyên sepanê"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Sepan hat sazkirin"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Sepan bi serketî hat sazkirin"
 
@@ -349,6 +342,10 @@ msgstr "Sepan bi serketî hat sazkirin"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Sepan nehat dîtin"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Sepan hat rakirin"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Kurtebirên klavyeyê yên berdest"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Versiyona berdest:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Versiyonên berdest:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Kamera tune ye"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Hat kopîkirin li clipboard"
 msgid "Copy"
 msgstr "Kopî bike"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Veguhastin bi ser neket"
 msgid "Failed to post comment"
 msgstr "Şandina şîroveyê neserkeftî bû"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Rakirina sepanê neserkeftî bû"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Sifirkirina prompt neserkeftî bû"
@@ -1319,7 +1314,7 @@ msgstr "Nûvekirina şopandinê bi ser neket"
 msgid "Failed to upload attachment"
 msgstr "Barkirina pêvekê neserkeftî bû"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Pel:"
 
@@ -1333,8 +1328,6 @@ msgstr "Pelan"
 msgid "Fingerprint"
 msgstr "Tilîya destan"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Tilîya destan:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Bide"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Destûrê bide"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Destûrê bide?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatara tîpên destpêkê"
 msgid "Initials avatar for {name}"
 msgstr "Avatara tîpên destpêkê ji bo {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Sazke"
 msgid "Install {0}?"
 msgstr "{0} sazke?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Ji pel sazke"
@@ -1480,11 +1477,16 @@ msgstr "Ji pel sazke"
 msgid "Install from publisher"
 msgstr "Ji weşandêr sazke"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Guhertoya nû ji pel sazke"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Sepanên sazkirî"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Tenê tîp, hejmar, valahî, kêşan û xêzikên paldayî"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Ronî"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Girêdan"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Bîranîn"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Rake"
 
@@ -2209,6 +2209,10 @@ msgstr "Fîltera {0} rake"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} rake"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} rake?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Babetê rake"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Girêdanê rake"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Tê rakirin..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Rajekar li şûna daneyan rûpeleke webê vegerand."
 msgid "This app does not have version management"
 msgstr "Vê sepanê rêvebirina guhertoyan tune ye"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Ev sepan rasterast ji weşanvanê wê hatî sazkirin û nehatiye nirxandin. Dibe ku malware be."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Ev sepan destûr nîne ku passkey-a te bi kar bîne. Di Mîhengan de, di bin Destûran de destûrê bide."
@@ -2706,6 +2710,15 @@ msgstr "Ev sepan destûr nîne ku passkey-a te bi kar bîne. Di Mîhengan de, di
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Ev ê lîstik û sohbeta wê bi awayekî domdar jê bibe. Ev kirin nayê vegerandin."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Ev dê destûra \"{0}\" bide {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Ev dê {name} ji bo hemû bikarhêneran ji serverê rake."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Nikare bi rajekarê dûr ve girê bide"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Nikarî bi servîsa pêşniyaran ve girêdayî bibî"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Agahdariya sepanê nayê barkirin. Dibe ku sepan tune be an weşanvan offline be."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Navnîşana e-nameyê verifîke bike"
 msgid "Version"
 msgstr "Guherto"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Guhertoya {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Guhertoya {0} hat sazkirin"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

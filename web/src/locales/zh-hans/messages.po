@@ -258,10 +258,6 @@ msgstr "添加选项"
 msgid "Add tag"
 msgstr "添加标签"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "添加到目录"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "添加到现有通知"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "应用"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "应用操作"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "应用信息"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "应用已安装"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "应用安装成功"
 
@@ -349,6 +342,10 @@ msgstr "应用安装成功"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "未找到应用"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "应用已移除"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -421,11 +418,6 @@ msgstr "可用键盘快捷键"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
-msgstr "可用版本:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
 msgstr "可用版本:"
 
 #: src/features/apps/index.tsx
@@ -535,9 +527,8 @@ msgstr "相机不可用"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "已复制到剪贴板"
 msgid "Copy"
 msgstr "复制"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "移动失败"
 msgid "Failed to post comment"
 msgstr "发布评论失败"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "移除应用失败"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "重置提示词失败"
@@ -1319,7 +1314,7 @@ msgstr "更新关注失败"
 msgid "Failed to upload attachment"
 msgstr "上传附件失败"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "文件:"
 
@@ -1333,8 +1328,6 @@ msgstr "文件"
 msgid "Fingerprint"
 msgstr "指纹"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "指纹:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "授予"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "授予权限"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "授予权限？"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "首字母头像"
 msgid "Initials avatar for {name}"
 msgstr "{name} 的首字母头像"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "安装"
 msgid "Install {0}?"
 msgstr "安装 {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "从文件安装"
@@ -1480,11 +1477,16 @@ msgstr "从文件安装"
 msgid "Install from publisher"
 msgstr "从发布者安装"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "从文件安装新版本"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "已安装应用"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "仅限字母、数字、空格、连字符和斜杠"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "浅色"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "链接"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "提醒"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "移除"
 
@@ -2209,6 +2209,10 @@ msgstr "移除 {0} 筛选"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "移除 {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "移除 {name}？"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "移除条目"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "移除链接"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "正在移除..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "服务器返回了网页而不是数据。"
 msgid "This app does not have version management"
 msgstr "此应用没有版本管理功能"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "此应用直接从其发布者安装,尚未经过审查。它可能是恶意软件。"
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "此应用无权使用您的通行密钥。请在“设置”的“权限”中允许。"
@@ -2706,6 +2710,15 @@ msgstr "此应用无权使用您的通行密钥。请在“设置”的“权限
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "此操作将永久删除对局及其聊天记录，且无法撤销。"
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "这将向 {appName} 授予 \"{0}\" 权限。"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "这将为所有用户从服务器移除 {name}。"
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "无法连接到远程服务器"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "无法连接到推荐服务"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "无法加载应用信息。应用可能不存在或发布者可能离线。"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "验证邮箱地址"
 msgid "Version"
 msgstr "版本"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "版本 {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "已安装版本 {0}"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

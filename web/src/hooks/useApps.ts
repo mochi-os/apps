@@ -37,11 +37,14 @@ export const useAppInfoQuery = (id: string | null) =>
     enabled: !!id,
   })
 
-export const useUpdatesQuery = () =>
+// enabled: whether the user may upgrade, as the list answers install.allowed;
+// nothing is on offer to one who may not.
+export const useUpdatesQuery = (enabled: boolean) =>
   useQuery({
     queryKey: appKeys.updates(),
     queryFn: () => appsApi.getUpdates(),
     retry: false,
+    enabled,
   })
 
 export const useInstallFromPublisherMutation = () => {
@@ -60,15 +63,20 @@ export const useInstallFromFileMutation = () => {
   return useMutation({
     mutationFn: ({
       file,
-      privacy,
+      app,
       onProgress,
     }: {
       file: File
-      privacy: 'public' | 'private'
+      app?: string
       onProgress?: (event: TransferProgress) => void
-    }) => appsApi.installFromFile(file, privacy, onProgress),
-    onSuccess: () => {
+    }) => appsApi.installFromFile(file, app, onProgress),
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: appKeys.all() })
+      if (variables.app) {
+        queryClient.invalidateQueries({
+          queryKey: ['app-versions', variables.app],
+        })
+      }
     },
   })
 }
@@ -117,6 +125,16 @@ export const useUpgradeMutation = () => {
 export const useCleanupMutation = () => {
   return useMutation({
     mutationFn: () => appsApi.cleanup(),
+  })
+}
+
+export const useRemoveMutation = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id }: { id: string }) => appsApi.remove(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: appKeys.all() })
+    },
   })
 }
 

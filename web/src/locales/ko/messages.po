@@ -258,10 +258,6 @@ msgstr "옵션 추가"
 msgid "Add tag"
 msgstr "태그 추가"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "디렉터리에 추가"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "기존 알림에 추가"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "앱"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "앱 작업"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "앱 정보"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "앱이 설치되었어요"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "앱이 설치되었습니다"
 
@@ -349,6 +342,10 @@ msgstr "앱이 설치되었습니다"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "앱을 찾을 수 없어요"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "앱이 제거되었습니다"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -421,11 +418,6 @@ msgstr "사용 가능한 키보드 단축키"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
-msgstr "사용 가능한 버전:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
 msgstr "사용 가능한 버전:"
 
 #: src/features/apps/index.tsx
@@ -535,9 +527,8 @@ msgstr "카메라를 사용할 수 없음"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "클립보드에 복사되었어요"
 msgid "Copy"
 msgstr "복사"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "이동 실패"
 msgid "Failed to post comment"
 msgstr "댓글 게시에 실패했어요"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "앱 제거에 실패했어요"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "프롬프트 재설정에 실패했어요"
@@ -1319,7 +1314,7 @@ msgstr "알림 설정 업데이트 실패"
 msgid "Failed to upload attachment"
 msgstr "첨부 파일 업로드에 실패했어요"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "파일:"
 
@@ -1333,8 +1328,6 @@ msgstr "파일"
 msgid "Fingerprint"
 msgstr "지문"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "지문:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "부여"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "권한 부여"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "권한을 부여할까요?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "이니셜 아바타"
 msgid "Initials avatar for {name}"
 msgstr "{name}의 이니셜 아바타"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "설치"
 msgid "Install {0}?"
 msgstr "{0}을(를) 설치하시겠습니까?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "파일에서 설치"
@@ -1480,11 +1477,16 @@ msgstr "파일에서 설치"
 msgid "Install from publisher"
 msgstr "퍼블리셔에서 설치"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "파일에서 새 버전 설치"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "설치된 앱"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "문자, 숫자, 공백, 하이픈, 슬래시만 사용할 수 있습니�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "라이트"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "링크"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "알림"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "제거"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} 필터 제거"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} 제거"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name}님을 제거할까요?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "항목 제거"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "링크 제거"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "제거 중..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "서버가 데이터 대신 웹 페이지를 반환했습니다."
 msgid "This app does not have version management"
 msgstr "이 앱은 버전 관리를 지원하지 않아요"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "이 앱은 게시자로부터 직접 설치되며 검증되지 않았습니다. 맬웨어일 수 있습니다."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "이 앱은 패스키를 사용할 수 없습니다. 설정의 권한에서 허용하세요."
@@ -2706,6 +2710,15 @@ msgstr "이 앱은 패스키를 사용할 수 없습니다. 설정의 권한에�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "이 작업은 게임과 채팅을 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "이렇게 하면 {appName}에 \"{0}\" 권한이 부여됩니다."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "이렇게 하면 모든 사용자에 대해 서버에서 {name}이(가) 제거됩니다."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "원격 서버에 연결할 수 없습니다"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "추천 서비스에 연결할 수 없어요"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "앱 정보를 로드할 수 없습니다. 앱이 존재하지 않거나 게시자가 오프라인일 수 있습니다."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "이메일 주소 확인"
 msgid "Version"
 msgstr "버전"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "버전 {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "버전 {0}이(가) 설치되었습니다"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

@@ -258,10 +258,6 @@ msgstr "ရွေးချယ်စရာ ထည့်မည်"
 msgid "Add tag"
 msgstr "တက်ဂ် ထည့်ရန်"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "လမ်းညွှန် သို့ ထည့်မည်"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "ရှိပြီးသား အကြောင်းကြားချက်များတွင် ထည့်မည်"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "အက်ပ်"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "အက်ပ် လုပ်ဆောင်ချက်များ"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "အက်ပ် အချက်အလက်"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "အက်ပ် ထည့်သွင်းပြီး"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "အက်ပ်ကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ"
 
@@ -349,6 +342,10 @@ msgstr "အက်ပ်ကို အောင်မြင်စွာ ထည့�
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "အက်ပ် မတွေ့ရှိပါ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "အက်ပ်ကို ဖယ်ရှားပြီးပါပြီ"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "ရရှိနိုင်သော ကီးဘုတ်ဖြတ်�
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "ရရှိနိုင်သော ဗားရှင်း:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "ရရှိနိုင်သော ဗားရှင်းများ:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "ကင်မရာ မရနိုင်ပါ"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "ကလစ်ဘုတ်သို့ ကူးပြီး"
 msgid "Copy"
 msgstr "ကူးမည်"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "ရွှေ့၍ မရပါ"
 msgid "Failed to post comment"
 msgstr "မှတ်ချက် တင်၍ မရပါ"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "အက်ပ်ကို ဖယ်ရှား၍ မရပါ"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "လမ်းညွှန် ပြန်လည်သတ်မှတ်၍ မရပါ"
@@ -1319,7 +1314,7 @@ msgstr "စောင့်ကြည့်မှု အပ်ဒိတ်လု�
 msgid "Failed to upload attachment"
 msgstr "တွဲဖက်ဖိုင် တင်၍ မရပါ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ဖိုင် -"
 
@@ -1333,8 +1328,6 @@ msgstr "ဖိုင်များ"
 msgid "Fingerprint"
 msgstr "လက်ဗွေ"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "လက်ဗွေ -"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "ခွင့်ပြု"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "ခွင့်ပြုချက်ပေး"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "ခွင့်ပြုချက် ပေးမလား?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "အမည်အစအက္ခရာ အသွင်ပုံ"
 msgid "Initials avatar for {name}"
 msgstr "{name} အတွက် အမည်အစအက္ခရာ အသွင်ပုံ"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "ထည့်သွင်း"
 msgid "Install {0}?"
 msgstr "{0} ထည့်သွင်းမလား"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ဖိုင်မှ ထည့်သွင်း"
@@ -1480,11 +1477,16 @@ msgstr "ဖိုင်မှ ထည့်သွင်း"
 msgid "Install from publisher"
 msgstr "ထုတ်ဝေသူမှ ထည့်သွင်း"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "ဖိုင်မှ ဗားရှင်းအသစ် ထည့်သွင်း"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "ထည့်သွင်းထားသော အက်ပ်များ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "စာလုံး၊ ဂဏန်း၊ နေရာလွတ်၊ တ
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "အလင်း"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "လင့်ခ်"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "သတိပေးချက်"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "ဖယ်ရှား"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} စစ်ထုတ်မှု ဖယ်ရှား"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} ဖယ်ရှား"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} ကို ဖယ်ရှားမလား?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "အရာ ဖယ်ရှား"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "လင့်ခ် ဖယ်ရှားရန်"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "ဖယ်ရှားနေသည်..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "ဆာဗာသည် ဒေတာအစား ဝဘ်စာမျက�
 msgid "This app does not have version management"
 msgstr "ဤ အက်ပ် တွင် ဗားရှင်း စီမံခန့်ခွဲမှု မရှိပါ"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "ဤ အက်ပ် ကို ၎င်း၏ ထုတ်ဝေသူထံမှ တိုက်ရိုက်တပ်ဆင်ထားပြီး စစ်ဆေးခြင်းမပြုရသေးပါ။ မဲလ်ဝဲ ဖြစ်နိုင်သည်။"
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "ဤအက်ပ်သည် သင့် ဝင်ရောက်ခွင့်သော့ ကို အသုံးပြုခွင့်မရှိပါ။ ဆက်တင်များရှိ ခွင့်ပြုချက်များအောက်တွင် ခွင့်ပြုပါ။"
@@ -2706,6 +2710,15 @@ msgstr "ဤအက်ပ်သည် သင့် ဝင်ရောက်ခွ�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "ဤလုပ်ဆောင်ချက်သည် ဂိမ်းနှင့် ၎င်း၏ ချတ်ကို အပြီးအပိုင် ဖျက်ပစ်မည်ဖြစ်သည်။ ဤလုပ်ဆောင်ချက်ကို ပြန်ပြောင်း၍မရပါ။"
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "၎င်းသည် {appName} ကို \"{0}\" ခွင့်ပြုချက် ပေးပါမည်။"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "၎င်းသည် အသုံးပြုသူအားလုံးအတွက် ဆာဗာမှ {name} ကို ဖယ်ရှားပါမည်။"
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "အဝေးထိန်းဆာဗာသို့ ချိတ်ဆ�
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "အကြံပြုချက်များ ဝန်ဆောင်မှုကို ချိတ်ဆက်၍ မရပါ"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "အက်ပ် အချက်အလက်ကို ဝန်ပြီး မရပါ။ အက်ပ် မရှိနိုင်သည် သို့မဟုတ် ထုတ်ဝေသူ အော့ဖ်လိုင်း ဖြစ်နေနိုင်သည်။"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "အီးမေးလ် လိပ်စာ အတည်ပြုမည�
 msgid "Version"
 msgstr "ဗားရှင်း"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "ဗားရှင်း {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "ဗားရှင်း {0} ကို ထည့်သွင်းပြီးပါပြီ"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

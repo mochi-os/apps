@@ -258,10 +258,6 @@ msgstr "Żid għażla"
 msgid "Add tag"
 msgstr "Żid tag"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Żid mad-direttorju"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Żid man-notifiki eżistenti"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Applikazzjoni"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Azzjonijiet tal-app"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Informazzjoni dwar l-app"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "App installata"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "L-app ġiet installata b'suċċess"
 
@@ -349,6 +342,10 @@ msgstr "L-app ġiet installata b'suċċess"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "App ma nstabitx"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "L-app tneħħiet"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Shortcuts tat-tastiera disponibbli"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Verżjoni disponibbli:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Verżjonijiet disponibbli:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Il-kamera mhix disponibbli"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Ikkupjat fil-clipboard"
 msgid "Copy"
 msgstr "Ikkupja"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Ma rnexxiex jiġi mċaqlaq"
 msgid "Failed to post comment"
 msgstr "Ma rnexxiex jiġi postjat il-kumment"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Ma rnexxiex titneħħa l-app"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Ma rnexxiex jiġi reset il-prompt"
@@ -1319,7 +1314,7 @@ msgstr "Ma rnexxiex jiġi aġġornat is-segwitu"
 msgid "Failed to upload attachment"
 msgstr "Ma rnexxiex jittella' l-attachment"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Fajl:"
 
@@ -1333,8 +1328,6 @@ msgstr "Fajls"
 msgid "Fingerprint"
 msgstr "Marka tas-swaba'"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Marka tas-swaba':"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Agħti"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Agħti permess"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Tagħti permess?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar bl-inizjali"
 msgid "Initials avatar for {name}"
 msgstr "Avatar bl-inizjali għal {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Installa"
 msgid "Install {0}?"
 msgstr "Installa {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Installa minn fajl"
@@ -1480,11 +1477,16 @@ msgstr "Installa minn fajl"
 msgid "Install from publisher"
 msgstr "Installa minn publisher"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Installa verżjoni ġdida minn fajl"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Apps installati"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Ittri, numri, spazji, sing u sing obliku biss"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Ċar"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Ħolqa"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Tfakkira"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Neħħi"
 
@@ -2209,6 +2209,10 @@ msgstr "Neħħi l-filter ta' {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Neħħi {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Tneħħi lil {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Neħħi oġġett"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Neħħi l-link"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Qed jitneħħa..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Is-server irritorna paġna web minflok data."
 msgid "This app does not have version management"
 msgstr "Din l-app m'għandhiex ġestjoni tal-verżjonijiet"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Din l-app hija installata direttament mill-pubblikatur tagħha u ma ġietx ivverifikata. Tista' tkun malware."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Din l-app mhijiex permessa tuża ċ-ċavetta tal-aċċess tiegħek. Ippermettiha fl-Issettjar, taħt Permessi."
@@ -2706,6 +2710,15 @@ msgstr "Din l-app mhijiex permessa tuża ċ-ċavetta tal-aċċess tiegħek. Ippe
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Dan għad iħassar il-logħba u ċ-chat tagħha b'mod permanenti. Din l-azzjoni ma tistax titħassar."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Dan se jagħti l-permess \"{0}\" lil {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Dan se jneħħi {name} mis-server għall-utenti kollha."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Ma jistax jaqbad mas-server remot"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Ma rnexxiex jikkonnetja mas-servizz tar-rakkomandazzjonijiet"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Ma rnexxiex itella' l-informazzjoni tal-app. L-app jista' ma jeżistix jew il-pubblikatur jista' jkun offline."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Ivverifika l-indirizz tal-email"
 msgid "Version"
 msgstr "Verżjoni"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Verżjoni {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Il-verżjoni {0} ġiet installata"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

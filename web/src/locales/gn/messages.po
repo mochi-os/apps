@@ -258,10 +258,6 @@ msgstr "Embojuaju jeporavorã"
 msgid "Add tag"
 msgstr "Embojuaju teramoĩ"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Embojuaju directorio-pe"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Embojuaju momarandu oĩvape"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "App"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "App tembiapokuéra"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "App marandu"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "App oñemohendáma"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "App oñemohenda porãma"
 
@@ -349,6 +342,10 @@ msgstr "App oñemohenda porãma"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "App ndojejuhúi"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "App oñembogue"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Teclado atajo oĩva"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Versión oĩva:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Versiónkuéra oĩva:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Cámara ndaipóri"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Oñekopiáma clipboard-pe"
 msgid "Copy"
 msgstr "Kopia"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Ndaikatúi omongu'e"
 msgid "Failed to post comment"
 msgstr "Ndaikatúi oñemondo comentario"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Ndaikatúi oñembogue app"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Ndaikatúi oñembogue jey prompt"
@@ -1319,7 +1314,7 @@ msgstr "Ndaikatúi oñembohekopyahu ñemaña"
 msgid "Failed to upload attachment"
 msgstr "Ndaikatúi ojehupi adjunto"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Archivo:"
 
@@ -1333,8 +1328,6 @@ msgstr "Archivokuéra"
 msgid "Fingerprint"
 msgstr "Kuãhũ"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Kuãhũ:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Eme'ẽ"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Eme'ẽ ñemoneĩ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "¿Eme'ẽ ñemoneĩ?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar tai ñepyrũrãva"
 msgid "Initials avatar for {name}"
 msgstr "{name} avatar tai ñepyrũrãva"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Emohenda"
 msgid "Install {0}?"
 msgstr "¿Emohenda {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Emohenda archivo-gui"
@@ -1480,11 +1477,16 @@ msgstr "Emohenda archivo-gui"
 msgid "Install from publisher"
 msgstr "Emohenda omoherakuãvagui"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Emohenda versión pyahu archivo-gui"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "App oñemohendáva"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Achegety, papapy, pa'ũ, guión ha barra añoite"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Hesakã"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Juajuha"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Mandu'arã"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Embogue"
 
@@ -2209,6 +2209,10 @@ msgstr "Embogue {0} mbogua"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Embogue {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "¿Embogue {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Embogue mba'e"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Embogue juajuha"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Oñemboguehína..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Mohendaha ombohovái peteĩ web kuatiarogue, datos rangue."
 msgid "This app does not have version management"
 msgstr "Ko app ndoguerekói versión ñangareko"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Ko app oñemohenda omoherakuãvagui voi ha noñehesa'ỹijói. Ikatu ha'e malware."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Ko app ndaikatúi oiporu nde jeike rape. Emoneĩ Ñembohekópe, Ñemoneĩnguéra guýpe."
@@ -2706,6 +2710,15 @@ msgstr "Ko app ndaikatúi oiporu nde jeike rape. Emoneĩ Ñembohekópe, Ñemone�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Kóva ombogue tapiaite ñembosarái ha ichat. Kóva ndaikatúi oñembojevy."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Kóva ome'ẽta \"{0}\" ñemoneĩ {appName}-pe."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Kóva oipe'áta {name} servidor-gui opavave puruhára-pe guarã."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Ndaikatúi oñembojoaju mohendaha mombyryguápe"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Ndaikatúi oñembojoaju recomendación servicio ndive"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Ndaikatúi oñemyanyhẽ app marandu. App ikatu ndaipóri térã omoherakuãva ndaipóri línea-pe."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Ehechajey email dirección"
 msgid "Version"
 msgstr "Versión"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versión {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Versión {0} oñemohendáma"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

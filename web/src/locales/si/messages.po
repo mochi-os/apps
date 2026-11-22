@@ -258,10 +258,6 @@ msgstr "විකල්පයක් එක් කරන්න"
 msgid "Add tag"
 msgstr "ටැගයක් එක් කරන්න"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "නාමාවලියට එක් කරන්න"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "පවතින දැනුම්දීම් වෙත එක් කරන්න"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "යෙදුම"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "යෙදුම් ක්‍රියා"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "යෙදුම් තොරතුරු"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "යෙදුම ස්ථාපනය කරන ලදී"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "යෙදුම සාර්ථකව ස්ථාපනය විය"
 
@@ -349,6 +342,10 @@ msgstr "යෙදුම සාර්ථකව ස්ථාපනය විය"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "යෙදුම සොයාගත නොහැක"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "යෙදුම ඉවත් කරන ලදී"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "පවතින යතුරුපුවරු කෙටි මං"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "ලබා ගත හැකි අනුවාදය:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "ලබා ගත හැකි අනුවාද:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "කැමරාව නොමැත"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "ක්ලිප්බෝඩ් වෙත පිටපත් කරන �
 msgid "Copy"
 msgstr "පිටපත් කරන්න"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "ගෙනයාම අසාර්ථකයි"
 msgid "Failed to post comment"
 msgstr "අදහස පළ කිරීමට අසමත් විය"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "යෙදුම ඉවත් කිරීමට අසමත් විය"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "විමසුම යළි පිහිටුවීමට අසමත් විය"
@@ -1319,7 +1314,7 @@ msgstr "නිරීක්ෂණය යාවත්කාලීන කිරී�
 msgid "Failed to upload attachment"
 msgstr "ඇමුණුම උඩුගත කිරීමට අසමත් විය"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ගොනුව:"
 
@@ -1333,8 +1328,6 @@ msgstr "ගොනු"
 msgid "Fingerprint"
 msgstr "ඇඟිලි සලකුණ"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "ඇඟිලි සලකුණ:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "ලබා දෙන්න"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "අවසරය ලබා දෙන්න"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "අවසරය ලබා දෙන්නද?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "මුලකුරු අවතාරය"
 msgid "Initials avatar for {name}"
 msgstr "{name} සඳහා මුලකුරු අවතාරය"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "ස්ථාපනය කරන්න"
 msgid "Install {0}?"
 msgstr "{0} ස්ථාපනය කරන්නද?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ගොනුවකින් ස්ථාපනය කරන්න"
@@ -1480,11 +1477,16 @@ msgstr "ගොනුවකින් ස්ථාපනය කරන්න"
 msgid "Install from publisher"
 msgstr "ප්‍රකාශකයාගෙන් ස්ථාපනය කරන්න"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "ගොනුවකින් නව අනුවාදය ස්ථාපනය කරන්න"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "ස්ථාපිත යෙදුම්"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "අකුරු, ඉලක්කම්, හිස්තැන්, ඉර
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ලා"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "සබැඳිය"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "මතක් කිරීම"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "ඉවත් කරන්න"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} පෙරහන ඉවත් කරන්න"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} ඉවත් කරන්න"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} ඉවත් කරන්නද?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "අයිතමය ඉවත් කරන්න"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "සබැඳිය ඉවත් කරන්න"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "ඉවත් කරමින්..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "සේවාදායකය දත්ත වෙනුවට වෙබ්
 msgid "This app does not have version management"
 msgstr "මෙම යෙදුමට අනුවාද කළමනාකරණය නොමැත"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "මෙම යෙදුම සෘජුවම එහි ප්‍රකාශකයාගෙන් ස්ථාපනය කර ඇති අතර පරීක්ෂා කර නොමැත. එය අනිෂ්ට මෘදුකාංගයක් විය හැක."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "මෙම යෙදුමට ඔබගේ මුරයතුර භාවිතා කිරීමට අවසර නැත. සැකසුම් තුළ, අවසර යටතේ එයට ඉඩ දෙන්න."
@@ -2706,6 +2710,15 @@ msgstr "මෙම යෙදුමට ඔබගේ මුරයතුර භා�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "මෙය ක්‍රීඩාව සහ එහි කතාබස් ස්ථිරවම මකා දමයි. මෙම ක්‍රියාව අහෝසි කළ නොහැක."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "මෙය {appName} වෙත \"{0}\" අවසරය ලබා දෙයි."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "මෙය සියලු පරිශීලකයින් සඳහා සේවාදායකයෙන් {name} ඉවත් කරයි."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "දුරස්ථ සේවාදායකයට සම්බන්ධ 
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "නිර්දේශ සේවාවට සම්බන්ධ විය නොහැක"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "යෙදුම් තොරතුරු පූරණය කළ නොහැක. යෙදුම නොතිබිය හැක හෝ ප්‍රකාශකයා නොබැඳි විය හැක."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "ඊමේල් ලිපිනය සත්‍යාපනය කරන
 msgid "Version"
 msgstr "අනුවාදය"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "අනුවාදය {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "අනුවාදය {0} ස්ථාපනය විය"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

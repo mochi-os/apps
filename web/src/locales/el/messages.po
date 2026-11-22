@@ -258,10 +258,6 @@ msgstr "Προσθήκη επιλογής"
 msgid "Add tag"
 msgstr "Προσθήκη ετικέτας"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Προσθήκη στον κατάλογο"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Προσθήκη σε υπάρχουσες ειδοποιήσεις"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Εφαρμογή"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Ενέργειες εφαρμογής"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Πληροφορίες εφαρμογής"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Η εφαρμογή εγκαταστάθηκε"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Η εφαρμογή εγκαταστάθηκε με επιτυχία"
 
@@ -349,6 +342,10 @@ msgstr "Η εφαρμογή εγκαταστάθηκε με επιτυχία"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Η εφαρμογή δεν βρέθηκε"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Η εφαρμογή αφαιρέθηκε"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Διαθέσιμες συντομεύσεις πληκτρολογίου
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Διαθέσιμη έκδοση:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Διαθέσιμες εκδόσεις:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Η κάμερα δεν είναι διαθέσιμη"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Αντιγράφηκε στο πρόχειρο"
 msgid "Copy"
 msgstr "Αντιγραφή"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Αποτυχία μετακίνησης"
 msgid "Failed to post comment"
 msgstr "Αποτυχία ανάρτησης σχολίου"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Αποτυχία αφαίρεσης της εφαρμογής"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Αποτυχία επαναφοράς προτροπής"
@@ -1319,7 +1314,7 @@ msgstr "Αποτυχία ενημέρωσης παρακολούθησης"
 msgid "Failed to upload attachment"
 msgstr "Αποτυχία μεταφόρτωσης συνημμένου"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Αρχείο:"
 
@@ -1333,8 +1328,6 @@ msgstr "Αρχεία"
 msgid "Fingerprint"
 msgstr "Αποτύπωμα"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Αποτύπωμα:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Παραχώρηση"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Παραχώρηση άδειας"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Παραχώρηση άδειας;"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Άβαταρ αρχικών"
 msgid "Initials avatar for {name}"
 msgstr "Άβαταρ αρχικών για {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Εγκατάσταση"
 msgid "Install {0}?"
 msgstr "Εγκατάσταση {0};"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Εγκατάσταση από αρχείο"
@@ -1480,11 +1477,16 @@ msgstr "Εγκατάσταση από αρχείο"
 msgid "Install from publisher"
 msgstr "Εγκατάσταση από εκδότη"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Εγκατάσταση νέας έκδοσης από αρχείο"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Εγκατεστημένες εφαρμογές"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Μόνο γράμματα, αριθμοί, κενά, παύλες και
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Φωτεινό"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Σύνδεσμος"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Υπενθύμιση"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Αφαίρεση"
 
@@ -2209,6 +2209,10 @@ msgstr "Αφαίρεση φίλτρου {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Αφαίρεση {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Αφαίρεση {name};"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Αφαίρεση στοιχείου"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Αφαίρεση συνδέσμου"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Αφαίρεση..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Ο διακομιστής επέστρεψε ιστοσελίδα αντ
 msgid "This app does not have version management"
 msgstr "Αυτή η εφαρμογή δεν διαθέτει διαχείριση εκδόσεων"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Αυτή η εφαρμογή εγκαθίσταται απευθείας από τον εκδότη της και δεν έχει ελεγχθεί. Ενδέχεται να είναι κακόβουλο λογισμικό."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Αυτή η εφαρμογή δεν επιτρέπεται να χρησιμοποιήσει το κλειδί πρόσβασής σας. Επιτρέψτε το στις Ρυθμίσεις, στην ενότητα Δικαιώματα."
@@ -2706,6 +2710,15 @@ msgstr "Αυτή η εφαρμογή δεν επιτρέπεται να χρησ
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Αυτό θα διαγράψει οριστικά το παιχνίδι και τη συνομιλία του. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Αυτό θα παραχωρήσει την άδεια \"{0}\" στην εφαρμογή {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Αυτό θα αφαιρέσει την εφαρμογή {name} από τον διακομιστή για όλους τους χρήστες."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Δεν είναι δυνατή η σύνδεση με τον απομα�
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Δεν ήταν δυνατή η σύνδεση με την υπηρεσία προτάσεων"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Δεν είναι δυνατή η φόρτωση πληροφοριών εφαρμογής. Η εφαρμογή ενδέχεται να μην υπάρχει ή ο εκδότης ενδέχεται να είναι εκτός σύνδεσης."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Επαλήθευση διεύθυνσης email"
 msgid "Version"
 msgstr "Έκδοση"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Έκδοση {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Η έκδοση {0} εγκαταστάθηκε"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

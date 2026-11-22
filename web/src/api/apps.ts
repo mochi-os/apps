@@ -14,16 +14,15 @@ import type {
 
 const NO_TOAST = { mochi: { showGlobalErrorToast: false } } as const
 
-const listInstalledApps = async (): Promise<{
+interface InstalledApps {
   installed: InstalledApp[]
   development: InstalledApp[]
   install: { allowed: boolean }
-}> => {
-  const response = await requestHelpers.get<{
-    installed: InstalledApp[]
-    development: InstalledApp[]
-    install: { allowed: boolean }
-  }>(endpoints.apps.list)
+  administrator: boolean
+}
+
+const listInstalledApps = async (): Promise<InstalledApps> => {
+  const response = await requestHelpers.get<InstalledApps>(endpoints.apps.list)
   return response
 }
 
@@ -61,14 +60,16 @@ const installFromPublisher = async (
   return response
 }
 
+// app names an app this account installed from a file, to install the
+// package as a new version of it rather than as a new app.
 const installFromFile = async (
   file: File,
-  privacy: 'public' | 'private' = 'private',
+  app?: string,
   onProgress?: (event: TransferProgress) => void
 ): Promise<{ installed: boolean; id: string; version: string }> => {
   const formData = new FormData()
   formData.append('file', file, file.name)
-  formData.append('privacy', privacy)
+  if (app) formData.append('app', app)
   const response = await requestHelpers.post<{
     installed: boolean
     id: string
@@ -139,6 +140,17 @@ const cleanup = async (): Promise<{ removed: number }> => {
   return response
 }
 
+const remove = async (
+  id: string
+): Promise<{ removed: boolean; id: string }> => {
+  const response = await requestHelpers.post<{ removed: boolean; id: string }>(
+    endpoints.remove,
+    { id },
+    NO_TOAST
+  )
+  return response
+}
+
 // Routing types
 export interface RoutingApp {
   id: string
@@ -201,6 +213,7 @@ const appsApi = {
   getUpdates,
   upgrade,
   cleanup,
+  remove,
   getRouting,
   setUserRouting,
   setSystemRouting,

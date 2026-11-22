@@ -258,10 +258,6 @@ msgstr "Beállítás hozzáadása"
 msgid "Add tag"
 msgstr "Címke hozzáadása"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Hozzáadás a címtárhoz"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Hozzáadás a meglévő értesítésekhez"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Alkalmazás"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Alkalmazásműveletek"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Alkalmazásinformációk"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Alkalmazás telepítve"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Az alkalmazás telepítve"
 
@@ -349,6 +342,10 @@ msgstr "Az alkalmazás telepítve"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Az alkalmazás nem található"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Az alkalmazás eltávolítva"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Elérhető billentyűparancsok"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Elérhető verzió:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Elérhető verziók:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "A kamera nem érhető el"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "A vágólapra másolva"
 msgid "Copy"
 msgstr "Másolás"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Az áthelyezés sikertelen"
 msgid "Failed to post comment"
 msgstr "Nem sikerült közzétenni a hozzászólást"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Nem sikerült eltávolítani az alkalmazást"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Nem sikerült visszaállítani az utasítást"
@@ -1319,7 +1314,7 @@ msgstr "A követés frissítése sikertelen"
 msgid "Failed to upload attachment"
 msgstr "Nem sikerült feltölteni a mellékletet"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Fájl:"
 
@@ -1333,8 +1328,6 @@ msgstr "Fájlok"
 msgid "Fingerprint"
 msgstr "Ujjlenyomat"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Ujjlenyomat:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Engedélyezés"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Engedély megadása"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Megadja az engedélyt?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Monogramos profilkép"
 msgid "Initials avatar for {name}"
 msgstr "{name} monogramos profilképe"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Telepítés"
 msgid "Install {0}?"
 msgstr "Telepíti a következőt: {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Telepítés fájlból"
@@ -1480,11 +1477,16 @@ msgstr "Telepítés fájlból"
 msgid "Install from publisher"
 msgstr "Telepítés a kiadótól"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Új verzió telepítése fájlból"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Telepített alkalmazások"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Csak betűk, számok, szóközök, kötőjelek és perjelek"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Világos"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Hivatkozás"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Emlékeztető"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Eltávolítás"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} szűrő eltávolítása"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} eltávolítása"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} eltávolítása?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Elem eltávolítása"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Hivatkozás eltávolítása"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Eltávolítás..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "A kiszolgáló weboldalt adott vissza adatok helyett."
 msgid "This app does not have version management"
 msgstr "Ennek az alkalmazásnak nincs verziókezelése"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Ezt az alkalmazást közvetlenül a kiadójától telepítették, és nem ellenőrizték. Lehet, hogy kártevő."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Ez az alkalmazás nem használhatja az Ön hozzáférési kulcsát. Engedélyezze a Beállításokban, az Engedélyek alatt."
@@ -2706,6 +2710,15 @@ msgstr "Ez az alkalmazás nem használhatja az Ön hozzáférési kulcsát. Enge
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Ez véglegesen törli a játékot és a hozzá tartozó csevegést. Ez a művelet nem vonható vissza."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Ez megadja a(z) \"{0}\" engedélyt a következőnek: {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Ez minden felhasználó számára eltávolítja a(z) {name} alkalmazást a szerverről."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Nem sikerült csatlakozni a távoli kiszolgálóhoz"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Nem sikerült csatlakozni az ajánlási szolgáltatáshoz"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Az alkalmazás információi nem tölthetők be. Az alkalmazás esetleg nem létezik, vagy a kiadó offline állapotban van."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "E-mail-cím ellenőrzése"
 msgid "Version"
 msgstr "Verzió"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "{0} verzió"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "A(z) {0} verzió telepítve"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

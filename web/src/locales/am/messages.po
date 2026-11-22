@@ -258,10 +258,6 @@ msgstr "አማራጭ ጨምር"
 msgid "Add tag"
 msgstr "መለያ ጨምር"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "ወደ ማውጫ ጨምር"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "ወደ ነባር ማሳወቂያዎች ጨምር"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "መተግበሪያ"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "የመተግበሪያ እርምጃዎች"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "የመተግበሪያ መረጃ"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "መተግበሪያ ተጭኗል"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "መተግበሪያው በተሳካ ሁኔታ ተጭኗል"
 
@@ -349,6 +342,10 @@ msgstr "መተግበሪያው በተሳካ ሁኔታ ተጭኗል"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "መተግበሪያ አልተገኘም"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "መተግበሪያው ተወግዷል"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "ያሉ የቁልፍ ሰሌዳ አቋራጮች"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "ያለ ስሪት:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "ያሉ ስሪቶች:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "ካሜራ አይገኝም"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "ወደ ቅንጥብ ሰሌዳ ተቀድቷል"
 msgid "Copy"
 msgstr "ቅዳ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "ማንቀሳቀስ አልተሳካም"
 msgid "Failed to post comment"
 msgstr "አስተያየት መለጠፍ አልተሳካም"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "መተግበሪያውን ማስወገድ አልተሳካም"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "ጥያቄን እንደገና ማስጀመር አልተሳካም"
@@ -1319,7 +1314,7 @@ msgstr "መከታተልን ማዘመን አልተሳካም"
 msgid "Failed to upload attachment"
 msgstr "አባሪ መስቀል አልተሳካም"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ፋይል:"
 
@@ -1333,8 +1328,6 @@ msgstr "ፋይሎች"
 msgid "Fingerprint"
 msgstr "ጣት አሻራ"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "ጣት አሻራ:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "ስጥ"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "ፈቃድ ስጥ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "ፈቃድ ይሰጥ?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "የመነሻ ፊደላት አምሳያ"
 msgid "Initials avatar for {name}"
 msgstr "የ{name} የመነሻ ፊደላት አምሳያ"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "ጫን"
 msgid "Install {0}?"
 msgstr "{0}ን ይጫን?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ከፋይል ጫን"
@@ -1480,11 +1477,16 @@ msgstr "ከፋይል ጫን"
 msgid "Install from publisher"
 msgstr "ከአሳታሚ ጫን"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "አዲስ ስሪት ከፋይል ጫን"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "የተጫኑ መተግበሪያዎች"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "ፊደላት፣ ቁጥሮች፣ ክፍተቶች፣ ሰረዞች እና �
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ብርሃን"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "አገናኝ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "አስታዋሽ"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "አስወግድ"
 
@@ -2209,6 +2209,10 @@ msgstr "የ{0} ማጣሪያን ያስወግዱ"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name}ን አስወግድ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} ይወገድ?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "ንጥል አስወግድ"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "አገናኙን አስወግድ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "በማስወገድ ላይ..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "አገልጋዩ ከመረጃ ይልቅ የድር ገጽ መልሷል።"
 msgid "This app does not have version management"
 msgstr "ይህ መተግበሪያ የስሪት አስተዳደር የለውም"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "ይህ መተግበሪያ በቀጥታ ከአታሚው ተጭኗል እና አልተፈተሸም። ጎጂ ሶፍትዌር ሊሆን ይችላል።"
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "ይህ መተግበሪያ የእርስዎን ፓስኪ እንዲጠቀም አልተፈቀደለትም። በቅንብሮች ውስጥ፣ በፈቃዶች ስር ይፍቀዱለት።"
@@ -2706,6 +2710,15 @@ msgstr "ይህ መተግበሪያ የእርስዎን ፓስኪ እንዲጠቀ�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "ይህ ጨዋታውን እና ውይይቱን በቋሚነት ይሰርዛል። ይህ ወደኋላ ሊመለስ አይችልም።"
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "ይህ የ\"{0}\" ፈቃድን ለ{appName} ይሰጣል።"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "ይህ {name}ን ለሁሉም ተጠቃሚዎች ከአገልጋዩ ያስወግዳል።"
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "ከርቀት አገልጋይ ጋር መገናኘት አልተቻለም"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "ከምክሮች አገልግሎት ጋር መገናኘት አልተቻለም"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "የመተግበሪያ መረጃን መጫን አልተቻለም። መተግበሪያው ላይኖር ወይም አታሚው ከመስመር ውጪ ሊሆን ይችላል።"
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "የኢሜይል አድራሻ ያረጋግጡ"
 msgid "Version"
 msgstr "ስሪት"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "ስሪት {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "ስሪት {0} ተጭኗል"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

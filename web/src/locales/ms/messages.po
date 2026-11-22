@@ -258,10 +258,6 @@ msgstr "Tambah pilihan"
 msgid "Add tag"
 msgstr "Tambah tag"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "Tambah ke direktori"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "Tambah ke pemberitahuan sedia ada"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "Apl"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "Tindakan apl"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "Maklumat aplikasi"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "Apl dipasang"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "Apl berjaya dipasang"
 
@@ -349,6 +342,10 @@ msgstr "Apl berjaya dipasang"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "Apl tidak dijumpai"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "Apl dialih keluar"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "Pintasan papan kekunci yang tersedia"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "Versi tersedia:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "Versi yang tersedia:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "Kamera tidak tersedia"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "Disalin ke papan keratan"
 msgid "Copy"
 msgstr "Salin"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "Gagal memindahkan"
 msgid "Failed to post comment"
 msgstr "Gagal mencatat komen"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "Gagal mengalih keluar apl"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "Gagal menetapkan semula gesaan"
@@ -1319,7 +1314,7 @@ msgstr "Gagal mengemas kini pemantauan"
 msgid "Failed to upload attachment"
 msgstr "Gagal memuat naik lampiran"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "Fail:"
 
@@ -1333,8 +1328,6 @@ msgstr "Fail"
 msgid "Fingerprint"
 msgstr "Cap jari"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "Cap jari:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "Berikan"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "Berikan kebenaran"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "Berikan kebenaran?"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "Avatar inisial"
 msgid "Initials avatar for {name}"
 msgstr "Avatar inisial untuk {name}"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "Pasang"
 msgid "Install {0}?"
 msgstr "Pasang {0}?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "Pasang dari fail"
@@ -1480,11 +1477,16 @@ msgstr "Pasang dari fail"
 msgid "Install from publisher"
 msgstr "Pasang dari penerbit"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "Pasang versi baharu dari fail"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "Aplikasi terpasang"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "Huruf, nombor, ruang, sengkang dan garis miring sahaja"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Terang"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Pautan"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "Peringatan"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "Alih keluar"
 
@@ -2209,6 +2209,10 @@ msgstr "Buang penapis {0}"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "Alih keluar {name}"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "Alih keluar {name}?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "Alih keluar item"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Alih keluar pautan"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "Mengalih keluar..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "Pelayan mengembalikan halaman web dan bukannya data."
 msgid "This app does not have version management"
 msgstr "Aplikasi ini tidak mempunyai pengurusan versi"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "Aplikasi ini dipasang terus daripada penerbitnya dan belum disahkan. Ia mungkin perisian hasad."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "Aplikasi ini tidak dibenarkan menggunakan kunci laluan anda. Benarkan dalam Tetapan, di bawah Kebenaran."
@@ -2706,6 +2710,15 @@ msgstr "Aplikasi ini tidak dibenarkan menggunakan kunci laluan anda. Benarkan da
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "Ini akan memadam permainan dan sembangnya secara kekal. Tindakan ini tidak boleh dibuat asal."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "Ini akan memberikan keizinan \"{0}\" kepada {appName}."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "Ini akan mengalih keluar {name} daripada pelayan untuk semua pengguna."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "Tidak dapat menyambung ke pelayan jauh"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "Tidak dapat menyambung ke perkhidmatan cadangan"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "Tidak dapat memuatkan maklumat aplikasi. Aplikasi mungkin tidak wujud atau penerbit mungkin di luar talian."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "Sahkan alamat e-mel"
 msgid "Version"
 msgstr "Versi"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "Versi {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "Versi {0} dipasang"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"

@@ -258,10 +258,6 @@ msgstr "اختیار اضافه کړئ"
 msgid "Add tag"
 msgstr "ټاګ اضافه کړئ"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "ډایرکټرۍ ته اضافه کړئ"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "موجوده خبرتیاو ته اضافه کړئ"
@@ -330,18 +326,15 @@ msgid "App"
 msgstr "اپلیکیشن"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "د اپلیکیشن کړنې"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "د اپلیکیشن معلومات"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "اپلیکیشن نصب شو"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "اپلیکیشن په بریالیتوب سره نصب شو"
 
@@ -349,6 +342,10 @@ msgstr "اپلیکیشن په بریالیتوب سره نصب شو"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "اپلیکیشن ونه موندل شو"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "اپلیکیشن لرې شو"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -422,11 +419,6 @@ msgstr "د موجود کیبورد شارټ کټونه"
 #: src/features/apps/components/install-dialog.tsx
 msgid "Available version:"
 msgstr "موجوده نسخه:"
-
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "موجودې نسخې:"
 
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
@@ -535,9 +527,8 @@ msgstr "کامره شتون نلري"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -810,7 +801,7 @@ msgstr "په کلیپ بورډ کاپي شو"
 msgid "Copy"
 msgstr "کاپي کړئ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1262,6 +1253,10 @@ msgstr "لیږدول ناکام شول"
 msgid "Failed to post comment"
 msgstr "د تبصرې پوسټ کولو پاتې راغلل"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "د اپلیکیشن لرې کول پاتې راغلل"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "د پرامپټ د بیا تنظیم پاتې راغلل"
@@ -1319,7 +1314,7 @@ msgstr "د څارنې تازه کول ناکام شول"
 msgid "Failed to upload attachment"
 msgstr "د ضمیمې اپلوډ پاتې راغلل"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "فایل:"
 
@@ -1333,8 +1328,6 @@ msgstr "فایلونه"
 msgid "Fingerprint"
 msgstr "د ګوتو نښه"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "د ګوتو نښه:"
@@ -1385,8 +1378,13 @@ msgid "Grant"
 msgstr "ورکول"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "اجازه ورکړئ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "اجازه ورکړو؟"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
@@ -1457,9 +1455,8 @@ msgstr "د لومړنیو تورو اوتار"
 msgid "Initials avatar for {name}"
 msgstr "د {name} لپاره د لومړنیو تورو اوتار"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1467,7 @@ msgstr "نصب کړئ"
 msgid "Install {0}?"
 msgstr "{0} نصب کړئ؟"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "له فایل څخه نصب کړئ"
@@ -1480,11 +1477,16 @@ msgstr "له فایل څخه نصب کړئ"
 msgid "Install from publisher"
 msgstr "د خپروونکي څخه نصب کړئ"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "له فایل څخه نوې نسخه نصب کړئ"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "نصب شوي اپلیکیشنونه"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1535,10 +1537,6 @@ msgstr "یوازې توري، شمېرې، تشې، منډکې کرښې او ک�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "روښانه"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "لینک"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -2193,6 +2191,8 @@ msgstr "یادونه"
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "لرې کول"
 
@@ -2209,6 +2209,10 @@ msgstr "{0} فلټر لرې کړئ"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} لرې کړئ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} لرې کړئ؟"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2237,6 +2241,10 @@ msgstr "توکی لرې کړئ"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "لینک لرې کړئ"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "د لرې کولو په حال کې..."
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
@@ -2695,10 +2703,6 @@ msgstr "سرور د معلوماتو پر ځای یوه ویب پاڼه راست
 msgid "This app does not have version management"
 msgstr "دا اپ د نسخې مدیریت نه لري"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "دا اپ مستقیم له خپل خپروونکي څخه نصب شوی او څارل شوی نه دی. دا کېدای شي ناوړه سافټویر وي."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "دې اپ ته اجازه نشته چې ستاسو پاسکي وکاروي. په تنظیماتو کې، د اجازو لاندې یې اجازه ورکړئ."
@@ -2706,6 +2710,15 @@ msgstr "دې اپ ته اجازه نشته چې ستاسو پاسکي وکارو
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "دا به لوبه او د هغې چیټ د تل لپاره ړنګ کړي. دا کړنه بیرته نشي کیدی."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "دا به {appName} ته \"{0}\" اجازه ورکړي."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "دا به {name} د ټولو کاروونکو لپاره له سرور څخه لرې کړي."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2800,10 +2813,6 @@ msgstr "له لرې پرتي سرور سره نښلېدل ونشول"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "د سپارښتنو خدمت ته نشو وصل کیدلی"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "د اپ معلومات نشي پورته کیدلی. ښایي اپ شتون ونه لري یا خپروونکی آفلاین وي."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2929,10 +2938,10 @@ msgstr "د ایمیل پته تصدیق کړئ"
 msgid "Version"
 msgstr "نسخه"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "نسخه {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "نسخه {0} نصب شوه"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"
