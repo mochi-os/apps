@@ -5,30 +5,17 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { requestHelpers } from '@mochi/web'
 import endpoints from '@/api/endpoints'
-import type { AppPermissions, PermissionCatalog } from '@/api/types/apps'
+import { appPermissionsQuery, permissionCatalogQuery } from '@/lib/queries'
 
 const NO_TOAST = { mochi: { showGlobalErrorToast: false } } as const
 
 export function useAppPermissions(appId: string | null) {
-  return useQuery({
-    queryKey: ['app-permissions', appId],
-    queryFn: () =>
-      requestHelpers.get<AppPermissions>(endpoints.permissions.list, {
-        params: { app: appId },
-      }),
-    enabled: !!appId,
-  })
+  return useQuery(appPermissionsQuery(appId))
 }
 
-// The full catalog of permissions that exist, with their translated names and
-// security levels. Source of truth lives in core; the grant dialog lists the
-// catalog entries not yet granted to the app.
+// The full catalog of permissions that exist; see permissionCatalogQuery.
 export function usePermissionCatalog() {
-  return useQuery({
-    queryKey: ['permission-catalog'],
-    queryFn: () =>
-      requestHelpers.get<PermissionCatalog>(endpoints.permissions.catalog),
-  })
+  return useQuery(permissionCatalogQuery())
 }
 
 export function useSetPermission() {

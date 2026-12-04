@@ -57,6 +57,11 @@ import {
   Package,
 } from 'lucide-react'
 import type { Permission, InstalledApp } from '@/api/types/apps'
+import {
+  appPermissionsQuery,
+  appVersionsQuery,
+  permissionCatalogQuery,
+} from '@/lib/queries'
 import { useInstalledAppsQuery, useRemoveMutation } from '@/hooks/useApps'
 import {
   useAppPermissions,
@@ -73,6 +78,14 @@ import { useFileInstall } from '@/features/apps/components/file-install'
 type TabType = 'details' | 'versions' | 'permissions'
 
 export const Route = createFileRoute('/_authenticated/app/$appId')({
+  // The tabs' data, asked for beside the route's code rather than once the
+  // page has mounted. Not awaited: the page's hooks join it.
+  loader: ({ context, params }) => {
+    const { queryClient } = context
+    void queryClient.prefetchQuery(appVersionsQuery(params.appId))
+    void queryClient.prefetchQuery(appPermissionsQuery(params.appId))
+    void queryClient.prefetchQuery(permissionCatalogQuery())
+  },
   component: AppPage,
   validateSearch: (search: Record<string, unknown>): { tab?: TabType } => {
     const tab = search.tab
