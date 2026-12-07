@@ -6,29 +6,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { TransferProgress } from '@mochi/web'
 import appsApi from '@/api/apps'
 import type { Update } from '@/api/types/apps'
+import {
+  appKeys,
+  installedAppsQuery,
+  marketAppsQuery,
+  routingQuery,
+} from '@/lib/queries'
 
-const appKeys = {
-  all: () => ['apps'] as const,
-  installed: () => ['apps', 'installed'] as const,
-  market: () => ['apps', 'market'] as const,
-  info: (id: string) => ['apps', 'info', id] as const,
-  updates: () => ['apps', 'updates'] as const,
-  routing: () => ['apps', 'routing'] as const,
-  directory: (q: string) => ['apps', 'directory', q] as const,
-}
+export const useInstalledAppsQuery = () => useQuery(installedAppsQuery())
 
-export const useInstalledAppsQuery = () =>
-  useQuery({
-    queryKey: appKeys.installed(),
-    queryFn: () => appsApi.listInstalled(),
-  })
-
-export const useMarketAppsQuery = () =>
-  useQuery({
-    queryKey: appKeys.market(),
-    queryFn: () => appsApi.getMarket(),
-    retry: false,
-  })
+export const useMarketAppsQuery = () => useQuery(marketAppsQuery())
 
 export const useAppInfoQuery = (id: string | null) =>
   useQuery({
@@ -138,11 +125,7 @@ export const useRemoveMutation = () => {
   })
 }
 
-export const useRoutingQuery = () =>
-  useQuery({
-    queryKey: appKeys.routing(),
-    queryFn: () => appsApi.getRouting(),
-  })
+export const useRoutingQuery = () => useQuery(routingQuery())
 
 export const useSetUserRoutingMutation = () => {
   const queryClient = useQueryClient()
