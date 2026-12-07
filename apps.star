@@ -27,7 +27,8 @@ UPDATES_CACHE_TTL = 300
 # unbounded sweep took 12-38 seconds - measured across a single afternoon, with
 # 21 installed apps. That is a page load, not a background job: the request
 # returns what it managed to resolve and leaves the rest to the next call,
-# which starts with the apps checked longest ago.
+# which starts with the apps checked longest ago. A test on a development
+# server sets another as "updates/budget" (mochi.development.value).
 UPDATES_BUDGET = 5
 
 # Most publishers asked in one mochi.remote.requests call, its own maximum.
@@ -37,6 +38,15 @@ UPDATES_STREAMS = 32
 # (seconds). Past it the app is listed as having no update: a version the
 # publisher has since withdrawn must not stay on offer for ever.
 UPDATES_KEPT = 7 * 86400
+
+# development(name, default) -> value: what a test sets for name on a
+# development server (mochi.development.value), so a flow changes the update
+# check without rewriting this file: "updates/budget" (UPDATES_BUDGET), and
+# "updates/publisher", an entity every app's versions are asked of in place
+# of its publisher, so a stand-in answers them. default everywhere else, and
+# on a core from before it.
+def development(name, default):
+	return mochi.development.value(name, default) if hasattr(mochi, "development") else default
 
 def database_upgrade(version):
 	if version == 2:
@@ -481,6 +491,9 @@ def updates_stamp(app):
 # publisher it was installed from when one was named, as install and upgrade
 # address it; None when neither the publisher nor the directory can place it.
 def updates_request(app, publisher):
+	standin = development("updates/publisher", "")
+	if standin:
+		return {"entity": standin, "peer": "", "service": "publisher", "event": "version", "payload": {"app": app["id"]}}
 	if not publisher and not mochi.directory.get(app["id"]):
 		return None  # Not in directory
 	# Query publisher for version info (includes all tracks)
@@ -609,7 +622,7 @@ def action_updates(a):
 	# the updates whose publishers answered in time. A publisher refusing the
 	# app outright leaves nothing on offer.
 	asks = [entry for entry in entries if entry["remote"] == None]
-	deadline = started + UPDATES_BUDGET
+	deadline = started + development("updates/budget", UPDATES_BUDGET)
 	size = UPDATES_STREAMS if hasattr(mochi.remote, "requests") else 1
 	for first in range(0, len(asks), size):
 		if mochi.time.now() >= deadline:
