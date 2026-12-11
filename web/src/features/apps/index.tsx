@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { useState, useRef } from 'react'
+import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { plural } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
@@ -19,7 +19,6 @@ import {
   EmptyState,
   HeaderSearch,
   Input,
-  Label,
   Main,
   PageHeader,
   ResponsiveDialog,
@@ -28,7 +27,6 @@ import {
   ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
-  Switch,
   useDebounce,
   usePageTitle,
   toast,
@@ -36,8 +34,6 @@ import {
   Skeleton,
   DataChip,
   getErrorMessage,
-  UploadProgress,
-  useUploadProgress,
 } from '@mochi/web'
 import {
   Package,
@@ -54,14 +50,13 @@ import {
   useMarketAppsQuery,
   useAppInfoQuery,
   useInstallFromPublisherMutation,
-  useInstallFromFileMutation,
   useInstallByIdMutation,
   useDirectorySearchQuery,
   useUpdatesQuery,
   useUpgradeMutation,
   useCleanupMutation,
 } from '@/hooks/useApps'
-import { AppInfoDialog } from './components/app-info-dialog'
+import { useFileInstall } from './components/file-install'
 import { InstallDialog } from './components/install-dialog'
 
 export function Apps() {
@@ -73,14 +68,9 @@ export function Apps() {
     null
   )
   const [installFromPublisher, setInstallFromPublisher] = useState(false)
-  const [installFromFile, setInstallFromFile] = useState(false)
   const [appIdInput, setAppIdInput] = useState('')
-  const [selectedAppId, setSelectedAppId] = useState<string | null>(null)
-  const [selectedFile, setSelectedFile] = useState<File | null>(null)
-  const [allowDiscovery, setAllowDiscovery] = useState(false)
   const [selectedDirectoryApp, setSelectedDirectoryApp] =
     useState<DirectoryApp | null>(null)
-  const fileInputRef = useRef<HTMLInputElement>(null)
   const debouncedSearch = useDebounce(searchQuery, 250)
   const isSearching = searchQuery.trim().length >= 2
 
@@ -94,14 +84,16 @@ export function Apps() {
     isLoading: isLoadingMarket,
     isError: isMarketError,
   } = useMarketAppsQuery()
-  const { data: appInfo, isLoading: isLoadingInfo } =
-    useAppInfoQuery(selectedAppId)
-  const { data: updatesData, refetch: refetchUpdates } = useUpdatesQuery()
+  const { data: appInfo, isLoading: isLoadingInfo } = useAppInfoQuery(
+    selectedMarketApp?.id ?? null
+  )
+  const allowed = !!appsData?.install.allowed
+  const { data: updatesData, refetch: refetchUpdates } =
+    useUpdatesQuery(allowed)
   const { data: directoryApps, isLoading: isLoadingDirectory } =
-    useDirectorySearchQuery(appsData?.install.allowed ? debouncedSearch : '')
+    useDirectorySearchQuery(allowed ? debouncedSearch : '')
   const installFromPublisherMutation = useInstallFromPublisherMutation()
-  const installFromFileMutation = useInstallFromFileMutation()
-  const { progress: installProgress, upload } = useUploadProgress()
+  const fileInstall = useFileInstall()
   const installByIdMutation = useInstallByIdMutation()
   const upgradeMutation = useUpgradeMutation()
   const cleanupMutation = useCleanupMutation()
@@ -120,12 +112,12 @@ export function Apps() {
   const availableUpdates = updatesData?.updates
 
   const handleInstall = async (version: string) => {
-    if (!selectedAppId) return
+    if (!selectedMarketApp) return
 
     try {
       await toastAction(
         installFromPublisherMutation.mutateAsync({
-          id: selectedAppId,
+          id: selectedMarketApp.id,
           version,
         }),
         {
@@ -137,16 +129,10 @@ export function Apps() {
           error: (err) => getErrorMessage(err, t`Could not install app.`),
         }
       )
-      setSelectedAppId(null)
       setSelectedMarketApp(null)
     } catch {
       // toastAction already showed error
     }
-  }
-
-  const handleMarketAppClick = (app: MarketApp) => {
-    setSelectedMarketApp(app)
-    setSelectedAppId(app.id)
   }
 
   const handlePublisherInstall = async () => {
@@ -248,42 +234,9 @@ export function Apps() {
     }
   }
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (file) {
-      setSelectedFile(file)
-      setInstallFromFile(true)
-    }
-    // Reset input so same file can be selected again
-    e.target.value = ''
-  }
-
-  const handleFileInstall = async () => {
-    if (!selectedFile) return
-
-    try {
-      await toastAction(
-        upload((onProgress) =>
-          installFromFileMutation.mutateAsync({
-            file: selectedFile,
-            privacy: allowDiscovery ? 'public' : 'private',
-            onProgress,
-          })
-        ),
-        {
-          loading: t`Installing...`,
-          success: t`App installed successfully`,
-          error: (err) => getErrorMessage(err, t`Could not install app.`),
-        }
-      )
-      setInstallFromFile(false)
-      setSelectedFile(null)
-      setAllowDiscovery(false)
-    } catch {
-      // toastAction already showed error
-    }
-  }
-
+  // Every item is for a user who may install and upgrade, so the menu is
+  // shown to them alone; installing from a file and cleaning up are an
+  // administrator's.
   const actionMenu = (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -307,13 +260,13 @@ export function Apps() {
             {upgradeMutation.isPending ? t`Updating...` : t`Update all`}
           </DropdownMenuItem>
         )}
-        {appsData?.install.allowed && (
+        <DropdownMenuItem onClick={() => setInstallFromPublisher(true)}>
+          <ExternalLink className='me-2 h-4 w-4' />
+          <Trans>Install from publisher</Trans>
+        </DropdownMenuItem>
+        {appsData?.administrator && (
           <>
-            <DropdownMenuItem onClick={() => setInstallFromPublisher(true)}>
-              <ExternalLink className='me-2 h-4 w-4' />
-              <Trans>Install from publisher</Trans>
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => fileInputRef.current?.click()}>
+            <DropdownMenuItem onClick={fileInstall.choose}>
               <Download className='me-2 h-4 w-4' />
               <Trans>Install from file</Trans>
             </DropdownMenuItem>
@@ -334,22 +287,11 @@ export function Apps() {
 
   return (
     <>
-      <input
-        type='file'
-        ref={fileInputRef}
-        onChange={handleFileSelect}
-        accept='.zip'
-        className='hidden'
-      />
+      {appsData?.administrator && fileInstall.element}
       <PageHeader
         title={t`Apps`}
         icon={<Package className='size-4 md:size-5' />}
-        menuAction={
-          appsData?.install.allowed ||
-          (availableUpdates && availableUpdates.length > 0)
-            ? actionMenu
-            : undefined
-        }
+        menuAction={allowed ? actionMenu : undefined}
         primaryAction={
           <HeaderSearch
             value={searchQuery}
@@ -473,7 +415,7 @@ export function Apps() {
                   <Card
                     key={app.id}
                     className='hover:bg-surface-2 hover:border-border-strong flex cursor-pointer flex-col transition-[background-color,border-color,box-shadow] hover:shadow-md'
-                    onClick={() => handleMarketAppClick(app)}
+                    onClick={() => setSelectedMarketApp(app)}
                   >
                     <CardHeader className='pb-3'>
                       <CardTitle className='truncate text-lg'>
@@ -629,78 +571,10 @@ export function Apps() {
           </ResponsiveDialogContent>
         </ResponsiveDialog>
 
-        <ResponsiveDialog
-          open={installFromFile}
-          onOpenChange={(open) => {
-            setInstallFromFile(open)
-            if (!open) {
-              setSelectedFile(null)
-              setAllowDiscovery(false)
-            }
-          }}
-        >
-          <ResponsiveDialogContent>
-            <ResponsiveDialogHeader>
-              <ResponsiveDialogTitle>
-                <Trans>Install from file</Trans>
-              </ResponsiveDialogTitle>
-            </ResponsiveDialogHeader>
-            <div className='space-y-4 py-4'>
-              <p className='text-sm'>
-                <span className='font-medium'>
-                  <Trans>File:</Trans>
-                </span>{' '}
-                {selectedFile?.name}
-              </p>
-              <div className='flex items-center justify-between rounded-xl border px-4 py-3'>
-                <Label
-                  htmlFor='allow-discovery'
-                  className='text-sm font-medium'
-                >
-                  <Trans>Add to directory</Trans>
-                </Label>
-                <Switch
-                  id='allow-discovery'
-                  checked={allowDiscovery}
-                  onCheckedChange={setAllowDiscovery}
-                  disabled={installFromFileMutation.isPending}
-                />
-              </div>
-            </div>
-            <UploadProgress progress={installProgress} className='pt-2' />
-            <ResponsiveDialogFooter>
-              <ResponsiveDialogClose asChild>
-                <Button variant='outline'>
-                  <Trans>Cancel</Trans>
-                </Button>
-              </ResponsiveDialogClose>
-              <Button
-                onClick={handleFileInstall}
-                loading={installFromFileMutation.isPending}
-                icon={<Download className='size-4' />}
-              >
-                <Trans>Install</Trans>
-              </Button>
-            </ResponsiveDialogFooter>
-          </ResponsiveDialogContent>
-        </ResponsiveDialog>
-
-        <AppInfoDialog
-          open={!!selectedAppId && !selectedMarketApp}
-          onOpenChange={(open) => !open && setSelectedAppId(null)}
-          appInfo={appInfo}
-          isLoading={isLoadingInfo}
-          onInstall={handleInstall}
-          isInstalling={installFromPublisherMutation.isPending}
-        />
-
         <InstallDialog
           open={!!selectedMarketApp}
           onOpenChange={(open) => {
-            if (!open) {
-              setSelectedMarketApp(null)
-              setSelectedAppId(null)
-            }
+            if (!open) setSelectedMarketApp(null)
           }}
           marketApp={selectedMarketApp}
           appInfo={appInfo}

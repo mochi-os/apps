@@ -15,6 +15,10 @@ export interface InstalledApp {
   classes?: string[]
   services?: string[]
   paths?: string[]
+  // Answered to an administrator only: whether the app may be removed, and
+  // whether this account installed it from a file, so a new version may be.
+  removable?: boolean
+  uploaded?: boolean
 }
 
 export interface Update {
@@ -26,16 +30,13 @@ export interface Update {
 
 export interface MarketApp {
   id: string
-  language: string
   name: string
   blurb: string
-  description: string
 }
 
 export interface AppInfo {
   id: string
   name: string
-  description: string
   default_track: string
 }
 

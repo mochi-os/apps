@@ -6,13 +6,15 @@ import { useMemo } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { AuthenticatedLayout, type SidebarData } from '@mochi/web'
 import { Package, Boxes, Plug, FolderTree } from 'lucide-react'
-import { useUpdatesQuery } from '@/hooks/useApps'
+import { useInstalledAppsQuery, useUpdatesQuery } from '@/hooks/useApps'
 
 export function AppsLayout() {
   const { t } = useLingui()
-  const { data: updatesData } = useUpdatesQuery()
+  const { data: appsData } = useInstalledAppsQuery()
+  const allowed = !!appsData?.install.allowed
+  const { data: updatesData } = useUpdatesQuery(allowed)
 
-  const updateCount = updatesData?.updates?.length ?? 0
+  const updateCount = allowed ? (updatesData?.updates?.length ?? 0) : 0
 
   const sidebarData: SidebarData = useMemo(() => {
     return {

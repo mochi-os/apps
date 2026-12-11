@@ -43,6 +43,7 @@ msgstr "(നിങ്ങൾ)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[സജ്ജമാക്കിയിട്ടില്ല]"
@@ -57,7 +58,7 @@ msgstr "{0, plural, one {# ഫയൽ മാറ്റി} other {# ഫയലു�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ഫലം} other {# ഫലങ്ങൾ}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -114,10 +115,6 @@ msgstr "{count, plural, one {#ആ} other {#ആ}}"
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} മുതൽ {to} വരെ"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} പേര്"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -258,10 +255,6 @@ msgstr "ഓപ്ഷൻ ചേർക്കുക"
 msgid "Add tag"
 msgstr "ടാഗ് ചേർക്കുക"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "ഡയറക്ടറിയിലേക്ക് ചേർക്കുക"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "നിലവിലുള്ള അറിയിപ്പുകളിലേക്ക് ചേർക്കുക"
@@ -290,13 +283,14 @@ msgstr "എല്ലാ അഭിപ്രായങ്ങളും"
 msgid "All day"
 msgstr "ദിവസം മുഴുവൻ"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "{entityLabel} ആർക്കും തിരയാൻ അനുവദിക്കുക"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "സോർട്ട് ചെയ്യാൻ അനുവദിക്കുക"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "ആംബർ"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -330,18 +324,15 @@ msgid "App"
 msgstr "ആപ്പ്"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "ആപ്പ് പ്രവർത്തനങ്ങൾ"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "ആപ്പ് വിവരങ്ങൾ"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തു"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "ആപ്പ് വിജയകരമായി ഇൻസ്റ്റാൾ ചെയ്തു"
 
@@ -349,6 +340,10 @@ msgstr "ആപ്പ് വിജയകരമായി ഇൻസ്റ്റാ�
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "ആപ്പ് കണ്ടെത്തിയില്ല"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "ആപ്പ് നീക്കം ചെയ്തു"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -423,11 +418,6 @@ msgstr "ലഭ്യമായ കീബോർഡ് കുറുക്കുവ�
 msgid "Available version:"
 msgstr "ലഭ്യമായ പതിപ്പ്:"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "ലഭ്യമായ പതിപ്പുകൾ:"
-
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
 msgstr "ലഭ്യമാണ്, പക്ഷേ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"
@@ -472,10 +462,18 @@ msgstr "ബാനർ അപ്ഡേറ്റുചെയ്തു"
 msgid "Binary file not shown"
 msgstr "ബൈനറി ഫയൽ കാണിച്ചിട്ടില്ല"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "കറുപ്പ്"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} ബ്ലോക്ക് ചെയ്യുക"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "അംഗത്തെ ബ്ലോക്ക് ചെയ്യുക"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -492,6 +490,11 @@ msgstr "വിശ്വസനീയമല്ലാത്ത ലിങ്കി�
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "തടയുന്നു"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "നീല"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -535,9 +538,8 @@ msgstr "ക്യാമറ ലഭ്യമല്ല"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -619,6 +621,8 @@ msgstr "ഒരു സമയം തിരഞ്ഞെടുക്കുക"
 msgid "Choose language"
 msgstr "ഭാഷ തിരഞ്ഞെടുക്കുക"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 #: src/features/routing/routing-table.tsx
 msgid "Class"
 msgstr "ക്ലാസ്"
@@ -645,16 +649,13 @@ msgstr "വൃത്തിയാക്കുന്നു..."
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Clear"
 msgstr "മായ്ക്കുക"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "എല്ലാം മായ്ക്കുക"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -671,13 +672,9 @@ msgstr "അടയ്ക്കുക"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "നാവിഗേഷൻ അടയ്ക്കുക"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "പാനൽ അടയ്ക്കുക"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -770,10 +767,6 @@ msgstr "ഉള്ളടക്കം കണ്ടെത്തിയില്ല."
 msgid "Content not modified"
 msgstr "ഉള്ളടക്കം പരിഷ്കരിച്ചിട്ടില്ല"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "സന്ദർഭോചിത വിവരങ്ങളും വിശദാംശങ്ങളും."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
 msgstr "തുടരുക"
@@ -795,6 +788,7 @@ msgid "Copied"
 msgstr "പകർത്തി"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി"
@@ -810,7 +804,7 @@ msgstr "ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത�
 msgid "Copy"
 msgstr "പകർത്തുക"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -845,10 +839,6 @@ msgstr "ആ അക്കൗണ്ട് ഉപയോഗിച്ച് പരി
 msgid "Create"
 msgstr "സൃഷ്ടിക്കുക"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} സൃഷ്ടിക്കുക"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Create new item"
 msgstr "പുതിയ ഇനം സൃഷ്ടിക്കുക"
@@ -863,10 +853,6 @@ msgstr "സൃഷ്ടിച്ചു"
 msgid "Created {field}"
 msgstr "{field} സൃഷ്ടിച്ചു"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "നിലവിലെ സ്ഥാനം"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Current version"
 msgstr "നിലവിലെ പതിപ്പ്"
@@ -875,6 +861,11 @@ msgstr "നിലവിലെ പതിപ്പ്"
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "ഇഷ്ടാനുസൃതം"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "സയാൻ"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1009,10 +1000,6 @@ msgstr "വിവരണം"
 msgid "Details"
 msgstr "വിശദാംശങ്ങൾ"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "വിശദാംശ പാനൽ"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1073,6 +1060,10 @@ msgstr "ഡൗൺലോഡ് ചെയ്യുക"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "ഡൗൺലോഡ് പരാജയപ്പെട്ടു"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്തത്"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1186,13 +1177,19 @@ msgid "Failed to clean up apps"
 msgstr "ആപ്പുകൾ വൃത്തിയാക്കാൻ കഴിഞ്ഞില്ല"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "പകർത്തുന്നതിൽ പരാജയപ്പെട്ടു"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "ഇനം സൃഷ്ടിക്കുന്നതിൽ പരാജയപ്പെട്ടു"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ലിങ്ക് സൃഷ്ടിക്കുന്നതിൽ പരാജയപ്പെട്ടു"
 
@@ -1262,6 +1259,10 @@ msgstr "നീക്കാനായില്ല"
 msgid "Failed to post comment"
 msgstr "അഭിപ്രായം പോസ്റ്റുചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "ആപ്പ് നീക്കം ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "പ്രോംപ്റ്റ് റീസെറ്റ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
@@ -1319,7 +1320,7 @@ msgstr "നിരീക്ഷണം അപ്‌ഡേറ്റ് ചെയ്�
 msgid "Failed to upload attachment"
 msgstr "അറ്റാച്ച്മെന്റ് അപ്‌ലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "ഫയൽ:"
 
@@ -1333,8 +1334,6 @@ msgstr "ഫയലുകൾ"
 msgid "Fingerprint"
 msgstr "വിരലടയാളം"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "ഫിംഗർപ്രിന്റ്:"
@@ -1385,12 +1384,22 @@ msgid "Grant"
 msgstr "അനുവദിക്കുക"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "അനുമതി നൽകുക"
 
 #: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "അനുമതി നൽകണോ?"
+
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
 msgstr "അനുമതി നൽകുന്നു..."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "പച്ച"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -1408,6 +1417,10 @@ msgstr "ഗ്രൂപ്പ്: {0}"
 #: src/features/routing/routing-table.tsx
 msgid "Handler"
 msgstr "ഹാൻഡ്‌ലർ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "ഹെക്സ് കോഡ്"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
 msgid "History"
@@ -1429,6 +1442,8 @@ msgid "HTTP paths"
 msgstr "HTTP പാത്തുകൾ"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ഐഡി"
 
@@ -1457,9 +1472,8 @@ msgstr "ഇനിഷ്യൽ അവതാർ"
 msgid "Initials avatar for {name}"
 msgstr "{name}-ന്റെ ഇനിഷ്യൽ അവതാർ"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1484,7 @@ msgstr "ഇൻസ്റ്റാൾ ചെയ്യുക"
 msgid "Install {0}?"
 msgstr "{0} ഇൻസ്റ്റാൾ ചെയ്യണോ?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "ഫയലിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക"
@@ -1480,11 +1494,16 @@ msgstr "ഫയലിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ
 msgid "Install from publisher"
 msgstr "പബ്ലിഷറിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "ഫയലിൽ നിന്ന് പുതിയ പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1528,6 +1547,10 @@ msgstr "വലുത്"
 msgid "Layout"
 msgstr "ലേഔട്ട്"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഹൈഫനുകൾ, അണ്ടർസ്കോറുകൾ എന്നിവ മാത്രം"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "അക്ഷരങ്ങൾ, അക്കങ്ങൾ, സ്പേസുകൾ, ഹൈഫനുകൾ, സ്ലാഷുകൾ മാത്രം"
@@ -1536,11 +1559,9 @@ msgstr "അക്ഷരങ്ങൾ, അക്കങ്ങൾ, സ്പേസ�
 msgid "Light"
 msgstr "ലൈറ്റ്"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "ലിങ്ക്"
-
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "ലിങ്കുകൾ"
@@ -1624,6 +1645,7 @@ msgid "Members"
 msgstr "അംഗങ്ങൾ"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "മെനു"
 
@@ -1659,9 +1681,19 @@ msgstr "തിങ്കളാഴ്ച"
 msgid "Month"
 msgstr "മാസം"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "കൂടുതൽ പ്രവർത്തനങ്ങൾ"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "കൂടുതൽ ഓപ്ഷനുകൾ"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "ഇതിലേക്ക് നീക്കുക"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -1683,6 +1715,7 @@ msgstr "ഒന്നിലധികം ആപ്പുകൾ ഈ റിസോഴ
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "പേര്"
 
@@ -1837,10 +1870,6 @@ msgstr "ശുപാർശകളൊന്നും ലഭ്യമല്ല"
 msgid "No results found"
 msgstr "ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല."
-
 #: src/features/routing/routing-table.tsx
 msgid "No services configured."
 msgstr "സേവനങ്ങൾ കോൺഫിഗർ ചെയ്തിട്ടില്ല."
@@ -1873,6 +1902,7 @@ msgstr "വ്യൂകളൊന്നുമില്ല"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -1934,10 +1964,6 @@ msgctxt "item number"
 msgid "Number"
 msgstr "നമ്പർ"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "ഓൺ"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ഓ! പേജ് കണ്ടെത്തിയില്ല!"
@@ -1950,7 +1976,6 @@ msgstr "പ്രവർത്തനങ്ങൾ തുറക്കുക"
 msgid "Open menu"
 msgstr "മെനു തുറക്കുക"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "നാവിഗേഷൻ തുറക്കുക"
@@ -1981,6 +2006,11 @@ msgstr "ഓപ്ഷൻ പേര്"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "ഓപ്ഷനുകൾ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "ഓറഞ്ച്"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -2052,6 +2082,11 @@ msgstr "അനുമതി പിൻവലിച്ചു"
 msgid "Permissions"
 msgstr "അനുമതികൾ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "പിങ്ക്"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -2110,6 +2145,10 @@ msgid "Processing…"
 msgstr "പ്രോസസ്സ് ചെയ്യുന്നു…"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "പ്രോംപ്റ്റ് ഡിഫോൾട്ടിലേക്ക് പുനഃസജ്ജമാക്കി"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "പ്രോംപ്റ്റ് സേവ് ചെയ്തു"
 
@@ -2154,6 +2193,11 @@ msgstr "റെക്കോർഡിംഗ് പരാജയപ്പെട്�
 msgid "Recording produced no audio"
 msgstr "റെക്കോർഡിംഗിൽ ശബ്ദമില്ല"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "ചുവപ്പ്"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "ലോഗിനിലേക്ക് തിരിച്ചുവിടുന്നു."
@@ -2191,24 +2235,24 @@ msgstr "ഓർമ്മപ്പെടുത്തൽ"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} ഫിൽട്ടർ നീക്കംചെയ്യുക"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} നീക്കം ചെയ്യുക"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name} നീക്കം ചെയ്യണോ?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2238,6 +2282,14 @@ msgstr "ഇനം നീക്കം ചെയ്യുക"
 msgid "Remove link"
 msgstr "ലിങ്ക് നീക്കം ചെയ്യുക"
 
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "അംഗത്തെ നീക്കം ചെയ്യുക"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "നീക്കം ചെയ്യുന്നു..."
+
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 msgid "Rename"
@@ -2258,10 +2310,11 @@ msgstr "ആവർത്തിക്കുന്നു"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "മറുപടി"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} എന്നയാൾക്ക് മറുപടി"
@@ -2330,12 +2383,9 @@ msgid "RSS access revoked"
 msgstr "RSS ആക്‌സസ് പിൻവലിച്ചു"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS ഫീഡ്"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Saturday"
@@ -2361,12 +2411,10 @@ msgstr "സേവ് ചെയ്യുന്നു..."
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 msgid "Search"
 msgstr "തിരയുക"
 
@@ -2503,6 +2551,7 @@ msgstr "ക്രമീകരണങ്ങൾ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "പങ്കിടുക"
 
@@ -2543,6 +2592,11 @@ msgstr "സൈൻ ഔട്ട് ചെയ്യുന്നു..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "ഒറ്റ വരി ടെക്സ്റ്റ് മാത്രം"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "സ്ലേറ്റ്"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -2632,6 +2686,11 @@ msgstr "ടാഗ് 50 പ്രതീകങ്ങളോ അതിൽ കുറ
 msgid "Tags"
 msgstr "ടാഗുകൾ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "ടീൽ"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Technical capabilities"
 msgstr "സാങ്കേതിക ശേഷികൾ"
@@ -2699,10 +2758,6 @@ msgstr "സെർവർ ഡാറ്റയ്ക്ക് പകരം ഒരു
 msgid "This app does not have version management"
 msgstr "ഈ ആപ്പിന് വേർഷൻ മാനേജ്മെന്റ് ഇല്ല"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "ഈ ആപ്പ് അതിന്റെ പ്രസാധകനിൽ നിന്ന് നേരിട്ട് ഇൻസ്റ്റാൾ ചെയ്തതാണ്, പരിശോധിച്ചിട്ടില്ല. ഇത് മാൽവെയർ ആകാം."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "ഈ ആപ്പിന് നിങ്ങളുടെ പാസ്കീ ഉപയോഗിക്കാൻ അനുവാദമില്ല. ക്രമീകരണങ്ങളിൽ, അനുമതികൾക്ക് കീഴിൽ അത് അനുവദിക്കുക."
@@ -2710,6 +2765,15 @@ msgstr "ഈ ആപ്പിന് നിങ്ങളുടെ പാസ്കീ
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "ഇത് ഗെയിമും അതിന്റെ ചാറ്റും ശാശ്വതമായി ഇല്ലാതാക്കും. ഈ പ്രവർത്തി പഴയപടിയാക്കാൻ കഴിയില്ല."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "ഇത് {appName} ന് \"{0}\" അനുമതി നൽകും."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "ഇത് എല്ലാ ഉപയോക്താക്കൾക്കുമായി സെർവറിൽ നിന്ന് {name} നീക്കം ചെയ്യും."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2730,13 +2794,6 @@ msgstr "എവിടേക്ക്"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "വിഭാഗം മാറ്റുക"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "സൈഡ്‌ബാർ ടോഗിൾ ചെയ്യുക"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -2785,10 +2842,6 @@ msgstr "ചൊവ്വാഴ്ച"
 msgid "Type"
 msgstr "തരം"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "ഒരു കമാൻഡ് ടൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ തിരയുക"
-
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
 msgstr "ഒരു സന്ദേശം ടൈപ്പ് ചെയ്യുക"
@@ -2804,10 +2857,6 @@ msgstr "റിമോട്ട് സെർവറുമായി കണക്റ�
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "ശുപാർശ സർവീസിലേക്ക് കണക്റ്റ് ചെയ്യാൻ കഴിയുന്നില്ല"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "ആപ്പ് വിവരങ്ങൾ ലോഡ് ചെയ്യാൻ കഴിയില്ല. ആപ്പ് നിലവിലുണ്ടാകാനിടയില്ല അല്ലെങ്കിൽ പ്രസാധകൻ ഓഫ്‌ലൈനായിരിക്കാം."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2841,9 +2890,10 @@ msgstr "യുണൈറ്റഡ് സ്റ്റേറ്റ്സ്"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -2933,10 +2983,10 @@ msgstr "ഇമെയിൽ വിലാസം സ്ഥിരീകരിക്�
 msgid "Version"
 msgstr "പതിപ്പ്"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "പതിപ്പ് {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "പതിപ്പ് {0} ഇൻസ്റ്റാൾ ചെയ്തു"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"
@@ -2972,6 +3022,11 @@ msgstr "ഇനത്തിന്റെ വിശദാംശങ്ങൾ കാ�
 msgid "View controls"
 msgstr "നിയന്ത്രണങ്ങൾ കാണുക"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "വയലറ്റ്"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "ഈ ബ്രൗസറിൽ വോയ്സ് റെക്കോർഡിംഗ് പിന്തുണയ്ക്കുന്നില്ല"
@@ -2982,7 +3037,6 @@ msgid "Watch"
 msgstr "നിരീക്ഷിക്കുക"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "വാച്ച് ചെയ്തു"
 
@@ -2998,6 +3052,11 @@ msgstr "ഞങ്ങൾ <0>{0}</0> എന്നതിലേക്ക് ഒര�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Wednesday"
 msgstr "ബുധനാഴ്ച"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "വെള്ള"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

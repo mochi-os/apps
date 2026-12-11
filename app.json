@@ -5,7 +5,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 
 {
-	"version": "4.110",
+	"version": "4.112",
 	"label": "app.name",
 	"classes": ["app"],
 	"shared": ["app"],
@@ -14,10 +14,10 @@
 
 	"architecture": {"engine": "starlark", "version": 4},
 	"execute": ["lib/recommendations.star", "apps.star"],
-	"require": {"version": {"minimum": "0.4.244"}},
+	"require": {"version": {"minimum": "2.0.26"}},
 
 	"database": {
-		"schema": 3,
+		"schema": 4,
 		"file": "apps.db",
 		"create": {"function": "database_create"},
 		"upgrade": {"function": "database_upgrade"},
@@ -41,28 +41,25 @@
 		"-/list": {"function": "action_list", "read": true},
 		"-/market": {"function": "action_market", "read": true},
 		"-/information": {"function": "action_information", "read": true},
-		"-/version": {"function": "action_version"},
 		"-/install/publisher": {"function": "action_install_publisher"},
 		"-/install/file": {"function": "action_install_file"},
 		"-/install/id": {"function": "action_install_id"},
 		"-/directory/search": {"function": "action_directory_search", "read": true},
 		"-/updates": {"function": "action_updates", "read": true},
 		"-/upgrade": {"function": "action_upgrade"},
-		"-/version/download": {"function": "action_version_download"},
 		"-/routing/data": {"function": "action_routing", "read": true},
 
 		"-/permissions/list": {"function": "action_permissions_list", "read": true},
 		"-/permissions/catalog": {"function": "action_permissions_catalog", "read": true},
 		"-/permissions/set": {"function": "action_permissions_set"},
 
-		"-/user/preferences": {"function": "action_user_apps"},
 		"-/user/preferences/app": {"function": "action_user_apps_app", "read": true},
 		"-/user/preferences/version/set": {"function": "action_user_apps_version_set"},
 		"-/user/preferences/routing/set": {"function": "action_user_apps_routing_set"},
 
-		"-/system/list": {"function": "action_system_apps_list"},
 		"-/system/version/set": {"function": "action_system_apps_version_set"},
 		"-/system/cleanup": {"function": "action_system_apps_cleanup"},
+		"-/system/remove": {"function": "action_system_apps_remove"},
 		"-/system/routing/set": {"function": "action_system_apps_routing_set"}
 	}
 }

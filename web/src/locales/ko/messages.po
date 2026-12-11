@@ -43,6 +43,7 @@ msgstr "(나)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[설정 안 됨]"
@@ -57,7 +58,7 @@ msgstr "{0, plural, one {#개 파일 변경됨} other {#개 파일 변경됨}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {결과 #개} other {결과 #개}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -114,10 +115,6 @@ msgstr "{count, plural, one {#주} other {#주}}"
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from}~{to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} 이름"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -258,10 +255,6 @@ msgstr "옵션 추가"
 msgid "Add tag"
 msgstr "태그 추가"
 
-#: src/features/apps/index.tsx
-msgid "Add to directory"
-msgstr "디렉터리에 추가"
-
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 msgid "Add to existing notifications"
 msgstr "기존 알림에 추가"
@@ -290,13 +283,14 @@ msgstr "모든 댓글"
 msgid "All day"
 msgstr "종일"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "누구나 {entityLabel} 검색을 허용"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "정렬 허용"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "호박색"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -330,18 +324,15 @@ msgid "App"
 msgstr "앱"
 
 #: src/features/apps/index.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "App actions"
 msgstr "앱 작업"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "App information"
-msgstr "앱 정보"
 
 #: src/features/apps/index.tsx
 msgid "App installed"
 msgstr "앱이 설치되었어요"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "App installed successfully"
 msgstr "앱이 설치되었습니다"
 
@@ -349,6 +340,10 @@ msgstr "앱이 설치되었습니다"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "App not found"
 msgstr "앱을 찾을 수 없어요"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "App removed"
+msgstr "앱이 제거되었습니다"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Application ID"
@@ -423,11 +418,6 @@ msgstr "사용 가능한 키보드 단축키"
 msgid "Available version:"
 msgstr "사용 가능한 버전:"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Available versions:"
-msgstr "사용 가능한 버전:"
-
 #: src/features/apps/index.tsx
 msgid "Available, but not installed"
 msgstr "사용 가능하지만 설치되지 않음"
@@ -472,10 +462,18 @@ msgstr "배너 업데이트됨"
 msgid "Binary file not shown"
 msgstr "바이너리 파일은 표시되지 않습니다"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "검은색"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}님 차단"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "멤버 차단"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -492,6 +490,11 @@ msgstr "신뢰할 수 없는 링크로의 이동이 차단되었어요"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "차단"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "파란색"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -535,9 +538,8 @@ msgstr "카메라를 사용할 수 없음"
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -619,6 +621,8 @@ msgstr "시간 선택"
 msgid "Choose language"
 msgstr "언어 선택"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 #: src/features/routing/routing-table.tsx
 msgid "Class"
 msgstr "클래스"
@@ -645,16 +649,13 @@ msgstr "정리 중..."
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Clear"
 msgstr "지우기"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "모두 지우기"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -671,13 +672,9 @@ msgstr "닫기"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "내비게이션 닫기"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "패널 닫기"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -770,10 +767,6 @@ msgstr "콘텐츠를 찾을 수 없어요."
 msgid "Content not modified"
 msgstr "콘텐츠가 수정되지 않았어요"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "맥락 정보 및 세부 사항."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
 msgstr "계속"
@@ -795,6 +788,7 @@ msgid "Copied"
 msgstr "복사됨"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "클립보드에 복사되었어요"
@@ -810,7 +804,7 @@ msgstr "클립보드에 복사되었어요"
 msgid "Copy"
 msgstr "복사"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -845,10 +839,6 @@ msgstr "해당 계정으로 인증하지 못했습니다. 다시 시도해 주�
 msgid "Create"
 msgstr "생성"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} 만들기"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Create new item"
 msgstr "새 항목 생성"
@@ -863,10 +853,6 @@ msgstr "생성됨"
 msgid "Created {field}"
 msgstr "{field} 생성됨"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "현재 위치"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Current version"
 msgstr "현재 버전"
@@ -875,6 +861,11 @@ msgstr "현재 버전"
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "사용자 지정"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "시안"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1009,10 +1000,6 @@ msgstr "설명"
 msgid "Details"
 msgstr "세부 정보"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "세부 정보 패널"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1073,6 +1060,10 @@ msgstr "다운로드"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "다운로드 실패"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "중복됨"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1186,13 +1177,19 @@ msgid "Failed to clean up apps"
 msgstr "앱을 정리하지 못했습니다"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "복사에 실패했어요"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "항목 생성에 실패했어요"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "링크 생성에 실패했어요"
 
@@ -1262,6 +1259,10 @@ msgstr "이동 실패"
 msgid "Failed to post comment"
 msgstr "댓글 게시에 실패했어요"
 
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Failed to remove app"
+msgstr "앱 제거에 실패했어요"
+
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Failed to reset prompt"
 msgstr "프롬프트 재설정에 실패했어요"
@@ -1319,7 +1320,7 @@ msgstr "알림 설정 업데이트 실패"
 msgid "Failed to upload attachment"
 msgstr "첨부 파일 업로드에 실패했어요"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 msgid "File:"
 msgstr "파일:"
 
@@ -1333,8 +1334,6 @@ msgstr "파일"
 msgid "Fingerprint"
 msgstr "지문"
 
-#: src/features/apps/components/app-info-dialog.tsx
-#: src/features/apps/components/app-info-dialog.tsx
 #: src/features/apps/components/install-dialog.tsx
 msgid "Fingerprint:"
 msgstr "지문:"
@@ -1385,12 +1384,22 @@ msgid "Grant"
 msgstr "부여"
 
 #: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Grant permission"
 msgstr "권한 부여"
 
 #: src/routes/_authenticated/app/$appId.tsx
+msgid "Grant permission?"
+msgstr "권한을 부여할까요?"
+
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Granting permission..."
 msgstr "권한 부여 중..."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "초록색"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -1408,6 +1417,10 @@ msgstr "그룹: {0}"
 #: src/features/routing/routing-table.tsx
 msgid "Handler"
 msgstr "핸들러"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "16진수 코드"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
 msgid "History"
@@ -1429,6 +1442,8 @@ msgid "HTTP paths"
 msgstr "HTTP 경로"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -1457,9 +1472,8 @@ msgstr "이니셜 아바타"
 msgid "Initials avatar for {name}"
 msgstr "{name}의 이니셜 아바타"
 
-#: src/features/apps/components/app-info-dialog.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/components/install-dialog.tsx
-#: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 msgid "Install"
@@ -1470,7 +1484,7 @@ msgstr "설치"
 msgid "Install {0}?"
 msgstr "{0}을(를) 설치하시겠습니까?"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 msgid "Install from file"
 msgstr "파일에서 설치"
@@ -1480,11 +1494,16 @@ msgstr "파일에서 설치"
 msgid "Install from publisher"
 msgstr "퍼블리셔에서 설치"
 
+#: src/features/apps/components/file-install.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Install new version from file"
+msgstr "파일에서 새 버전 설치"
+
 #: src/features/apps/index.tsx
 msgid "Installed apps"
 msgstr "설치된 앱"
 
-#: src/features/apps/index.tsx
+#: src/features/apps/components/file-install.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -1528,6 +1547,10 @@ msgstr "크게"
 msgid "Layout"
 msgstr "레이아웃"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "문자, 숫자, 하이픈, 밑줄만 쓸 수 있어요"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "문자, 숫자, 공백, 하이픈, 슬래시만 사용할 수 있습니다"
@@ -1536,11 +1559,9 @@ msgstr "문자, 숫자, 공백, 하이픈, 슬래시만 사용할 수 있습니�
 msgid "Light"
 msgstr "라이트"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "링크"
-
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "링크"
@@ -1624,6 +1645,7 @@ msgid "Members"
 msgstr "멤버"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "메뉴"
 
@@ -1659,9 +1681,19 @@ msgstr "월요일"
 msgid "Month"
 msgstr "월"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "더 많은 작업"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "추가 옵션"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "이동"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -1683,6 +1715,7 @@ msgstr "여러 앱이 이 리소스를 선언하고 있어요"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "이름"
 
@@ -1837,10 +1870,6 @@ msgstr "이용 가능한 추천이 없어요"
 msgid "No results found"
 msgstr "결과가 없어요"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "결과를 찾을 수 없어요."
-
 #: src/features/routing/routing-table.tsx
 msgid "No services configured."
 msgstr "구성된 서비스가 없습니다."
@@ -1873,6 +1902,7 @@ msgstr "조회수가 없어요"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -1934,10 +1964,6 @@ msgctxt "item number"
 msgid "Number"
 msgstr "번호"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "켜짐"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "이런! 페이지를 찾을 수 없어요!"
@@ -1950,7 +1976,6 @@ msgstr "작업 열기"
 msgid "Open menu"
 msgstr "메뉴 열기"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "내비게이션 열기"
@@ -1981,6 +2006,11 @@ msgstr "옵션 이름"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "옵션"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "주황색"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -2052,6 +2082,11 @@ msgstr "권한이 철회되었어요"
 msgid "Permissions"
 msgstr "권한"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "분홍색"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -2110,6 +2145,10 @@ msgid "Processing…"
 msgstr "처리 중…"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "프롬프트를 기본값으로 재설정했어요"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "프롬프트가 저장되었어요"
 
@@ -2154,6 +2193,11 @@ msgstr "녹음에 실패했습니다. 다시 시도하세요."
 msgid "Recording produced no audio"
 msgstr "녹음에 소리가 없습니다"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "빨간색"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "로그인으로 리디렉션 중이에요."
@@ -2191,24 +2235,24 @@ msgstr "알림"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
+#: src/routes/_authenticated/app/$appId.tsx
+#: src/routes/_authenticated/app/$appId.tsx
 msgid "Remove"
 msgstr "제거"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} 필터 제거"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "Remove {name}"
 msgstr "{name} 제거"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Remove {name}?"
+msgstr "{name}님을 제거할까요?"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
@@ -2238,6 +2282,14 @@ msgstr "항목 제거"
 msgid "Remove link"
 msgstr "링크 제거"
 
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "멤버 제거"
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "Removing..."
+msgstr "제거 중..."
+
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 msgid "Rename"
@@ -2258,10 +2310,11 @@ msgstr "반복됨"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "답글"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0}에게 답글"
@@ -2330,12 +2383,9 @@ msgid "RSS access revoked"
 msgstr "RSS 액세스가 철회되었습니다"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS 피드"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL이 클립보드에 복사되었어요"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Saturday"
@@ -2361,12 +2411,10 @@ msgstr "저장 중..."
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 msgid "Search"
 msgstr "검색"
 
@@ -2503,6 +2551,7 @@ msgstr "설정"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "공유"
 
@@ -2543,6 +2592,11 @@ msgstr "로그아웃 중..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "한 줄 텍스트만"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "슬레이트"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -2632,6 +2686,11 @@ msgstr "태그는 50자 이하여야 해요"
 msgid "Tags"
 msgstr "태그"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "청록색"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Technical capabilities"
 msgstr "기술 역량"
@@ -2699,10 +2758,6 @@ msgstr "서버가 데이터 대신 웹 페이지를 반환했습니다."
 msgid "This app does not have version management"
 msgstr "이 앱은 버전 관리를 지원하지 않아요"
 
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "This app is installed directly from its publisher and has not been vetted. It may be malware."
-msgstr "이 앱은 게시자로부터 직접 설치되며 검증되지 않았습니다. 맬웨어일 수 있습니다."
-
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "This app is not allowed to use your passkey. Allow it in Settings, under Permissions."
 msgstr "이 앱은 패스키를 사용할 수 없습니다. 설정의 권한에서 허용하세요."
@@ -2710,6 +2765,15 @@ msgstr "이 앱은 패스키를 사용할 수 없습니다. 설정의 권한에�
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "This permanently deletes the game and its chat. This cannot be undone."
 msgstr "이 작업은 게임과 채팅을 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다."
+
+#. placeholder {0}: confirmGrant?.name ?? ''
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will grant the \"{0}\" permission to {appName}."
+msgstr "이렇게 하면 {appName}에 \"{0}\" 권한이 부여됩니다."
+
+#: src/routes/_authenticated/app/$appId.tsx
+msgid "This will remove {name} from the server for every user."
+msgstr "이렇게 하면 모든 사용자에 대해 서버에서 {name}이(가) 제거됩니다."
 
 #. placeholder {0}: permission.name
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2730,13 +2794,6 @@ msgstr "도착지"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "섹션 전환"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "사이드바 토글"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -2785,10 +2842,6 @@ msgstr "화요일"
 msgid "Type"
 msgstr "유형"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "명령어를 입력하거나 검색"
-
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
 msgstr "메시지 입력"
@@ -2804,10 +2857,6 @@ msgstr "원격 서버에 연결할 수 없습니다"
 #: src/features/apps/index.tsx
 msgid "Unable to connect to the recommendations service"
 msgstr "추천 서비스에 연결할 수 없어요"
-
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Unable to load app information. The app may not exist or the publisher may be offline."
-msgstr "앱 정보를 로드할 수 없습니다. 앱이 존재하지 않거나 게시자가 오프라인일 수 있습니다."
 
 #: src/features/apps/components/install-dialog.tsx
 msgid "Unable to load version information"
@@ -2841,9 +2890,10 @@ msgstr "미국"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -2933,10 +2983,10 @@ msgstr "이메일 주소 확인"
 msgid "Version"
 msgstr "버전"
 
-#. placeholder {0}: track.version
-#: src/features/apps/components/app-info-dialog.tsx
-msgid "Version {0}"
-msgstr "버전 {0}"
+#. placeholder {0}: data.version
+#: src/features/apps/components/file-install.tsx
+msgid "Version {0} installed"
+msgstr "버전 {0}이(가) 설치되었습니다"
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Version changed"
@@ -2972,6 +3022,11 @@ msgstr "항목 세부 정보 보기 및 수정"
 msgid "View controls"
 msgstr "보기 컨트롤"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "보라색"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "이 브라우저에서는 음성 녹음이 지원되지 않습니다"
@@ -2982,7 +3037,6 @@ msgid "Watch"
 msgstr "관찰"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "관찰 중"
 
@@ -2998,6 +3052,11 @@ msgstr "<0>{0}</0>(으)로 인증 코드를 보냈어요. 이메일 주소를 �
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Wednesday"
 msgstr "수요일"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "흰색"
 
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"

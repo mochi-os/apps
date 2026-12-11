@@ -6,29 +6,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { TransferProgress } from '@mochi/web'
 import appsApi from '@/api/apps'
 import type { Update } from '@/api/types/apps'
+import {
+  appKeys,
+  installedAppsQuery,
+  marketAppsQuery,
+  routingQuery,
+} from '@/lib/queries'
 
-const appKeys = {
-  all: () => ['apps'] as const,
-  installed: () => ['apps', 'installed'] as const,
-  market: () => ['apps', 'market'] as const,
-  info: (id: string) => ['apps', 'info', id] as const,
-  updates: () => ['apps', 'updates'] as const,
-  routing: () => ['apps', 'routing'] as const,
-  directory: (q: string) => ['apps', 'directory', q] as const,
-}
+export const useInstalledAppsQuery = () => useQuery(installedAppsQuery())
 
-export const useInstalledAppsQuery = () =>
-  useQuery({
-    queryKey: appKeys.installed(),
-    queryFn: () => appsApi.listInstalled(),
-  })
-
-export const useMarketAppsQuery = () =>
-  useQuery({
-    queryKey: appKeys.market(),
-    queryFn: () => appsApi.getMarket(),
-    retry: false,
-  })
+export const useMarketAppsQuery = () => useQuery(marketAppsQuery())
 
 export const useAppInfoQuery = (id: string | null) =>
   useQuery({
@@ -37,11 +24,14 @@ export const useAppInfoQuery = (id: string | null) =>
     enabled: !!id,
   })
 
-export const useUpdatesQuery = () =>
+// enabled: whether the user may upgrade, as the list answers install.allowed;
+// nothing is on offer to one who may not.
+export const useUpdatesQuery = (enabled: boolean) =>
   useQuery({
     queryKey: appKeys.updates(),
     queryFn: () => appsApi.getUpdates(),
     retry: false,
+    enabled,
   })
 
 export const useInstallFromPublisherMutation = () => {
@@ -60,15 +50,20 @@ export const useInstallFromFileMutation = () => {
   return useMutation({
     mutationFn: ({
       file,
-      privacy,
+      app,
       onProgress,
     }: {
       file: File
-      privacy: 'public' | 'private'
+      app?: string
       onProgress?: (event: TransferProgress) => void
-    }) => appsApi.installFromFile(file, privacy, onProgress),
-    onSuccess: () => {
+    }) => appsApi.installFromFile(file, app, onProgress),
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: appKeys.all() })
+      if (variables.app) {
+        queryClient.invalidateQueries({
+          queryKey: ['app-versions', variables.app],
+        })
+      }
     },
   })
 }
@@ -120,11 +115,17 @@ export const useCleanupMutation = () => {
   })
 }
 
-export const useRoutingQuery = () =>
-  useQuery({
-    queryKey: appKeys.routing(),
-    queryFn: () => appsApi.getRouting(),
+export const useRemoveMutation = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id }: { id: string }) => appsApi.remove(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: appKeys.all() })
+    },
   })
+}
+
+export const useRoutingQuery = () => useQuery(routingQuery())
 
 export const useSetUserRoutingMutation = () => {
   const queryClient = useQueryClient()

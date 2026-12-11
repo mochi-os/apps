@@ -5,33 +5,12 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { requestHelpers } from '@mochi/web'
 import endpoints from '@/api/endpoints'
+import { appVersionsQuery } from '@/lib/queries'
 
 const NO_TOAST = { mochi: { showGlobalErrorToast: false } } as const
 
-interface VersionPref {
-  version: string
-  track: string
-}
-
-interface AppVersionsResponse {
-  versions: string[]
-  tracks: Record<string, string>
-  default_track: string
-  user: VersionPref | null
-  system: VersionPref | null
-  administrator: boolean
-  track: { warning: string }
-}
-
 export function useAppVersions(appId: string | null) {
-  return useQuery({
-    queryKey: ['app-versions', appId],
-    queryFn: () =>
-      requestHelpers.get<AppVersionsResponse>(endpoints.appVersions, {
-        params: { app: appId },
-      }),
-    enabled: !!appId,
-  })
+  return useQuery(appVersionsQuery(appId))
 }
 
 export function useSetUserVersion() {

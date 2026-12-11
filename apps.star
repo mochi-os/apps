@@ -27,7 +27,8 @@ UPDATES_CACHE_TTL = 300
 # unbounded sweep took 12-38 seconds - measured across a single afternoon, with
 # 21 installed apps. That is a page load, not a background job: the request
 # returns what it managed to resolve and leaves the rest to the next call,
-# which starts with the apps checked longest ago.
+# which starts with the apps checked longest ago. A test on a development
+# server sets another as "updates/budget" (mochi.development.value).
 UPDATES_BUDGET = 5
 
 # Most publishers asked in one mochi.remote.requests call, its own maximum.
@@ -37,6 +38,15 @@ UPDATES_STREAMS = 32
 # (seconds). Past it the app is listed as having no update: a version the
 # publisher has since withdrawn must not stay on offer for ever.
 UPDATES_KEPT = 7 * 86400
+
+# development(name, default) -> value: what a test sets for name on a
+# development server (mochi.development.value), so a flow changes the update
+# check without rewriting this file: "updates/budget" (UPDATES_BUDGET), and
+# "updates/publisher", an entity every app's versions are asked of in place
+# of its publisher, so a stand-in answers them. default everywhere else, and
+# on a core from before it.
+def development(name, default):
+	return mochi.development.value(name, default) if hasattr(mochi, "development") else default
 
 def database_upgrade(version):
 	if version == 2:
@@ -50,23 +60,24 @@ def database_upgrade(version):
 		# every call.
 		if not [c for c in mochi.db.table("updates_cache") if c["name"] == "attempted"]:
 			mochi.db.execute("alter table updates_cache add column attempted integer not null default 0")
+	if version == 4:
+		# The apps this account installed from a file, the ones a later
+		# upload may install a new version of.
+		mochi.db.execute("create table if not exists uploads ( app text not null primary key, created integer not null )")
 
 def database_create():
 	mochi.db.execute("create table updates_cache ( app text not null primary key, data text not null, checked integer not null, attempted integer not null default 0 )")
+	mochi.db.execute("create table uploads ( app text not null primary key, created integer not null )")
 
-# Shape test for a raw input id: could this be a publisher entity id
-# (49-51 base58 characters), so publisher P2P calls make sense? Only for
-# ids that may not be locally installed - classification of loaded apps
-# uses the "development" flag the app APIs return.
+# Refuse on a non-200 header frame, forwarding the publisher's own status.
+# A restricted app the publisher declines to describe is a policy refusal,
+# not a fault here, so it must not reach the user as a 500 and the operator
+# as an "action failed" log line. Returns True when it has answered.
+#
+# The header frame is written by the responding app's own handler, not by
+# core, so it is exactly as untrusted as the body after it: .get on a
+# list or a string raises, and Starlark has no try/except.
 def publisher_status(a, r, fallback):
-	# Refuse on a non-200 header frame, forwarding the publisher's own status.
-	# A restricted app the publisher declines to describe is a policy refusal,
-	# not a fault here, so it must not reach the user as a 500 and the operator
-	# as an "action failed" log line. Returns True when it has answered.
-	#
-	# The header frame is written by the responding app's own handler, not by
-	# core, so it is exactly as untrusted as the body after it: .get on a
-	# list or a string raises, and Starlark has no try/except.
 	if type(r) != "dict":
 		a.error.label(500, fallback)
 		return True
@@ -82,7 +93,10 @@ def publisher_status(a, r, fallback):
 	a.error.label(500, fallback)
 	return True
 
-
+# Shape test for a raw input id: could this be a publisher entity id
+# (49-51 base58 characters), so publisher P2P calls make sense? Only for
+# ids that may not be locally installed - classification of loaded apps
+# uses the "development" flag the app APIs return.
 def is_entity_id(id):
 	return len(id) >= 49 and len(id) <= 51
 
@@ -113,6 +127,14 @@ def action_list(a):
 	all_apps = mochi.app.list()
 	installed = []
 	development = []
+	administrator = a.user.role == "administrator"
+	# What an administrator may do to each installed app from its page:
+	# remove it, and install a new version from a file when this account
+	# installed it from one.
+	uploads = {}
+	if administrator:
+		for row in mochi.db.rows("select app from uploads") or []:
+			uploads[row["app"]] = True
 	for app in all_apps:
 		if app.get("engine") != "starlark":
 			continue
@@ -128,12 +150,25 @@ def action_list(a):
 			development.append(app)
 		else:
 			app["fingerprint"] = format_fingerprint(app["id"])
+			if administrator:
+				app["removable"] = removable(app["id"])
+				app["uploaded"] = app["id"] in uploads
 			installed.append(app)
 
 	# Check if user can install apps
-	allowed = a.user.role == "administrator" or mochi.setting.get("apps_install_user") == "true"
+	allowed = administrator or mochi.setting.get("apps_install_user") == "true"
 
-	return {"data": {"installed": installed, "development": development, "install": {"allowed": allowed}}}
+	return {"data": {"installed": installed, "development": development, "install": {"allowed": allowed}, "administrator": administrator}}
+
+# removable(id) -> bool: whether core can remove an installed app: a core
+# that has mochi.app.remove, and an app that is neither a default app nor a
+# development one. A core before mochi.app.remove answers no "default", so
+# nothing is removable there.
+def removable(id):
+	if not hasattr(mochi.app, "remove"):
+		return False
+	app = mochi.app.get(id)
+	return bool(app) and app.get("default") == False and not app.get("development")
 
 # Read the user's BCP 47 language tag, or "en" if unset / anonymous
 def user_language(a):
@@ -190,34 +225,20 @@ def action_information(a):
 		a.error.label(502, "errors.publisher_returned_wrong_app")
 		return
 	fingerprint = format_fingerprint(id)
+
+	# The install dialog searches the tracks and reads each one's version, so
+	# a frame that is no list, or an entry that is no track and version, would
+	# throw there and take the page with it.
 	tracks = s.read()
+	if type(tracks) not in ["list", "tuple"]:
+		a.error.label(502, "errors.failed_to_get_app_information")
+		return
+	offered = []
+	for t in tracks:
+		if type(t) == "dict" and type(t.get("track")) == "string" and t["track"] and type(t.get("version")) == "string" and mochi.text.valid(t["version"], "version"):
+			offered.append({"track": t["track"], "version": t["version"]})
 
-	return {"data": {"app": app, "fingerprint": fingerprint, "tracks": tracks}}
-
-# Get version information for an app from its publisher
-def action_version(a):
-	id = a.input("id")
-	if not id:
-		a.error.label(400, "errors.app_id_required")
-		return
-	# mochi.remote.stream below raises on anything that is not an entity id.
-	if not mochi.text.valid(id, "entity"):
-		a.error.label(400, "errors.invalid_app_id")
-		return
-	track = a.input("track", "")
-	if len(track) > 50:
-		a.error.label(400, "errors.invalid_track")
-		return
-
-	s = mochi.remote.stream(id, "publisher", "version", {"app": id, "track": track})
-	if not s:
-		a.error.label(500, "errors.failed_to_connect_to_publisher")
-		return
-	r = s.read()
-	if publisher_status(a, r, "errors.failed_to_get_version"):
-		return
-
-	return {"data": s.read()}
+	return {"data": {"app": app, "fingerprint": fingerprint, "tracks": offered}}
 
 # Install an app from a publisher entity
 def action_install_publisher(a):
@@ -274,10 +295,18 @@ def action_install_file(a):
 		a.error.label(400, "errors.file_must_be_a_zip_archive")
 		return
 
-	privacy = a.input("privacy", "private")
-	if privacy != "public" and privacy != "private":
-		a.error.label(400, "errors.invalid_privacy")
-		return
+	# A new version of an app this account installed from a file, as uploads
+	# records: an entity made here for the purpose, where any other id would
+	# put the package's code under an app someone else publishes.
+	update = a.input("app", "")
+	if update:
+		if not mochi.text.valid(update, "entity") or not mochi.db.exists("select app from uploads where app=?", update):
+			a.error.label(400, "errors.app_not_installed_from_file")
+			return
+		installed = mochi.app.get(update)
+		if not installed or installed.get("development") or installed.get("publisher"):
+			a.error.label(400, "errors.app_not_installed_from_file")
+			return
 
 	# Save the upload under a server-side name in packages/, where leftovers
 	# from aborted attempts are swept on the next install.
@@ -285,7 +314,7 @@ def action_install_file(a):
 	file = "packages/install_" + mochi.random.alphanumeric(8) + ".zip"
 	a.upload("file", file)
 
-	# Get app info from the zip file
+	# Get app info from the zip file: None for one that cannot be read
 	info = mochi.app.package.get(file)
 	if not info:
 		mochi.file.delete(file)
@@ -302,16 +331,29 @@ def action_install_file(a):
 		a.error.label(400, "errors.package_refused", reason=refusal)
 		return
 
-	# Create an entity for this app using the name from the archive
-	entity = mochi.entity.create("app", info["name"], privacy)
-	if not entity:
-		mochi.file.delete(file)
-		a.error.label(500, "errors.failed_to_create_app_entity")
-		return
-
-	# Install the app
-	version = mochi.app.package.install(entity, file)
+	# A new app is installed under a private entity named from the archive: no
+	# publisher serves a package installed from a file, so a directory entry for
+	# it would offer an app nobody can install. A core with
+	# mochi.app.package.create makes the entity itself and deletes it when the
+	# app is removed; an older one is given the entity made here, which removal
+	# leaves behind.
+	if update:
+		entity = update
+		version = mochi.app.package.install(entity, file)
+	elif hasattr(mochi.app.package, "create"):
+		installed = mochi.app.package.create(file)
+		entity = installed["id"]
+		version = installed["version"]
+	else:
+		entity = mochi.entity.create("app", info["name"], "private")
+		if not entity:
+			mochi.file.delete(file)
+			a.error.label(500, "errors.failed_to_create_app_entity")
+			return
+		version = mochi.app.package.install(entity, file)
 	mochi.file.delete(file)
+	if not update:
+		mochi.db.execute("insert into uploads ( app, created ) values ( ?, ? )", entity, mochi.time.now())
 
 	return {"data": {"installed": True, "id": entity, "version": version}}
 
@@ -394,6 +436,9 @@ def action_install_id(a):
 
 	# Find version for default track
 	default_track = app.get("default_track", "Production")
+	if type(default_track) != "string":
+		a.error.label(502, "errors.failed_to_get_app_information")
+		return
 	version = ""
 	for t in tracks:
 		if type(t) == "dict" and t.get("track") == default_track:
@@ -402,6 +447,11 @@ def action_install_id(a):
 
 	if not version:
 		a.error.label(404, "errors.no_version_available_for_track", track=default_track)
+		return
+	# Core raises on a version that is no string or not one, a fault of the
+	# publisher's answer rather than of this server.
+	if type(version) != "string" or not mochi.text.valid(version, "version"):
+		a.error.label(502, "errors.failed_to_get_app_information")
 		return
 
 	if not mochi.app.version.download(id, version, publisher):
@@ -441,6 +491,9 @@ def updates_stamp(app):
 # publisher it was installed from when one was named, as install and upgrade
 # address it; None when neither the publisher nor the directory can place it.
 def updates_request(app, publisher):
+	standin = development("updates/publisher", "")
+	if standin:
+		return {"entity": standin, "peer": "", "service": "publisher", "event": "version", "payload": {"app": app["id"]}}
 	if not publisher and not mochi.directory.get(app["id"]):
 		return None  # Not in directory
 	# Query publisher for version info (includes all tracks)
@@ -498,6 +551,10 @@ def updates_answer(app, header, remote):
 # refresh the rest oldest-first.
 def action_updates(a):
 	updates = []
+	# None is on offer to a user who may not upgrade, so no publisher is asked
+	# on their behalf.
+	if not upgrade_allowed(a):
+		return {"data": {"updates": updates}}
 	started = mochi.time.now()
 	cutoff = started - UPDATES_CACHE_TTL
 
@@ -565,7 +622,7 @@ def action_updates(a):
 	# the updates whose publishers answered in time. A publisher refusing the
 	# app outright leaves nothing on offer.
 	asks = [entry for entry in entries if entry["remote"] == None]
-	deadline = started + UPDATES_BUDGET
+	deadline = started + development("updates/budget", UPDATES_BUDGET)
 	size = UPDATES_STREAMS if hasattr(mochi.remote, "requests") else 1
 	for first in range(0, len(asks), size):
 		if mochi.time.now() >= deadline:
@@ -634,15 +691,19 @@ def action_updates(a):
 
 	return {"data": {"updates": updates}}
 
-# Upgrade a single app to a specific version
+# upgrade_allowed(a) -> bool: whether the user may install and upgrade apps,
+# the rule core applies to a download.
+def upgrade_allowed(a):
+	return a.user.role == "administrator" or mochi.setting.get("apps_install_user") == "true"
+
+# Bring a single app up to date with its publisher
 def action_upgrade(a):
-	if a.user.role != "administrator":
-		if mochi.setting.get("apps_install_user") != "true":
-			a.error.label(403, "errors.app_upgrades_restricted_to_administrators")
-			return
+	if not upgrade_allowed(a):
+		a.error.label(403, "errors.app_upgrades_restricted_to_administrators")
+		return
 
 	id = a.input("id")
-	version = a.input("version")
+	version = a.input("version", "")
 
 	# mochi.directory.get and mochi.app.version.download raise on anything
 	# that is not an entity id, and a development app has no publisher to
@@ -650,7 +711,7 @@ def action_upgrade(a):
 	if not id or not mochi.text.valid(id, "entity"):
 		a.error.label(400, "errors.invalid_app_id")
 		return
-	if not version or not mochi.text.valid(version, "version"):
+	if version and not mochi.text.valid(version, "version"):
 		a.error.label(400, "errors.invalid_version")
 		return
 
@@ -671,6 +732,20 @@ def action_upgrade(a):
 		a.error.label(400, "errors.cannot_upgrade_publisher_unknown")
 		return
 
+	# Core asks the publisher which version each track names, installs them
+	# and records the tracks, so every binding to a track follows it rather
+	# than staying on the version the page names.
+	if hasattr(mochi.app.version, "refresh"):
+		if not mochi.app.version.refresh(id):
+			a.error.label(502, "errors.failed_to_download_app")
+			return
+		current = mochi.app.get(id) or {}
+		return {"data": {"upgraded": True, "id": id, "version": current.get("latest", "")}}
+
+	# A core before mochi.app.version.refresh installs the version named.
+	if not version:
+		a.error.label(400, "errors.invalid_version")
+		return
 	if not mochi.app.version.download(id, version, publisher):
 		a.error.label(502, "errors.failed_to_download_app")
 		return
@@ -771,34 +846,6 @@ def require_admin(a):
 
 # User app preferences
 
-def action_user_apps(a):
-	"""Get user app preferences data"""
-	# Get all installed apps with their versions
-	apps = mochi.app.list()
-	for app in apps:
-		app["versions"] = mochi.app.version.list(app["id"])
-		app["tracks"] = mochi.app.track.list(app["id"])
-
-	# Get user's version preferences
-	versions = {}
-	for app in apps:
-		v = a.user.app.version.get(app["id"])
-		if v:
-			versions[app["id"]] = v
-
-	# Get user's routing overrides
-	classes = getattr(a.user.app, "class").list()
-	services = a.user.app.service.list()
-	paths = a.user.app.path.list()
-
-	return {"data": {
-		"apps": apps,
-		"versions": versions,
-		"classes": classes,
-		"services": services,
-		"paths": paths,
-	}}
-
 def action_user_apps_app(a):
 	"""Get version info for a single app"""
 	app_id = a.input("app")
@@ -895,9 +942,8 @@ def action_user_apps_version_set(a):
 		installed_versions = mochi.app.version.list(app_id)
 		if version not in installed_versions:
 			# Core enforces the same rule inside version.download; checking
-			# here turns its aborting internal error into the same labeled
-			# 403 action_version_download returns.
-			if a.user.role != "administrator" and mochi.setting.get("apps_install_user") != "true":
+			# here turns its aborting internal error into a labeled 403.
+			if not upgrade_allowed(a):
 				a.error.label(403, "errors.not_allowed_to_install_apps")
 				return
 			# Don't pin the user to a version the publisher couldn't deliver.
@@ -907,34 +953,6 @@ def action_user_apps_version_set(a):
 
 	a.user.app.version.set(app_id, version, track)
 	return {"data": {"ok": True}}
-
-def action_version_download(a):
-	"""Download a specific app version from publisher without activating it"""
-	app_id = a.input("app")
-	version = a.input("version")
-
-	if not app_id:
-		a.error.label(400, "errors.missing_app_parameter")
-		return
-	# mochi.app.version.download below raises on anything that is not an
-	# entity id - a development app has no published version to fetch.
-	if not mochi.text.valid(app_id, "entity"):
-		a.error.label(400, "errors.invalid_app_id")
-		return
-	if not version:
-		a.error.label(400, "errors.missing_version_parameter")
-		return
-	if not mochi.text.valid(version, "version"):
-		a.error.label(400, "errors.invalid_version_format")
-		return
-
-	# Check if user can install apps
-	if a.user.role != "administrator" and mochi.setting.get("apps_install_user") != "true":
-		a.error.label(403, "errors.not_allowed_to_install_apps")
-		return
-
-	ok = mochi.app.version.download(app_id, version)
-	return {"data": {"ok": ok}}
 
 def action_user_apps_routing_set(a):
 	"""Set user's routing override for a class, service, or path"""
@@ -974,18 +992,6 @@ def action_user_apps_routing_set(a):
 	return {"data": {"ok": True}}
 
 # System app management (admin only)
-
-def action_system_apps_list(a):
-	"""List all installed apps with version info"""
-	if not require_admin(a):
-		return
-
-	apps = mochi.app.list()
-	for app in apps:
-		app["versions"] = mochi.app.version.list(app["id"])
-		app["tracks"] = mochi.app.track.list(app["id"])
-
-	return {"data": {"apps": apps}}
 
 def action_system_apps_version_set(a):
 	"""Set default version or track for an app"""
@@ -1034,6 +1040,40 @@ def action_system_apps_cleanup(a):
 
 	removed = mochi.app.cleanup()
 	return {"data": {"removed": removed}}
+
+def action_system_apps_remove(a):
+	"""Remove an installed app from the server"""
+	if not require_admin(a):
+		return
+
+	id = a.input("id")
+	if not id or len(id) > 51:
+		a.error.label(400, "errors.invalid_app_id")
+		return
+
+	app = mochi.app.get(id)
+	if not app:
+		a.error.label(404, "errors.app_not_found")
+		return
+	# A development app is the server's own source tree, loaded again at the
+	# next start, and core refuses a default app; both are answered here as
+	# the request's fault rather than a raise.
+	if app.get("development"):
+		a.error.label(400, "errors.development_app_cannot_be_removed")
+		return
+	if not hasattr(mochi.app, "remove"):
+		a.error.label(501, "errors.app_removal_unavailable")
+		return
+	if app.get("default") != False:
+		a.error.label(400, "errors.default_app_cannot_be_removed")
+		return
+
+	if not mochi.app.remove(id):
+		a.error.label(404, "errors.app_not_found")
+		return
+	mochi.db.execute("delete from uploads where app=?", id)
+	mochi.db.execute("delete from updates_cache where app=?", id)
+	return {"data": {"removed": True, "id": id}}
 
 def action_system_apps_routing_set(a):
 	"""Set system routing for a class, service, or path"""
@@ -1091,8 +1131,12 @@ def action_permissions_list(a):
 	return {"data": {"permissions": perms}}
 
 def action_permissions_catalog(a):
-	"""List all defined permissions with their translated names and security levels"""
-	return {"data": {"permissions": mochi.permission.catalog()}}
+	"""List the defined permissions this user may grant, with their translated
+	names and security levels"""
+	permissions = mochi.permission.catalog()
+	if a.user.role != "administrator":
+		permissions = [p for p in permissions if not p.get("admin")]
+	return {"data": {"permissions": permissions}}
 
 def action_permissions_set(a):
 	"""Set a permission for an app (for settings page, allows restricted permissions)"""

@@ -25,6 +25,7 @@ const endpoints = {
   versionSet: '-/user/preferences/version/set',
   systemVersionSet: '-/system/version/set',
   cleanup: '-/system/cleanup',
+  remove: '-/system/remove',
   // Routing
   routing: '-/routing/data',
   routingSet: '-/user/preferences/routing/set',

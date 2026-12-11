@@ -56,15 +56,6 @@ export function InstallDialog({
         </ResponsiveDialogHeader>
 
         <div className='min-h-[160px] space-y-3'>
-          {marketApp.description && (
-            <>
-              <hr />
-              <p className='text-muted-foreground text-sm'>
-                {marketApp.description}
-              </p>
-            </>
-          )}
-
           <hr />
 
           {isLoading ? (
