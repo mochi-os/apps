@@ -736,10 +736,30 @@ def action_upgrade(a):
 	# and records the tracks, so every binding to a track follows it rather
 	# than staying on the version the page names.
 	if hasattr(mochi.app.version, "refresh"):
-		if not mochi.app.version.refresh(id):
+		refreshed = mochi.app.version.refresh(id)
+		# A core that says what it installed answers {"answered", "installed",
+		# "failed"}. The page names the version the publisher offered, its
+		# default track's or the user's own track's: the upgrade failed when
+		# that download did, or with none named, when any did. A newer one
+		# installed in its place since the page asked is an upgrade.
+		if type(refreshed) == "dict":
+			failed = refreshed.get("failed") or []
+			if not refreshed.get("answered") or (version and version in failed) or (not version and failed):
+				a.error.label(502, "errors.failed_to_download_app")
+				return
+			current = mochi.app.get(id) or {}
+			return {"data": {"upgraded": True, "id": id, "version": current.get("latest", "")}}
+		if not refreshed:
 			a.error.label(502, "errors.failed_to_download_app")
 			return
+		# A core answering a bool says that the publisher answered, not that
+		# what it named was installed: the version the page named still not
+		# held, with the app still on the version it ran before, is a download
+		# that failed.
 		current = mochi.app.get(id) or {}
+		if version and current.get("latest", "") == app.get("latest", "") and version not in (mochi.app.version.list(id) or []):
+			a.error.label(502, "errors.failed_to_download_app")
+			return
 		return {"data": {"upgraded": True, "id": id, "version": current.get("latest", "")}}
 
 	# A core before mochi.app.version.refresh installs the version named.
