@@ -43,10 +43,9 @@ UPDATES_KEPT = 7 * 86400
 # development server (mochi.development.value), so a flow changes the update
 # check without rewriting this file: "updates/budget" (UPDATES_BUDGET), and
 # "updates/publisher", an entity every app's versions are asked of in place
-# of its publisher, so a stand-in answers them. default everywhere else, and
-# on a core from before it.
+# of its publisher, so a stand-in answers them. default everywhere else.
 def development(name, default):
-	return mochi.development.value(name, default) if hasattr(mochi, "development") else default
+	return mochi.development.value(name, default)
 
 def database_upgrade(version):
 	if version == 2:
@@ -160,13 +159,9 @@ def action_list(a):
 
 	return {"data": {"installed": installed, "development": development, "install": {"allowed": allowed}, "administrator": administrator}}
 
-# removable(id) -> bool: whether core can remove an installed app: a core
-# that has mochi.app.remove, and an app that is neither a default app nor a
-# development one. A core before mochi.app.remove answers no "default", so
-# nothing is removable there.
+# removable(id) -> bool: whether core can remove an installed app: one that is
+# neither a default app nor a development one.
 def removable(id):
-	if not hasattr(mochi.app, "remove"):
-		return False
 	app = mochi.app.get(id)
 	return bool(app) and app.get("default") == False and not app.get("development")
 
@@ -333,24 +328,15 @@ def action_install_file(a):
 
 	# A new app is installed under a private entity named from the archive: no
 	# publisher serves a package installed from a file, so a directory entry for
-	# it would offer an app nobody can install. A core with
-	# mochi.app.package.create makes the entity itself and deletes it when the
-	# app is removed; an older one is given the entity made here, which removal
-	# leaves behind.
+	# it would offer an app nobody can install. Core makes the entity itself
+	# (mochi.app.package.create) and deletes it when the app is removed.
 	if update:
 		entity = update
 		version = mochi.app.package.install(entity, file)
-	elif hasattr(mochi.app.package, "create"):
+	else:
 		installed = mochi.app.package.create(file)
 		entity = installed["id"]
 		version = installed["version"]
-	else:
-		entity = mochi.entity.create("app", info["name"], "private")
-		if not entity:
-			mochi.file.delete(file)
-			a.error.label(500, "errors.failed_to_create_app_entity")
-			return
-		version = mochi.app.package.install(entity, file)
 	mochi.file.delete(file)
 	if not update:
 		mochi.db.execute("insert into uploads ( app, created ) values ( ?, ? )", entity, mochi.time.now())
@@ -502,20 +488,9 @@ def updates_request(app, publisher):
 # updates_ask(requests, deadline) -> list: each request's answer as the list of
 # its segments - the header, then on a 200 the body - or None where none could
 # be had. mochi.remote.requests sends them together and reads every answer at
-# once until the deadline; a core before it asks one at a time, a request a
-# call, waiting each stream's own 30 seconds.
+# once until the deadline.
 def updates_ask(requests, deadline):
-	if hasattr(mochi.remote, "requests"):
-		return mochi.remote.requests(requests, timeout=max(1, deadline - mochi.time.now()), segments=2)
-	answers = []
-	for r in requests:
-		s = mochi.remote.stream(r["entity"], r["service"], r["event"], r["payload"], r["peer"])
-		if not s:
-			answers.append(None)
-			continue
-		header = s.read()
-		answers.append([header, s.read()] if type(header) == "dict" and header.get("status") == "200" else [header])
-	return answers
+	return mochi.remote.requests(requests, timeout=max(1, deadline - mochi.time.now()), segments=2)
 
 # updates_answer(app, header, remote) -> (dict or None, bool): the publisher's
 # version answer for app, cached when well formed, or None when it cannot be
@@ -613,17 +588,17 @@ def action_updates(a):
 		entries.append({"app": app, "publisher": publisher, "track": user_track, "remote": remote, "stale": stale, "refused": False})
 
 	# Ask every publisher the cache does not answer for, within the budget.
-	# Each stream's open waits on its own handshake, so a core that asks them
-	# together (mochi.remote.requests) is asked a batch at a time and costs
-	# about one round trip for all of them, where asking one after another
-	# cost one per app. Past the budget, or when the publisher does not answer,
-	# an app is reported from its last answer, up to UPDATES_KEPT old, and asked
+	# Each stream's open waits on its own handshake, so they are asked together
+	# (mochi.remote.requests) a batch at a time, which costs about one round
+	# trip for all of them, where asking one after another cost one per app.
+	# Past the budget, or when the publisher does not answer, an app is
+	# reported from its last answer, up to UPDATES_KEPT old, and asked
 	# again on a later call; leaving it out instead listed at most the half of
 	# the updates whose publishers answered in time. A publisher refusing the
 	# app outright leaves nothing on offer.
 	asks = [entry for entry in entries if entry["remote"] == None]
 	deadline = started + development("updates/budget", UPDATES_BUDGET)
-	size = UPDATES_STREAMS if hasattr(mochi.remote, "requests") else 1
+	size = UPDATES_STREAMS
 	for first in range(0, len(asks), size):
 		if mochi.time.now() >= deadline:
 			break
@@ -705,9 +680,9 @@ def action_upgrade(a):
 	id = a.input("id")
 	version = a.input("version", "")
 
-	# mochi.directory.get and mochi.app.version.download raise on anything
-	# that is not an entity id, and a development app has no publisher to
-	# upgrade from.
+	# mochi.directory.get and mochi.app.version.refresh raise on anything that
+	# is not an entity id, and a development app has no publisher to upgrade
+	# from.
 	if not id or not mochi.text.valid(id, "entity"):
 		a.error.label(400, "errors.invalid_app_id")
 		return
@@ -735,22 +710,31 @@ def action_upgrade(a):
 	# Core asks the publisher which version each track names, installs them
 	# and records the tracks, so every binding to a track follows it rather
 	# than staying on the version the page names.
-	if hasattr(mochi.app.version, "refresh"):
-		if not mochi.app.version.refresh(id):
+	refreshed = mochi.app.version.refresh(id)
+	# A core that says what it installed answers {"answered", "installed",
+	# "failed"}. The page names the version the publisher offered, its
+	# default track's or the user's own track's: the upgrade failed when that
+	# download did, or with none named, when any did. A newer one installed in
+	# its place since the page asked is an upgrade.
+	if type(refreshed) == "dict":
+		failed = refreshed.get("failed") or []
+		if not refreshed.get("answered") or (version and version in failed) or (not version and failed):
 			a.error.label(502, "errors.failed_to_download_app")
 			return
 		current = mochi.app.get(id) or {}
 		return {"data": {"upgraded": True, "id": id, "version": current.get("latest", "")}}
-
-	# A core before mochi.app.version.refresh installs the version named.
-	if not version:
-		a.error.label(400, "errors.invalid_version")
-		return
-	if not mochi.app.version.download(id, version, publisher):
+	if not refreshed:
 		a.error.label(502, "errors.failed_to_download_app")
 		return
-
-	return {"data": {"upgraded": True, "id": id, "version": version}}
+	# A core answering a bool (2.0.26) says that the publisher answered, not
+	# that what it named was installed: the version the page named still not
+	# held, with the app still on the version it ran before, is a download that
+	# failed.
+	current = mochi.app.get(id) or {}
+	if version and current.get("latest", "") == app.get("latest", "") and version not in (mochi.app.version.list(id) or []):
+		a.error.label(502, "errors.failed_to_download_app")
+		return
+	return {"data": {"upgraded": True, "id": id, "version": current.get("latest", "")}}
 
 # Search the local directory for installable apps matching a query
 def action_directory_search(a):
@@ -1060,9 +1044,6 @@ def action_system_apps_remove(a):
 	# the request's fault rather than a raise.
 	if app.get("development"):
 		a.error.label(400, "errors.development_app_cannot_be_removed")
-		return
-	if not hasattr(mochi.app, "remove"):
-		a.error.label(501, "errors.app_removal_unavailable")
 		return
 	if app.get("default") != False:
 		a.error.label(400, "errors.default_app_cannot_be_removed")
