@@ -375,6 +375,31 @@ describe('App page actions', () => {
   })
 })
 
+describe('App page when the list fails to load', () => {
+  it('says so and offers to try again, rather than that the app is missing', async () => {
+    let down = true
+    get.mockImplementation(((url: string) =>
+      url === '-/list' && down
+        ? Promise.reject(new Error('apps are down'))
+        : Promise.resolve(answer(url))) as typeof requestHelpers.get)
+    renderPage(<AppPage />)
+    expect(await screen.findByText('apps are down')).toBeInTheDocument()
+    expect(screen.queryByText('App not found')).toBeNull()
+
+    down = false
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    expect((await screen.findAllByText('Notes')).length).toBeGreaterThan(0)
+  })
+
+  it('still says an app the list does not hold is missing', async () => {
+    server.installed = []
+    renderPage(<AppPage />)
+    expect(
+      (await screen.findAllByText('App not found')).length
+    ).toBeGreaterThan(0)
+  })
+})
+
 describe('Granting a permission', () => {
   beforeEach(() => {
     router.tab = 'permissions'

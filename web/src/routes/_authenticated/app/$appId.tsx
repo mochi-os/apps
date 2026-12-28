@@ -102,7 +102,12 @@ function AppPage() {
   const { tab } = Route.useSearch()
   const navigate = useNavigate()
   const activeTab = tab ?? 'details'
-  const { data: appsData, isLoading: isLoadingApps } = useInstalledAppsQuery()
+  const {
+    data: appsData,
+    isLoading: isLoadingApps,
+    error: appsError,
+    refetch: refetchApps,
+  } = useInstalledAppsQuery()
   const fileInstall = useFileInstall(appId)
   const removeMutation = useRemoveMutation()
   const [confirmRemove, setConfirmRemove] = useState(false)
@@ -162,6 +167,26 @@ function AppPage() {
             </div>
           </div>
           <Skeleton className='h-64 w-full rounded-xl' />
+        </Main>
+      </>
+    )
+  }
+
+  // A list that failed to load does not say the app is missing.
+  if (appsError && !appsData) {
+    return (
+      <>
+        <PageHeader
+          title={t`App`}
+          back={{ label: t`Back to apps`, onFallback: goBackToApps }}
+        />
+        <Main>
+          <GeneralError
+            error={appsError}
+            minimal
+            mode='inline'
+            reset={() => void refetchApps()}
+          />
         </Main>
       </>
     )
