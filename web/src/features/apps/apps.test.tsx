@@ -176,6 +176,24 @@ beforeEach(() => {
     Promise.resolve(answer(url))) as typeof requestHelpers.post)
 })
 
+describe('Apps page when the list fails to load', () => {
+  it('says so and offers to try again, rather than a blank section', async () => {
+    let down = true
+    get.mockImplementation(((url: string) =>
+      url === '-/list' && down
+        ? Promise.reject(new Error('apps are down'))
+        : Promise.resolve(answer(url))) as typeof requestHelpers.get)
+    renderPage(<Apps />)
+    expect(await screen.findByText('apps are down')).toBeInTheDocument()
+    expect(screen.queryByText('No apps installed')).toBeNull()
+
+    down = false
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(await screen.findByText('Notes')).toBeInTheDocument()
+    expect(screen.queryByText('apps are down')).toBeNull()
+  })
+})
+
 describe('Apps page actions', () => {
   it('offers an administrator installing from a file and cleaning up', async () => {
     renderPage(<Apps />)

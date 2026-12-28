@@ -17,6 +17,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   EmptyState,
+  GeneralError,
   HeaderSearch,
   Input,
   Main,
@@ -77,6 +78,7 @@ export function Apps() {
   const {
     data: appsData,
     isLoading: isLoadingInstalled,
+    error: installedError,
     refetch: refetchInstalled,
   } = useInstalledAppsQuery()
   const {
@@ -320,6 +322,13 @@ export function Apps() {
                 </Card>
               ))}
             </div>
+          ) : installedError && !appsData ? (
+            <GeneralError
+              error={installedError}
+              minimal
+              mode='inline'
+              reset={() => void refetchInstalled()}
+            />
           ) : installedApps?.length === 0 ? (
             <EmptyState icon={Package} title={t`No apps installed`} />
           ) : filteredInstalledApps?.length === 0 ? (
